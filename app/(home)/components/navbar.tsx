@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Code2, Send, Menu, X } from "lucide-react";
 import { SiGithub, SiYoutube } from "react-icons/si";
@@ -10,7 +9,9 @@ import { FaLinkedin } from "react-icons/fa6";
 const navigation = [
 	{ name: "Home", href: "#home" },
 	{ name: "About", href: "#about" },
+	{ name: "Skills", href: "#skills" },
 	{ name: "Projects", href: "#projects" },
+	{ name: "Experience", href: "#experience" },
 	{ name: "Contact", href: "#contact" },
 ];
 
@@ -36,8 +37,10 @@ const PATH_INDEX: Record<string, number> = {
 	"/": 0,
 	"/#home": 0,
 	"/#about": 1,
-	"/#projects": 2,
-	"/#contact": 3,
+	"/#skills": 2,
+	"/#projects": 3,
+	"/#experience": 4,
+	"/#contact": 5,
 };
 
 function getInitialTab(path: string): number {
@@ -60,17 +63,46 @@ export default function Navbar() {
 		updateActiveIndex();
 	}, []);
 
+	// listen to navbar-update event from footer
+	useEffect(() => {
+		const handleNavbarUpdate = (event: Event) => {
+			const index = (event as CustomEvent<number>).detail;
+
+			setActiveIndex(index);
+		};
+
+		window.addEventListener("navbar-update", handleNavbarUpdate);
+
+		return () => {
+			window.removeEventListener("navbar-update", handleNavbarUpdate);
+		};
+	}, []);
+
 	const activeNavLink =
 		activeIndex === 0
 			? 0
 			: activeIndex === 1
-				? 68.5
+				? 69
 				: activeIndex === 2
 					? 138
-					: 222;
+					: activeIndex === 3
+						? 202
+						: activeIndex === 4
+							? 285
+							: 387;
 
 	const activeWidthNavLink =
-		activeIndex === 2 ? "w-12.5" : activeIndex === 3 ? "w-12" : "w-9.5";
+		activeIndex === 0
+			? "w-9.5"
+			: activeIndex === 1
+				? "w-9.5"
+				: activeIndex === 2
+					? "w-8"
+					: activeIndex === 3
+						? "w-13"
+						: activeIndex === 4
+							? "w-17.5"
+							: "w-12";
 
 	const closeMenu = () => setIsMenuOpen(false);
 
@@ -109,7 +141,7 @@ export default function Navbar() {
 							key={item.name}
 							href={item.href}
 							onClick={() => setActiveIndex(index)}
-							className={`relative text-sm font-medium transition-colors duration-200
+							className={`relative text-sm font-medium transition-colors duration-200 border-b border-b-amber-50
                                 ${
 																	index === activeIndex
 																		? "text-foreground"
@@ -144,6 +176,7 @@ export default function Navbar() {
 
 					<Link
 						href="#contact"
+						onClick={() => setActiveIndex(5)}
 						className="flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-primary-hover hover:shadow-lg hover:shadow-primary/20"
 					>
 						<Send size={16} />

@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 
 import {
@@ -20,6 +22,7 @@ import {
 	SiZod,
 } from "react-icons/si";
 import { FaCode } from "react-icons/fa6";
+import activeNavbarIndex from "@/app/lib/activeNavbarIndex";
 
 const projects = [
 	{
@@ -266,6 +269,7 @@ export default function Projects() {
 				<div className="mt-12 flex justify-center">
 					<Link
 						href="#contact"
+						onClick={() => activeNavbarIndex(5)}
 						className="group inline-flex items-center gap-3 rounded-xl border border-border bg-surface px-7 py-3.5 font-semibold text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-elevated"
 					>
 						Interested in My Work?

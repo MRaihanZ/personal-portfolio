@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -19,6 +21,8 @@ import {
 	SiPostgresql,
 	SiDocker,
 } from "react-icons/si";
+
+import activeNavbarIndex from "@/app/lib/activeNavbarIndex";
 
 const technologies = [
 	{
@@ -140,6 +144,7 @@ export default function Hero() {
 						<div className="mt-9 flex w-full flex-wrap items-center gap-4">
 							<Link
 								href="#projects"
+								onClick={() => activeNavbarIndex(3)}
 								className="inline-flex items-center gap-3 rounded-xl bg-primary px-6 py-3.5 font-semibold text-white shadow-lg shadow-primary/20 transition-all duration-200 hover:-translate-y-1 hover:bg-primary-hover hover:shadow-primary/30"
 							>
 								<Code2 size={19} />

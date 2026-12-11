@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import {
 	Code2,
@@ -12,6 +14,7 @@ import {
 } from "lucide-react";
 import { SiGithub, SiYoutube } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa6";
+import activeNavbarIndex from "@/app/lib/activeNavbarIndex";
 
 const currentYear = new Date().getFullYear();
 
@@ -25,6 +28,11 @@ const navigationLinks = [
 		name: "About",
 		href: "#about",
 		icon: User,
+	},
+	{
+		name: "Skills",
+		href: "#skills",
+		icon: CodeXml,
 	},
 	{
 		name: "Projects",
@@ -108,6 +116,7 @@ export default function Footer() {
 						<Link
 							href="#home"
 							className="flex w-fit items-center gap-2 text-2xl font-bold tracking-tight"
+							onClick={() => activeNavbarIndex(0)}
 						>
 							<Code2
 								size={32}
@@ -162,13 +171,14 @@ export default function Footer() {
 							</h3>
 
 							<ul className="flex flex-col gap-4">
-								{navigationLinks.map((item) => {
+								{navigationLinks.map((item, index) => {
 									const Icon = item.icon;
 
 									return (
 										<li key={item.name}>
 											<Link
 												href={item.href}
+												onClick={() => activeNavbarIndex(index)}
 												className="flex items-center gap-3 text-sm text-muted transition-colors hover:text-primary-light"
 											>
 												<Icon size={18} />
@@ -191,6 +201,7 @@ export default function Footer() {
 									<li key={item.name}>
 										<Link
 											href={item.href}
+											onClick={() => activeNavbarIndex(3)}
 											className="text-sm text-muted transition-colors hover:text-primary-light"
 										>
 											{item.name}
@@ -201,6 +212,7 @@ export default function Footer() {
 
 							<Link
 								href="#projects"
+								onClick={() => activeNavbarIndex(3)}
 								className="mt-5 flex items-center gap-2 text-sm font-medium text-primary-light transition-colors hover:text-primary-hover"
 							>
 								Explore Projects
@@ -215,13 +227,20 @@ export default function Footer() {
 							</h3>
 
 							<ul className="flex flex-col gap-4">
-								{resourceLinks.map((item) => {
+								{resourceLinks.map((item, index) => {
 									const Icon = item.icon;
 
 									return (
 										<li key={item.name}>
 											<Link
 												href={item.href}
+												onClick={() =>
+													index === 0
+														? activeNavbarIndex(2)
+														: index === 1
+															? activeNavbarIndex(4)
+															: activeNavbarIndex(5)
+												}
 												className="flex items-center gap-3 text-sm text-muted transition-colors hover:text-primary-light"
 											>
 												<Icon size={18} />

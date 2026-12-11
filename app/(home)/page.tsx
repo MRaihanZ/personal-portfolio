@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import Navbar from "./components/navbar";
 import Hero from "./components/hero";
 import About from "./components/about";
@@ -6,13 +8,16 @@ import Projects from "./components/projects";
 import Experience from "./components/experience";
 import Contact from "./components/contact";
 import Footer from "./components/footer";
+import LoadingProjects from "./components/loadingProjects";
 
 export default function HomePage() {
 	return (
 		<main>
+			{/* client */}
 			<Navbar />
 
 			<main>
+				{/* client */}
 				<section id="home">
 					<Hero />
 				</section>
@@ -22,8 +27,11 @@ export default function HomePage() {
 				<section id="skills">
 					<Skills />
 				</section>
+				{/* client */}
 				<section id="projects">
-					<Projects />
+					<Suspense fallback={<LoadingProjects />}>
+						<Projects />
+					</Suspense>
 				</section>
 				<section id="experience">
 					<Experience />
