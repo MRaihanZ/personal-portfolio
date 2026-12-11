@@ -141,7 +141,7 @@ export default function Navbar() {
 							key={item.name}
 							href={item.href}
 							onClick={() => setActiveIndex(index)}
-							className={`relative text-sm font-medium transition-colors duration-200 border-b border-b-amber-50
+							className={`relative text-sm font-medium transition-colors duration-200
                                 ${
 																	index === activeIndex
 																		? "text-foreground"
