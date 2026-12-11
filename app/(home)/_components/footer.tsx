@@ -153,7 +153,7 @@ export default function Footer() {
 							})}
 
 							<Link
-								href="mailto:mraihanz@protonmail.com"
+								href="mailto:contact@mraihanz.my.id"
 								aria-label="Send an email"
 								className="flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-surface text-foreground-secondary transition-all duration-200 hover:border-primary/50 hover:bg-primary/10 hover:text-primary-light"
 							>
@@ -273,7 +273,7 @@ export default function Footer() {
 						</div>
 
 						<Link
-							href="mailto:mraihanz@protonmail.com"
+							href="mailto:contact@mraihanz.my.id"
 							className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-primary-hover hover:shadow-lg hover:shadow-primary/20"
 						>
 							Get In Touch

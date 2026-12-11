@@ -74,7 +74,7 @@ export default function Contact() {
 
 						{/* Email CTA */}
 						<Link
-							href="mailto:mraihanz@protonmail.com"
+							href="mailto:contact@mraihanz.my.id"
 							className="group mt-9 inline-flex items-center gap-3 rounded-xl bg-primary px-7 py-4 font-semibold text-white shadow-lg shadow-primary/20 transition-all duration-200 hover:-translate-y-1 hover:bg-primary-hover hover:shadow-primary/30"
 						>
 							<Send size={19} />
@@ -134,7 +134,7 @@ export default function Contact() {
 						<div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-sm text-muted">
 							<span className="flex items-center gap-2">
 								<Mail size={17} className="text-primary-light" />
-								mraihanz@protonmail.com
+								contact@mraihanz.my.id
 							</span>
 
 							<span className="flex items-center gap-2">
