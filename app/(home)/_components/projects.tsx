@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 
 import {
-	SiGithub,
 	SiGo,
 	SiReact,
 	SiPostgresql,
@@ -264,41 +263,6 @@ export default function Projects() {
 
 									{/* Project Actions */}
 									<div className="mt-auto flex flex-wrap items-center gap-3 border-t border-border pt-6">
-										{/* {project.href.length == 1 ? (
-											<Link
-												href={project.href[0]}
-												target="_blank"
-												rel="noopener noreferrer"
-												aria-label={`View ${project.name} project`}
-												className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
-											>
-												View Project
-												<ExternalLink size={16} />
-											</Link>
-										) : (
-											<div className="flex flex-col w-full gap-2">
-												<Link
-													href={project.href[0]}
-													target="_blank"
-													rel="noopener noreferrer"
-													aria-label={`View ${project.name} project`}
-													className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
-												>
-													View Frontend Project
-													<ExternalLink size={16} />
-												</Link>
-												<Link
-													href={project.href[1]}
-													target="_blank"
-													rel="noopener noreferrer"
-													aria-label={`View ${project.name} project`}
-													className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
-												>
-													View Backend Project
-													<ExternalLink size={16} />
-												</Link>
-											</div>
-										)} */}
 										<button
 											type="button"
 											onClick={() => setSelectedProject(project)}
@@ -308,13 +272,6 @@ export default function Projects() {
 											View Details
 											<ExternalLink size={16} />
 										</button>
-										{/* <Link
-											href={project.github}
-											aria-label={`${project.name} GitHub repository`}
-											className="flex h-11 w-12 items-center justify-center rounded-xl border border-border bg-background-secondary text-foreground-secondary transition-all hover:border-primary/50 hover:bg-primary/10 hover:text-primary-light"
-										>
-											<SiGithub size={19} />
-										</Link> */}
 									</div>
 								</div>
 							</article>
