@@ -24,7 +24,7 @@ export const personalPortfolio = {
 		type: "monorepo",
 		repository: [
 			{
-				title: "Applylog",
+				title: "Personal Portfolio",
 				link: "https://github.com/MRaihanZ/personal-portfolio",
 			},
 		],

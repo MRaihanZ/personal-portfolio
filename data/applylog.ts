@@ -28,6 +28,28 @@ export const applylog = {
 		{ name: "Zustand", icon: FaCode },
 	],
 	preview: "from-blue-500/20 via-cyan-500/10 to-background",
+	images: [
+		{
+			src: "/images/projects/applylog/1.webp",
+			alt: "Applylog home page preview",
+		},
+		{
+			src: "/images/projects/applylog/2.webp",
+			alt: "Applylog products page preview",
+		},
+		{
+			src: "/images/projects/applylog/3.webp",
+			alt: "Applylog subscription preview",
+		},
+		{
+			src: "/images/projects/applylog/4.webp",
+			alt: "Applylog subscription preview",
+		},
+		{
+			src: "/images/projects/applylog/5.webp",
+			alt: "Applylog subscription preview",
+		},
+	],
 	href: null,
 	github: {
 		type: "monorepo",

@@ -7,26 +7,21 @@ export interface Project {
 	category: string;
 	shortDescription: string;
 	description: string;
-	status: "Completed" | "In Development";
-	statusColor: "success" | "warning";
+	status: string;
+	statusColor: string;
 	icon: LucideIcon;
-
 	technologies: {
 		name: string;
 		icon: IconType;
 	}[];
-
 	preview: string;
-
 	images?: {
 		src: string;
 		alt: string;
 	}[];
-
-	href: string | null;
-
+	href: null;
 	github: {
-		type: "monorepo" | "polyrepo";
+		type: string;
 		repository: {
 			title: string;
 			link: string;
