@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 
 import {
@@ -23,12 +24,15 @@ import {
 } from "react-icons/si";
 import { FaCode } from "react-icons/fa6";
 import activeNavbarIndex from "@/app/lib/activeNavbarIndex";
+import ProjectModal from "./projectModal";
 
 const projects = [
 	{
 		number: "01",
 		name: "Subcommerce",
 		category: "E-commerce Platform",
+		shortDescription:
+			"A subscription-based e-commerce platform designed to provide a seamless shopping experience.",
 		description:
 			"A subscription-based e-commerce platform designed to provide a seamless shopping experience. Built with a focus on structured backend architecture, product management, and subscription-oriented purchasing workflows.",
 		status: "Completed",
@@ -41,19 +45,41 @@ const projects = [
 			{ name: "Docker", icon: SiDocker },
 		],
 		preview: "from-violet-500/20 via-indigo-500/10 to-background",
-		href: [
-			"https://github.com/MRaihanZ/subcommerce-frontend",
-			"https://github.com/MRaihanZ/subcommerce-backend",
+		images: [
+			{
+				src: "/images/projects/subcommerce/1.webp",
+				alt: "Subcommerce home page preview",
+			},
+			{
+				src: "/images/projects/subcommerce/2.webp",
+				alt: "Subcommerce products page preview",
+			},
+			{
+				src: "/images/projects/subcommerce/3.webp",
+				alt: "Subcommerce subscription preview",
+			},
 		],
-		github: [
-			"https://github.com/MRaihanZ/subcommerce-frontend",
-			"https://github.com/MRaihanZ/subcommerce-backend",
-		],
+		href: null,
+		github: {
+			type: "polyrepo",
+			repository: [
+				{
+					title: "Subcommerce Frontend",
+					link: "https://github.com/MRaihanZ/subcommerce-frontend",
+				},
+				{
+					title: "Subcommerce Backend",
+					link: "https://github.com/MRaihanZ/subcommerce-backend",
+				},
+			],
+		},
 	},
 	{
 		number: "02",
 		name: "ApplyLog",
 		category: "Job Application Tracker",
+		shortDescription:
+			"A web-based job application tracker designed to help users organize their job application.",
 		description:
 			"A web-based job application tracker designed to help users organize their job search, manage application progress, and keep track of their career opportunities through a centralized dashboard.",
 		status: "In Development",
@@ -67,13 +93,23 @@ const projects = [
 			{ name: "Zustand", icon: FaCode },
 		],
 		preview: "from-blue-500/20 via-cyan-500/10 to-background",
-		href: ["https://github.com/MRaihanZ/applylog"],
-		github: "https://github.com/MRaihanZ/applylog",
+		href: null,
+		github: {
+			type: "monorepo",
+			repository: [
+				{
+					title: "Applylog",
+					link: "https://github.com/MRaihanZ/applylog",
+				},
+			],
+		},
 	},
 	{
 		number: "03",
 		name: "Personal Portfolio",
 		category: "Personal Website",
+		shortDescription:
+			"A personal portfolio website showcasing my development journey.",
 		description:
 			"A personal portfolio website showcasing my development journey, technical skills, featured projects, and articles. Designed to provide an overview of my experience and interests in software engineering.",
 		status: "Completed",
@@ -85,12 +121,24 @@ const projects = [
 			{ name: "Tailwind CSS", icon: SiTailwindcss },
 		],
 		preview: "from-fuchsia-500/20 via-purple-500/10 to-background",
-		href: ["https://github.com/MRaihanZ/personal-portfolio"],
-		github: "https://github.com/MRaihanZ/personal-portfolio",
+		href: null,
+		github: {
+			type: "monorepo",
+			repository: [
+				{
+					title: "Applylog",
+					link: "https://github.com/MRaihanZ/personal-portfolio",
+				},
+			],
+		},
 	},
 ];
 
 export default function Projects() {
+	const [selectedProject, setSelectedProject] = useState<
+		(typeof projects)[number] | null
+	>(null);
+
 	return (
 		<section
 			id="projects"
@@ -215,8 +263,8 @@ export default function Projects() {
 									</div>
 
 									{/* Project Actions */}
-									<div className="mt-auto flex items-center gap-3 border-t border-border pt-6">
-										{project.href.length == 1 ? (
+									<div className="mt-auto flex flex-wrap items-center gap-3 border-t border-border pt-6">
+										{/* {project.href.length == 1 ? (
 											<Link
 												href={project.href[0]}
 												target="_blank"
@@ -250,7 +298,16 @@ export default function Projects() {
 													<ExternalLink size={16} />
 												</Link>
 											</div>
-										)}
+										)} */}
+										<button
+											type="button"
+											onClick={() => setSelectedProject(project)}
+											aria-label={`View ${project.name} details`}
+											className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+										>
+											View Details
+											<ExternalLink size={16} />
+										</button>
 										{/* <Link
 											href={project.github}
 											aria-label={`${project.name} GitHub repository`}
@@ -280,6 +337,10 @@ export default function Projects() {
 					</Link>
 				</div>
 			</div>
+			<ProjectModal
+				project={selectedProject}
+				onClose={() => setSelectedProject(null)}
+			/>
 		</section>
 	);
 }
