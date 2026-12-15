@@ -25,7 +25,7 @@ export default function ImageCarousel({
 	const normalizedImages = images.map((image, index) =>
 		typeof image === "string"
 			? { src: image, alt: `${projectName} preview ${index + 1}` }
-			: image
+			: image,
 	);
 
 	const totalImages = normalizedImages.length;
@@ -66,7 +66,7 @@ export default function ImageCarousel({
 							alt={normalizedImages[safeIndex].alt}
 							fill
 							sizes="(max-width: 1024px) 100vw, 520px"
-							className="object-cover transition-opacity duration-300"
+							className="object-fill transition-opacity duration-300"
 						/>
 					) : (
 						<div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-linear-to-br from-primary/15 via-surface to-background-secondary p-6 text-center">
@@ -76,9 +76,7 @@ export default function ImageCarousel({
 							<p className="text-sm font-medium text-foreground-secondary">
 								{projectName} Preview
 							</p>
-							<p className="text-xs text-muted">
-								Screenshots will appear here
-							</p>
+							<p className="text-xs text-muted">Screenshots will appear here</p>
 						</div>
 					)}
 				</div>
