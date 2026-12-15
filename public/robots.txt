@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Block internal API routes if any are added later
+Disallow: /api/
+
+Sitemap: https://mraihanz.my.id/sitemap.xml
