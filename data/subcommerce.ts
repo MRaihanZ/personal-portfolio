@@ -1,4 +1,10 @@
 import { ShoppingBag } from "lucide-react";
+import {
+	FiBox,
+	FiMessageSquare,
+	FiShield,
+	FiShoppingCart,
+} from "react-icons/fi";
 
 import {
 	SiGo,
@@ -28,6 +34,28 @@ export const subcommerce = {
 	role: "Full-Stack Developer",
 	duration: "Mar 2026 - Jun 2026 (± 4 months)",
 	type: "College Assignment",
+	keyFeatures: [
+		{
+			icon: FiShoppingCart,
+			title: "Subscription Plans",
+			description: "Flexible subscription options with auto-renewal.",
+		},
+		{
+			icon: FiBox,
+			title: "Product Management",
+			description: "Manage products, variants, images, and stock.",
+		},
+		{
+			icon: FiShield,
+			title: "Secure Authentication",
+			description: "Session-based auth with CSRF protection.",
+		},
+		{
+			icon: FiMessageSquare,
+			title: "Real-time Chat",
+			description: "Customer-seller chat using Supabase Realtime.",
+		},
+	],
 	technologies: [
 		{
 			category: "Frontend",
@@ -74,6 +102,10 @@ export const subcommerce = {
 			alt: "Subcommerce subscription preview",
 		},
 	],
+	systemArchitecture: {
+		src: "/images/projects/subcommerce/1.webp",
+		alt: "Subcommerce System Architecture",
+	},
 	href: null,
 	github: {
 		type: "polyrepo",

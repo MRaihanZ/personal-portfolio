@@ -23,12 +23,13 @@ export const applylog = {
 		"A web-based job application tracker designed to help users organize their job application.",
 	description:
 		"A web-based job application tracker designed to help users organize their job search, manage application progress, and keep track of their career opportunities through a centralized dashboard.",
-	overview: "-",
+	overview:
+		"ApplyLog is a web-based job application tracking platform designed to help users organize and manage their job search activities. It provides a centralized dashboard to track job applications, manage company information, monitor application statuses, and visualize job search progress through statistics.",
 	status: "In Development",
 	statusColor: "warning",
 	icon: BriefcaseBusiness,
 	role: "Full-Stack Developer",
-	duration: "-",
+	duration: "13 November 2026 - now",
 	type: "Personal Project",
 	technologies: [
 		{
@@ -84,6 +85,10 @@ export const applylog = {
 			alt: "Applylog subscription preview",
 		},
 	],
+	systemArchitecture: {
+		src: "/images/projects/applylog/3.webp",
+		alt: "ApplyLog System Architecture",
+	},
 	href: null,
 	github: {
 		type: "monorepo",

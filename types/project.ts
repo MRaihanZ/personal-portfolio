@@ -14,6 +14,11 @@ export interface Project {
 	role: string;
 	duration: string;
 	type: string;
+	keyFeatures?: {
+		icon: IconType;
+		title: string;
+		description: string;
+	}[];
 	technologies: {
 		category: string;
 		data: {
@@ -26,6 +31,10 @@ export interface Project {
 		src: string;
 		alt: string;
 	}[];
+	systemArchitecture?: {
+		src: string;
+		alt: string;
+	};
 	href: null;
 	github: {
 		type: string;
