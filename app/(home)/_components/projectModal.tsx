@@ -416,11 +416,11 @@ export default function ProjectModal({
 								<InfoCard
 									contentType="component"
 									content={
-										<div className="relative aspect-16/9 w-full overflow-hidden rounded-lg border border-border bg-surface">
+										<div className="relative aspect-video w-full overflow-hidden rounded-lg border border-border bg-surface">
 											<Image
 												src={
 													project.systemArchitecture?.src ??
-													"/images/projects/subcommerce/1.webp"
+													"/images/hero-workspace.webp"
 												}
 												alt={
 													project.systemArchitecture?.alt ??
