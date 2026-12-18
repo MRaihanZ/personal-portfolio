@@ -1,20 +1,34 @@
 "use client";
 
 import { useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
 	CirclePlay,
 	ExternalLink,
+	Layers,
+	Network,
 	X,
 	type LucideIcon,
 	Calendar,
 	Code2,
 	Info,
 	Link2,
+	Rocket,
 	Tag,
 } from "lucide-react";
+import type { IconType } from "react-icons";
+import {
+	FiDatabase,
+	FiLayers,
+	FiMonitor,
+	FiServer,
+	FiSettings,
+} from "react-icons/fi";
 import { SiGithub } from "react-icons/si";
 import ImageCarousel, { type CarouselImage } from "./imageCarousel";
+import InfoCard from "./infoCard";
+import TechBadge from "./techBadge";
 
 interface GithubRepo {
 	type: string;
@@ -37,16 +51,54 @@ export interface ProjectModalData {
 	role?: string;
 	duration?: string;
 	type?: string;
+	keyFeatures?: {
+		icon: IconType;
+		title: string;
+		description: string;
+	}[];
+	technologies?: {
+		category: string;
+		icon?: IconType;
+		data: {
+			name: string;
+			icon: IconType;
+		}[];
+	}[];
 	github?: GithubRepo;
 	href?: string | null;
 	liveDemo?: string | null;
 	images?: CarouselImage[];
+	systemArchitecture?: {
+		src: string;
+		alt: string;
+	};
 }
 
 interface ProjectModalProps {
 	project: ProjectModalData | null;
 	onClose: () => void;
 	enableLiveDemo?: boolean;
+}
+
+function getCardSlotClass(count: number) {
+	return count > 4
+		? "basis-full sm:basis-[calc(50%-0.5rem)] lg:basis-[calc(25%-0.75rem)]"
+		: "min-w-[200px] flex-1";
+}
+
+function getTechCategoryIcon(category: string): IconType {
+	switch (category.toLowerCase()) {
+		case "frontend":
+			return FiMonitor;
+		case "backend":
+			return FiServer;
+		case "database":
+			return FiDatabase;
+		case "devops & tools":
+			return FiSettings;
+		default:
+			return FiLayers;
+	}
 }
 
 export default function ProjectModal({
@@ -272,11 +324,117 @@ export default function ProjectModal({
 						</div>
 					</div>
 
-					{/* Remaining Sections Placeholder */}
-					<div className="pt-6">
-						<p className="text-sm text-muted">
-							Additional project details for {project.name} will be added here.
-						</p>
+					{/* Third Section: Key Features */}
+					<div className="border-b border-border py-8">
+						<div className="flex items-center gap-2.5">
+							<Rocket size={20} className="shrink-0 text-primary-light" />
+							<h3 className="text-lg font-bold text-foreground">
+								Key Features
+							</h3>
+						</div>
+
+						{project.keyFeatures && project.keyFeatures.length > 0 ? (
+							<div className="mt-4 flex flex-wrap justify-center gap-4">
+								{project.keyFeatures.map((feature) => (
+									<div
+										key={feature.title}
+										className={getCardSlotClass(
+											project.keyFeatures?.length ?? 0,
+										)}
+									>
+										<InfoCard
+											icon={feature.icon}
+											title={feature.title}
+											contentType="text"
+											content={feature.description}
+										/>
+									</div>
+								))}
+							</div>
+						) : (
+							<p className="mt-3 text-sm text-muted">
+								Key features will be added soon.
+							</p>
+						)}
+					</div>
+
+					{/* Fourth Section: Technology Stack */}
+					<div className="border-b border-border py-8">
+						<div className="flex items-center gap-2.5">
+							<Layers size={20} className="shrink-0 text-primary-light" />
+							<h3 className="text-lg font-bold text-foreground">
+								Technology Stack
+							</h3>
+						</div>
+
+						{project.technologies && project.technologies.length > 0 ? (
+							<div className="mt-4 flex flex-wrap justify-center gap-4">
+								{project.technologies.map((group) => (
+									<div
+										key={group.category}
+										className={getCardSlotClass(
+											project.technologies?.length ?? 0,
+										)}
+									>
+										<InfoCard
+											icon={group.icon ?? getTechCategoryIcon(group.category)}
+											title={group.category}
+											contentType="component"
+											content={
+												<div className="flex flex-wrap gap-2">
+													{group.data.map((tech) => (
+														<TechBadge
+															key={tech.name}
+															icon={tech.icon}
+															name={tech.name}
+														/>
+													))}
+												</div>
+											}
+										/>
+									</div>
+								))}
+							</div>
+						) : (
+							<p className="mt-3 text-sm text-muted">
+								Technology stack will be added soon.
+							</p>
+						)}
+					</div>
+
+					{/* Fifth Section: System Architecture */}
+					<div className="pt-8">
+						<div className="flex items-center gap-2.5">
+							<Network size={20} className="shrink-0 text-primary-light" />
+							<h3 className="text-lg font-bold text-foreground">
+								System Architecture
+							</h3>
+						</div>
+
+						<div className="mt-4 flex flex-wrap justify-center gap-4">
+							<div className={getCardSlotClass(1)}>
+								<InfoCard
+									contentType="component"
+									content={
+										<div className="relative aspect-16/9 w-full overflow-hidden rounded-lg border border-border bg-surface">
+											<Image
+												src={
+													project.systemArchitecture?.src ??
+													"/images/projects/subcommerce/1.webp"
+												}
+												alt={
+													project.systemArchitecture?.alt ??
+													`${project.name} system architecture`
+												}
+												fill
+												sizes="(max-width: 1024px) 100vw, 900px"
+												className="object-cover"
+											/>
+										</div>
+									}
+								/>
+							</div>
+						</div>
 					</div>
 				</div>
 			</div>
