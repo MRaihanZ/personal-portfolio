@@ -120,20 +120,28 @@ export default function Projects() {
 
 									{/* Technologies */}
 									<div className="mt-6 mb-6 flex flex-wrap gap-2">
-										{project.technologies.map((technology) => {
-											const TechnologyIcon = technology.icon;
+										{project.technologies
+											.flatMap((group) => group.data)
+											.filter(
+												(technology, index, list) =>
+													list.findIndex(
+														(item) => item.name === technology.name
+													) === index
+											)
+											.map((technology) => {
+												const TechnologyIcon = technology.icon;
 
-											return (
-												<span
-													key={technology.name}
-													className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background-secondary px-2.5 py-2 text-xs font-medium text-foreground-secondary"
-												>
-													<TechnologyIcon className="size-3.5 text-primary-light" />
+												return (
+													<span
+														key={technology.name}
+														className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background-secondary px-2.5 py-2 text-xs font-medium text-foreground-secondary"
+													>
+														<TechnologyIcon className="size-3.5 text-primary-light" />
 
-													{technology.name}
-												</span>
-											);
-										})}
+														{technology.name}
+													</span>
+												);
+											})}
 									</div>
 
 									{/* Project Actions */}

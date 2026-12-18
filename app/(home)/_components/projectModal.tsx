@@ -2,7 +2,17 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { CirclePlay, ExternalLink, X, type LucideIcon } from "lucide-react";
+import {
+	CirclePlay,
+	ExternalLink,
+	X,
+	type LucideIcon,
+	Calendar,
+	Code2,
+	Info,
+	Link2,
+	Tag,
+} from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import ImageCarousel, { type CarouselImage } from "./imageCarousel";
 
@@ -20,9 +30,13 @@ export interface ProjectModalData {
 	category: string;
 	shortDescription: string;
 	description: string;
+	overview?: string;
 	status: string;
 	statusColor: string;
 	icon: LucideIcon;
+	role?: string;
+	duration?: string;
+	type?: string;
 	github?: GithubRepo;
 	href?: string | null;
 	liveDemo?: string | null;
@@ -81,7 +95,7 @@ export default function ProjectModal({
 		>
 			<div
 				onClick={(event) => event.stopPropagation()}
-				className="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl shadow-black/50"
+				className="flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl shadow-black/50"
 			>
 				{/* Modal Header */}
 				<div className="flex items-center justify-between gap-4 border-b border-border px-6 py-4">
@@ -182,6 +196,79 @@ export default function ProjectModal({
 								images={project.images}
 								projectName={project.name}
 							/>
+						</div>
+					</div>
+
+					{/* Second Section: Project Overview & Metadata */}
+					<div className="grid grid-cols-1 gap-8 border-b border-border py-8 lg:grid-cols-12">
+						<div className="lg:col-span-6">
+							<div className="flex items-center gap-2.5">
+								<Info size={20} className="shrink-0 text-primary-light" />
+								<h3 className="text-lg font-bold text-foreground">
+									Project Overview
+								</h3>
+							</div>
+
+							<p className="mt-3 text-sm leading-relaxed text-muted">
+								{project.overview || project.description}
+							</p>
+						</div>
+
+						<div className="grid grid-cols-1 divide-y divide-border/60 lg:col-span-6 lg:border-l lg:border-border lg:pl-8">
+							<div className="grid grid-cols-[120px_1fr] items-center gap-3 pb-3">
+								<span className="inline-flex items-center gap-2 text-xs font-medium text-muted sm:text-sm">
+									<Code2 size={15} className="shrink-0 text-muted" />
+									Role
+								</span>
+								<span className="text-xs font-medium text-foreground sm:text-sm">
+									{project.role || "-"}
+								</span>
+							</div>
+
+							<div className="grid grid-cols-[120px_1fr] items-center gap-3 py-3">
+								<span className="inline-flex items-center gap-2 text-xs font-medium text-muted sm:text-sm">
+									<Calendar size={15} className="shrink-0 text-muted" />
+									Duration
+								</span>
+								<span className="text-xs font-medium text-foreground sm:text-sm">
+									{project.duration || "-"}
+								</span>
+							</div>
+
+							<div className="grid grid-cols-[120px_1fr] items-center gap-3 py-3">
+								<span className="inline-flex items-center gap-2 text-xs font-medium text-muted sm:text-sm">
+									<Tag size={15} className="shrink-0 text-muted" />
+									Type
+								</span>
+								<span className="text-xs font-medium text-foreground sm:text-sm">
+									{project.type || "-"}
+								</span>
+							</div>
+
+							<div className="grid grid-cols-[120px_1fr] items-start gap-3 pt-3">
+								<span className="inline-flex items-center gap-2 text-xs font-medium text-muted sm:text-sm">
+									<Link2 size={15} className="shrink-0 text-muted" />
+									Repository
+								</span>
+								<div className="flex flex-col gap-1">
+									{githubRepos.length > 0 ? (
+										githubRepos.map((repo) => (
+											<Link
+												key={repo.link}
+												href={repo.link}
+												target="_blank"
+												rel="noopener noreferrer"
+												className="inline-flex items-center gap-1.5 break-all text-xs font-medium text-primary-light transition-colors hover:text-primary-hover sm:text-sm"
+											>
+												{repo.link.replace(/^https?:\/\//, "")}
+												<ExternalLink size={13} className="shrink-0" />
+											</Link>
+										))
+									) : (
+										<span className="text-xs text-muted sm:text-sm">-</span>
+									)}
+								</div>
+							</div>
 						</div>
 					</div>
 
