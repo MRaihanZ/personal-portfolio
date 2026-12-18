@@ -5,6 +5,12 @@ import {
 	SiTypescript,
 	SiTailwindcss,
 	SiZod,
+	SiReact,
+	SiDocker,
+	SiPostgresql,
+	SiGo,
+	SiGin,
+	SiCaddy,
 } from "react-icons/si";
 
 import { FaCode } from "react-icons/fa";
@@ -17,15 +23,43 @@ export const applylog = {
 		"A web-based job application tracker designed to help users organize their job application.",
 	description:
 		"A web-based job application tracker designed to help users organize their job search, manage application progress, and keep track of their career opportunities through a centralized dashboard.",
+	overview: "-",
 	status: "In Development",
 	statusColor: "warning",
 	icon: BriefcaseBusiness,
+	role: "Full-Stack Developer",
+	duration: "-",
+	type: "Personal Project",
 	technologies: [
-		{ name: "Next.js", icon: SiNextdotjs },
-		{ name: "TypeScript", icon: SiTypescript },
-		{ name: "Tailwind CSS", icon: SiTailwindcss },
-		{ name: "Zod", icon: SiZod },
-		{ name: "Zustand", icon: FaCode },
+		{
+			category: "Frontend",
+			data: [
+				{ name: "React", icon: SiReact },
+				{ name: "TypeScript", icon: SiTypescript },
+				{ name: "Tailwind CSS", icon: SiTailwindcss },
+				{ name: "Zod", icon: SiZod },
+				{ name: "Zustand", icon: FaCode },
+				{ name: "Next.js", icon: SiNextdotjs },
+			],
+		},
+		{
+			category: "Backend",
+			data: [
+				{ name: "Go", icon: SiGo },
+				{ name: "Gin", icon: SiGin },
+			],
+		},
+		{
+			category: "Database",
+			data: [{ name: "PostgreSQL", icon: SiPostgresql }],
+		},
+		{
+			category: "DevOps & Tools",
+			data: [
+				{ name: "Docker", icon: SiDocker },
+				{ name: "Caddy", icon: SiCaddy },
+			],
+		},
 	],
 	preview: "from-blue-500/20 via-cyan-500/10 to-background",
 	images: [

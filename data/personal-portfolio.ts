@@ -1,6 +1,14 @@
 import { Globe } from "lucide-react";
 
-import { SiNextdotjs, SiTypescript, SiTailwindcss } from "react-icons/si";
+import {
+	SiReact,
+	SiNextdotjs,
+	SiTypescript,
+	SiTailwindcss,
+	SiMysql,
+	SiGithubactions,
+	SiDocker,
+} from "react-icons/si";
 
 export const personalPortfolio = {
 	number: "03",
@@ -10,13 +18,38 @@ export const personalPortfolio = {
 		"A personal portfolio website showcasing my development journey.",
 	description:
 		"A personal portfolio website showcasing my development journey, technical skills, featured projects, and articles. Designed to provide an overview of my experience and interests in software engineering.",
-	status: "Completed",
-	statusColor: "success",
+	overview: "-",
+	status: "In Development",
+	statusColor: "warning",
 	icon: Globe,
+	role: "Full-Stack Developer",
+	duration: "-",
+	type: "Personal Project",
 	technologies: [
-		{ name: "Next.js", icon: SiNextdotjs },
-		{ name: "TypeScript", icon: SiTypescript },
-		{ name: "Tailwind CSS", icon: SiTailwindcss },
+		{
+			category: "Frontend",
+			data: [
+				{ name: "React", icon: SiReact },
+				{ name: "TypeScript", icon: SiTypescript },
+				{ name: "Tailwind CSS", icon: SiTailwindcss },
+				{ name: "Next.js", icon: SiNextdotjs },
+			],
+		},
+		{
+			category: "Backend",
+			data: [{ name: "Next.js", icon: SiNextdotjs }],
+		},
+		{
+			category: "Database",
+			data: [{ name: "MySQL", icon: SiMysql }],
+		},
+		{
+			category: "DevOps & Tools",
+			data: [
+				{ name: "Github Action", icon: SiGithubactions },
+				{ name: "Docker", icon: SiDocker },
+			],
+		},
 	],
 	preview: "from-fuchsia-500/20 via-purple-500/10 to-background",
 	href: null,

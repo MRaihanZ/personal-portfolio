@@ -1,6 +1,16 @@
 import { ShoppingBag } from "lucide-react";
 
-import { SiGo, SiReact, SiPostgresql, SiDocker } from "react-icons/si";
+import {
+	SiGo,
+	SiGin,
+	SiReact,
+	SiPostgresql,
+	SiSupabase,
+	SiNginx,
+	SiDocker,
+	SiTypescript,
+	SiTailwindcss,
+} from "react-icons/si";
 
 export const subcommerce = {
 	number: "01",
@@ -10,14 +20,44 @@ export const subcommerce = {
 		"A subscription-based e-commerce platform designed to provide a seamless shopping experience.",
 	description:
 		"A subscription-based e-commerce platform designed to provide a seamless shopping experience. Built with a focus on structured backend architecture, product management, and subscription-oriented purchasing workflows.",
+	overview:
+		"Subcommerce is an e-commerce web application that allows users to purchase products or subscribe to certain products with flexible plans (monthly, quarterly, or yearly). The system also provides a seller dashboard to manage products, orders, and subscriptions.",
 	status: "Completed",
 	statusColor: "success",
 	icon: ShoppingBag,
+	role: "Full-Stack Developer",
+	duration: "Mar 2026 - Jun 2026 (± 4 months)",
+	type: "College Assignment",
 	technologies: [
-		{ name: "Go", icon: SiGo },
-		{ name: "React", icon: SiReact },
-		{ name: "PostgreSQL", icon: SiPostgresql },
-		{ name: "Docker", icon: SiDocker },
+		{
+			category: "Frontend",
+			data: [
+				{ name: "React", icon: SiReact },
+				{ name: "TypeScript", icon: SiTypescript },
+				{ name: "Tailwind CSS", icon: SiTailwindcss },
+			],
+		},
+		{
+			category: "Backend",
+			data: [
+				{ name: "Go", icon: SiGo },
+				{ name: "Gin", icon: SiGin },
+			],
+		},
+		{
+			category: "Database",
+			data: [
+				{ name: "PostgreSQL", icon: SiPostgresql },
+				{ name: "Supabase", icon: SiSupabase },
+			],
+		},
+		{
+			category: "DevOps & Tools",
+			data: [
+				{ name: "Nginx", icon: SiNginx },
+				{ name: "Docker", icon: SiDocker },
+			],
+		},
 	],
 	preview: "from-violet-500/20 via-indigo-500/10 to-background",
 	images: [

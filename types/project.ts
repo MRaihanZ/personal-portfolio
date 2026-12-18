@@ -7,12 +7,19 @@ export interface Project {
 	category: string;
 	shortDescription: string;
 	description: string;
+	overview: string;
 	status: string;
 	statusColor: string;
 	icon: LucideIcon;
+	role: string;
+	duration: string;
+	type: string;
 	technologies: {
-		name: string;
-		icon: IconType;
+		category: string;
+		data: {
+			name: string;
+			icon: IconType;
+		}[];
 	}[];
 	preview: string;
 	images?: {
