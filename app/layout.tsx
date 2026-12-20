@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 	},
 	description:
 		"Personal portfolio showcasing my software development projects, technical skills, and professional experience.",
-	applicationName: "Personal Portfolio",
+	applicationName: "Muhammad Raihan Zhafran Personal Portfolio",
 	openGraph: {
 		title: "Raihan | Software Engineer",
 		description:
