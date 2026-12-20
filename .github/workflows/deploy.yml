@@ -20,7 +20,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 22.24.0
           cache: pnpm
 
       - name: Install dependencies
@@ -39,7 +39,6 @@ jobs:
         uses: webfactory/ssh-agent@v0.9.1
         with:
           ssh-private-key: ${{ secrets.CPANEL_SSH_KEY }}
-          ssh-passphrase: ${{ secrets.CPANEL_SSH_PASSPHRASE }}
 
       - name: Deploy to cPanel via SSH
         env:
@@ -50,14 +49,13 @@ jobs:
         run: |
           mkdir -p ~/.ssh
           PORT="${SSH_PORT:-22}"
-          ssh-keyscan -p "$PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts
 
           rsync -avz --delete \
             --exclude='tmp' \
             --exclude='.htaccess' \
             --exclude='.env*' \
-            -e "ssh -p $PORT" \
+            -e "ssh -p $PORT -o StrictHostKeyChecking=accept-new" \
             .next/standalone/ "$SSH_USER@$SSH_HOST:$APP_DIR/"
 
-          ssh -p "$PORT" "$SSH_USER@$SSH_HOST" \
+          ssh -p "$PORT" -o StrictHostKeyChecking=accept-new "$SSH_USER@$SSH_HOST" \
             "mkdir -p $APP_DIR/tmp && touch $APP_DIR/tmp/restart.txt"
