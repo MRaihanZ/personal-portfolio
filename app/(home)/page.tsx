@@ -5,6 +5,7 @@ import Hero from "./_components/hero";
 import About from "./_components/about";
 import Skills from "./_components/skills";
 import Projects from "./_components/projects";
+import AiWorkflow from "./_components/aiWorkflow";
 import Experience from "./_components/experience";
 import Contact from "./_components/contact";
 import Footer from "./_components/footer";
@@ -32,6 +33,9 @@ export default function HomePage() {
 					<Suspense fallback={<LoadingProjects />}>
 						<Projects />
 					</Suspense>
+				</section>
+				<section id="ai-workflow">
+					<AiWorkflow />
 				</section>
 				<section id="experience">
 					<Experience />
