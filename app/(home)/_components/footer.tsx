@@ -124,7 +124,7 @@ export default function Footer() {
 								className="text-primary-light"
 							/>
 
-							<span>MyPortfolio</span>
+							<span>M Raihan Z</span>
 						</Link>
 
 						<p className="mt-5 text-sm leading-7 text-muted">
@@ -285,7 +285,7 @@ export default function Footer() {
 				{/* Footer Bottom */}
 				<div className="mt-14 flex flex-col gap-4 border-t border-border pt-7 sm:flex-row sm:items-center sm:justify-between">
 					<p className="text-sm text-muted">
-						© {currentYear} MyPortfolio. All rights reserved.
+						© {currentYear} M Raihan Z. All rights reserved.
 					</p>
 
 					<p className="flex items-center gap-2 text-sm text-muted">

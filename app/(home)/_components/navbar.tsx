@@ -121,7 +121,7 @@ export default function Navbar() {
 				>
 					<Code2 size={30} strokeWidth={2.5} className="text-primary-light" />
 
-					<span>MyPortfolio</span>
+					<span>M Raihan Z</span>
 				</Link>
 
 				{/* Desktop Navigation */}
