@@ -35,17 +35,20 @@ jobs:
           mkdir -p .next/standalone/.next
           cp -r .next/static .next/standalone/.next/static
 
+      - name: Setup SSH agent
+        uses: webfactory/ssh-agent@v0.9.1
+        with:
+          ssh-private-key: ${{ secrets.CPANEL_SSH_KEY }}
+          ssh-passphrase: ${{ secrets.CPANEL_SSH_PASSPHRASE }}
+
       - name: Deploy to cPanel via SSH
         env:
-          SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
           SSH_HOST: ${{ secrets.CPANEL_HOST }}
           SSH_USER: ${{ secrets.CPANEL_USER }}
           SSH_PORT: ${{ secrets.CPANEL_SSH_PORT }}
           APP_DIR: ${{ secrets.CPANEL_APP_DIR }}
         run: |
           mkdir -p ~/.ssh
-          echo "$SSH_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
           PORT="${SSH_PORT:-22}"
           ssh-keyscan -p "$PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts
 
@@ -53,8 +56,8 @@ jobs:
             --exclude='tmp' \
             --exclude='.htaccess' \
             --exclude='.env*' \
-            -e "ssh -i ~/.ssh/deploy_key -p $PORT" \
+            -e "ssh -p $PORT" \
             .next/standalone/ "$SSH_USER@$SSH_HOST:$APP_DIR/"
 
-          ssh -i ~/.ssh/deploy_key -p "$PORT" "$SSH_USER@$SSH_HOST" \
+          ssh -p "$PORT" "$SSH_USER@$SSH_HOST" \
             "mkdir -p $APP_DIR/tmp && touch $APP_DIR/tmp/restart.txt"
