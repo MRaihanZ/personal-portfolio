@@ -50,12 +50,9 @@ jobs:
           mkdir -p ~/.ssh
           PORT="${SSH_PORT:-22}"
 
-          rsync -avz --delete \
-            --exclude='tmp' \
-            --exclude='.htaccess' \
-            --exclude='.env*' \
-            -e "ssh -p $PORT -o StrictHostKeyChecking=accept-new" \
-            .next/standalone/ "$SSH_USER@$SSH_HOST:$APP_DIR/"
-
-          ssh -p "$PORT" -o StrictHostKeyChecking=accept-new "$SSH_USER@$SSH_HOST" \
-            "mkdir -p $APP_DIR/tmp && touch $APP_DIR/tmp/restart.txt"
+          tar -C .next/standalone \
+            --exclude='./tmp' \
+            --exclude='./.htaccess' \
+            --exclude='./.env*' \
+            -czf - . | ssh -p "$PORT" -o StrictHostKeyChecking=accept-new "$SSH_USER@$SSH_HOST" \
+            "mkdir -p '$APP_DIR' && rm -rf '$APP_DIR/.next' '$APP_DIR/public' && tar -xzf - -C '$APP_DIR' && mkdir -p '$APP_DIR/tmp' && touch '$APP_DIR/tmp/restart.txt'"
