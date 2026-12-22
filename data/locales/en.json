@@ -129,5 +129,68 @@
 				}
 			]
 		}
+	},
+	"hero": {
+		"availabilityBadge": "Open to Opportunities",
+		"headingPrefix": "Hi, I'm a",
+		"headingHighlight": "Software Engineer",
+		"description": "I build modern web applications with a focus on clean architecture, reliable backend systems, and intuitive user experiences. Passionate about solving problems through technology and continuously exploring better ways to build software.",
+		"technologies": [
+			{
+				"name": "Go",
+				"icon": "go"
+			},
+			{
+				"name": "React",
+				"icon": "react"
+			},
+			{
+				"name": "Next.js",
+				"icon": "nextjs"
+			},
+			{
+				"name": "PostgreSQL",
+				"icon": "postgresql"
+			},
+			{
+				"name": "Docker",
+				"icon": "docker"
+			}
+		],
+		"cta": {
+			"projectsLabel": "View My Projects",
+			"cvLabel": "Download CV",
+			"cvHref": "/cv.pdf"
+		},
+		"image": {
+			"src": "/images/hero-workspace.webp",
+			"alt": "Developer workspace featuring a computer setup and programming environment"
+		},
+		"statusCard": {
+			"title": "Building Projects",
+			"subtitle": "Always learning and improving"
+		},
+		"expertise": [
+			{
+				"title": "Web Development",
+				"description": "Building responsive and modern web applications with maintainable code.",
+				"icon": "laptop"
+			},
+			{
+				"title": "Backend & APIs",
+				"description": "Developing reliable REST APIs and scalable backend architectures.",
+				"icon": "server"
+			},
+			{
+				"title": "DevOps",
+				"description": "Exploring containerization, server management, and deployment workflows.",
+				"icon": "box"
+			},
+			{
+				"title": "Performance Focus",
+				"description": "Prioritizing efficient applications, optimized queries, and clean implementations.",
+				"icon": "gauge"
+			}
+		]
 	}
 }

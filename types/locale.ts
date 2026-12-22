@@ -94,8 +94,46 @@ export interface ExperienceSectionData {
 	};
 }
 
+export type HeroTechIcon = "go" | "react" | "nextjs" | "postgresql" | "docker";
+
+export type HeroExpertiseIcon = "laptop" | "server" | "box" | "gauge";
+
+export interface HeroTechnologyData {
+	name: string;
+	icon: HeroTechIcon;
+}
+
+export interface HeroExpertiseData {
+	title: string;
+	description: string;
+	icon: HeroExpertiseIcon;
+}
+
+export interface HeroSectionData {
+	availabilityBadge: string;
+	headingPrefix: string;
+	headingHighlight: string;
+	description: string;
+	technologies: HeroTechnologyData[];
+	cta: {
+		projectsLabel: string;
+		cvLabel: string;
+		cvHref: string;
+	};
+	image: {
+		src: string;
+		alt: string;
+	};
+	statusCard: {
+		title: string;
+		subtitle: string;
+	};
+	expertise: HeroExpertiseData[];
+}
+
 export interface LocaleData {
 	about: AboutSectionData;
 	contact: ContactSectionData;
 	experience: ExperienceSectionData;
+	hero: HeroSectionData;
 }

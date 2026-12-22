@@ -12,8 +12,10 @@ import {
 	Box,
 	Gauge,
 	CheckCircle2,
+	type LucideIcon,
 } from "lucide-react";
 
+import type { IconType } from "react-icons";
 import {
 	SiGo,
 	SiReact,
@@ -23,58 +25,36 @@ import {
 } from "react-icons/si";
 
 import activeNavbarIndex from "@/app/lib/activeNavbarIndex";
+import enLocale from "@/data/locales/en.json";
+import type {
+	HeroExpertiseIcon,
+	HeroSectionData,
+	HeroTechIcon,
+	LocaleData,
+} from "@/types/locale";
 
-const technologies = [
-	{
-		name: "Go",
-		icon: SiGo,
-	},
-	{
-		name: "React",
-		icon: SiReact,
-	},
-	{
-		name: "Next.js",
-		icon: SiNextdotjs,
-	},
-	{
-		name: "PostgreSQL",
-		icon: SiPostgresql,
-	},
-	{
-		name: "Docker",
-		icon: SiDocker,
-	},
-];
+const techIcons: Record<HeroTechIcon, IconType> = {
+	go: SiGo,
+	react: SiReact,
+	nextjs: SiNextdotjs,
+	postgresql: SiPostgresql,
+	docker: SiDocker,
+};
 
-const expertise = [
-	{
-		title: "Web Development",
-		description:
-			"Building responsive and modern web applications with maintainable code.",
-		icon: Laptop,
-	},
-	{
-		title: "Backend & APIs",
-		description:
-			"Developing reliable REST APIs and scalable backend architectures.",
-		icon: Server,
-	},
-	{
-		title: "DevOps",
-		description:
-			"Exploring containerization, server management, and deployment workflows.",
-		icon: Box,
-	},
-	{
-		title: "Performance Focus",
-		description:
-			"Prioritizing efficient applications, optimized queries, and clean implementations.",
-		icon: Gauge,
-	},
-];
+const expertiseIcons: Record<HeroExpertiseIcon, LucideIcon> = {
+	laptop: Laptop,
+	server: Server,
+	box: Box,
+	gauge: Gauge,
+};
 
-export default function Hero() {
+const defaultHeroData: HeroSectionData = (enLocale as LocaleData).hero;
+
+interface HeroProps {
+	data?: HeroSectionData;
+}
+
+export default function Hero({ data = defaultHeroData }: HeroProps) {
 	return (
 		<section
 			id="home"
@@ -97,7 +77,7 @@ export default function Hero() {
 							</span>
 
 							<span className="text-sm font-medium text-success">
-								Open to Opportunities
+								{data.availabilityBadge}
 							</span>
 						</div>
 
@@ -106,24 +86,21 @@ export default function Hero() {
 							id="hero-heading"
 							className="text-4xl leading-tight font-bold tracking-tight sm:text-5xl xl:text-6xl"
 						>
-							Hi, I&apos;m a
+							{data.headingPrefix}
 							<span className="mt-2 block bg-linear-to-r from-accent-blue to-primary-light bg-clip-text text-transparent">
-								Software Engineer
+								{data.headingHighlight}
 							</span>
 						</h1>
 
 						{/* Description */}
 						<p className="mt-6 max-w-xl text-base leading-8 text-foreground-secondary sm:text-lg">
-							I build modern web applications with a focus on clean
-							architecture, reliable backend systems, and intuitive user
-							experiences. Passionate about solving problems through technology
-							and continuously exploring better ways to build software.
+							{data.description}
 						</p>
 
 						{/* Technology Badges */}
 						<div className="mt-7 flex flex-wrap items-center gap-3">
-							{technologies.map((technology) => {
-								const Icon = technology.icon;
+							{data.technologies.map((technology) => {
+								const Icon = techIcons[technology.icon];
 
 								return (
 									<div
@@ -148,17 +125,17 @@ export default function Hero() {
 								className="inline-flex items-center gap-3 rounded-xl bg-primary px-6 py-3.5 font-semibold text-white shadow-lg shadow-primary/20 transition-all duration-200 hover:-translate-y-1 hover:bg-primary-hover hover:shadow-primary/30"
 							>
 								<Code2 size={19} />
-								View My Projects
+								{data.cta.projectsLabel}
 								<ArrowRight size={18} />
 							</Link>
 
 							<a
-								href="/cv.pdf"
+								href={data.cta.cvHref}
 								download
 								className="inline-flex items-center gap-3 rounded-xl border border-border bg-surface px-6 py-3.5 font-semibold text-foreground transition-all duration-200 hover:-translate-y-1 hover:border-primary/50 hover:bg-surface-elevated"
 							>
 								<FileText size={19} />
-								Download CV
+								{data.cta.cvLabel}
 							</a>
 						</div>
 					</div>
@@ -170,8 +147,8 @@ export default function Hero() {
 
 						<div className="relative overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl shadow-black/30">
 							<Image
-								src="/images/hero-workspace.webp"
-								alt="Developer workspace featuring a computer setup and programming environment"
+								src={data.image.src}
+								alt={data.image.alt}
 								width={1728}
 								height={1024}
 								priority
@@ -191,11 +168,11 @@ export default function Hero() {
 
 							<div>
 								<p className="text-sm font-semibold text-foreground">
-									Building Projects
+									{data.statusCard.title}
 								</p>
 
 								<p className="mt-1 text-xs text-muted">
-									Always learning and improving
+									{data.statusCard.subtitle}
 								</p>
 							</div>
 						</div>
@@ -204,18 +181,18 @@ export default function Hero() {
 
 				{/* Expertise Highlights */}
 				<div className="mt-24 flex flex-col border-y border-border py-8 sm:flex-row sm:flex-wrap">
-					{expertise.map((item, index) => {
-						const Icon = item.icon;
+					{data.expertise.map((item, index) => {
+						const Icon = expertiseIcons[item.icon];
 
 						return (
 							<div
 								key={item.title}
 								className={`flex flex-1 items-start gap-4 py-5 sm:min-w-1/2 sm:px-5 lg:min-w-0 lg:py-2 ${
-									index === expertise.length - 4
+									index === data.expertise.length - 4
 										? "border-none sm:border-solid sm:border-border sm:border-r" // component 1
-										: index === expertise.length - 3
+										: index === data.expertise.length - 3
 											? "border-none lg:border-solid lg:border-border lg:border-r" // component 2
-											: index === expertise.length - 2
+											: index === data.expertise.length - 2
 												? "border-none sm:border-solid sm:border-border sm:border-r" // component 3
 												: "" // component 4
 								}`}
