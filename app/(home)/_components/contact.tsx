@@ -1,31 +1,28 @@
 import Link from "next/link";
 
 import { ArrowUpRight, Mail, Send, Sparkles } from "lucide-react";
-import { SiGithub, SiYoutube } from "react-icons/si";
+import type { IconType } from "react-icons";
+import { SiGithub } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa6";
+import enLocale from "@/data/locales/en.json";
+import type {
+	ContactSectionData,
+	ContactSocialIcon,
+	LocaleData,
+} from "@/types/locale";
 
-const socialLinks = [
-	{
-		name: "GitHub",
-		username: "@MRaihanZ",
-		href: "https://github.com/MRaihanZ",
-		icon: SiGithub,
-	},
-	{
-		name: "LinkedIn",
-		username: "Muhammad Raihan Zhafran",
-		href: "https://linkedin.com/in/muhammad-raihan-zhafran",
-		icon: FaLinkedin,
-	},
-	// {
-	// 	name: "YouTube",
-	// 	username: "@yourusername",
-	// 	href: "https://youtube.com/@yourusername",
-	// 	icon: SiYoutube,
-	// },
-];
+const socialIcons: Record<ContactSocialIcon, IconType> = {
+	github: SiGithub,
+	linkedin: FaLinkedin,
+};
 
-export default function Contact() {
+const defaultContactData: ContactSectionData = (enLocale as LocaleData).contact;
+
+interface ContactProps {
+	data?: ContactSectionData;
+}
+
+export default function Contact({ data = defaultContactData }: ContactProps) {
 	return (
 		<section
 			id="contact"
@@ -50,7 +47,7 @@ export default function Contact() {
 							</span>
 
 							<span className="text-sm font-medium text-success">
-								Open to Opportunities
+								{data.availabilityBadge}
 							</span>
 						</div>
 
@@ -59,26 +56,24 @@ export default function Contact() {
 							id="contact-heading"
 							className="max-w-3xl text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl"
 						>
-							Let&apos;s Build Something{" "}
+							{data.headingPrefix}{" "}
 							<span className="bg-linear-to-r from-accent-blue to-primary-light bg-clip-text text-transparent">
-								Amazing Together
+								{data.headingHighlight}
 							</span>
 						</h2>
 
 						{/* Description */}
 						<p className="mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg">
-							Have a project in mind, an interesting opportunity, or just want
-							to talk about technology? I&apos;d love to hear from you. Feel
-							free to reach out, and let&apos;s connect!
+							{data.description}
 						</p>
 
 						{/* Email CTA */}
 						<Link
-							href="mailto:contact@mraihanz.my.id"
+							href={`mailto:${data.emailCta.email}`}
 							className="group mt-9 inline-flex items-center gap-3 rounded-xl bg-primary px-7 py-4 font-semibold text-white shadow-lg shadow-primary/20 transition-all duration-200 hover:-translate-y-1 hover:bg-primary-hover hover:shadow-primary/30"
 						>
 							<Send size={19} />
-							Get In Touch
+							{data.emailCta.label}
 							<ArrowUpRight
 								size={19}
 								className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
@@ -90,7 +85,7 @@ export default function Contact() {
 							<span className="h-px flex-1 bg-border" />
 
 							<span className="text-xs font-semibold tracking-widest text-muted">
-								OR FIND ME ON
+								{data.dividerLabel}
 							</span>
 
 							<span className="h-px flex-1 bg-border" />
@@ -98,8 +93,8 @@ export default function Contact() {
 
 						{/* Social Links */}
 						<div className="flex flex-wrap justify-center gap-4">
-							{socialLinks.map((social) => {
-								const Icon = social.icon;
+							{data.socialLinks.map((social) => {
+								const Icon = socialIcons[social.icon];
 
 								return (
 									<Link
@@ -134,12 +129,12 @@ export default function Contact() {
 						<div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-sm text-muted">
 							<span className="flex items-center gap-2">
 								<Mail size={17} className="text-primary-light" />
-								contact@mraihanz.my.id
+								{data.emailCta.email}
 							</span>
 
 							<span className="flex items-center gap-2">
 								<Sparkles size={17} className="text-primary-light" />
-								Always Open to Learning
+								{data.footerTagline}
 							</span>
 						</div>
 					</div>

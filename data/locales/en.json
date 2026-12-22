@@ -34,5 +34,31 @@
 				"icon": "lightbulb"
 			}
 		]
+	},
+	"contact": {
+		"availabilityBadge": "Open to Opportunities",
+		"headingPrefix": "Let's Build Something",
+		"headingHighlight": "Amazing Together",
+		"description": "Have a project in mind, an interesting opportunity, or just want to talk about technology? I'd love to hear from you. Feel free to reach out, and let's connect!",
+		"emailCta": {
+			"label": "Get In Touch",
+			"email": "contact@mraihanz.my.id"
+		},
+		"dividerLabel": "OR FIND ME ON",
+		"socialLinks": [
+			{
+				"name": "GitHub",
+				"username": "@MRaihanZ",
+				"href": "https://github.com/MRaihanZ",
+				"icon": "github"
+			},
+			{
+				"name": "LinkedIn",
+				"username": "Muhammad Raihan Zhafran",
+				"href": "https://linkedin.com/in/muhammad-raihan-zhafran",
+				"icon": "linkedin"
+			}
+		],
+		"footerTagline": "Always Open to Learning"
 	}
 }
