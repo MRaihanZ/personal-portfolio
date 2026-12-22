@@ -4,33 +4,28 @@ import {
 	Lightbulb,
 	Target,
 	ArrowUpRight,
+	type LucideIcon,
 } from "lucide-react";
+import enLocale from "@/data/locales/en.json";
+import type {
+	AboutCardIcon,
+	AboutSectionData,
+	LocaleData,
+} from "@/types/locale";
 
-const aboutCards = [
-	{
-		title: "Education",
-		subtitle: "Academic Background",
-		description:
-			"Graduated with a degree in Computer Science from Universitas Gunadarma, where I developed my foundation in programming, software development, and computer science fundamentals.",
-		icon: GraduationCap,
-	},
-	{
-		title: "Development Interests",
-		subtitle: "Areas of Interest",
-		description:
-			"Interested in full-stack web development, backend engineering, database management, API design, and infrastructure. Always curious about exploring new technologies and development approaches.",
-		icon: Code2,
-	},
-	{
-		title: "Problem Solving",
-		subtitle: "Development Approach",
-		description:
-			"I approach problems by understanding their root causes, breaking them into manageable parts, and finding practical solutions. I value simplicity, maintainability, and continuous improvement.",
-		icon: Lightbulb,
-	},
-];
+const aboutCardIcons: Record<AboutCardIcon, LucideIcon> = {
+	graduationCap: GraduationCap,
+	code2: Code2,
+	lightbulb: Lightbulb,
+};
 
-export default function About() {
+const defaultAboutData: AboutSectionData = (enLocale as LocaleData).about;
+
+interface AboutProps {
+	data?: AboutSectionData;
+}
+
+export default function About({ data = defaultAboutData }: AboutProps) {
 	return (
 		<section
 			id="about"
@@ -44,7 +39,7 @@ export default function About() {
 						<span className="h-0.5 w-8 bg-primary-light" />
 
 						<span className="text-sm font-semibold tracking-[0.2em] text-primary-light">
-							ABOUT ME
+							{data.eyebrow}
 						</span>
 					</div>
 
@@ -52,16 +47,14 @@ export default function About() {
 						id="about-heading"
 						className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
 					>
-						Get to Know{" "}
+						{data.headingPrefix}{" "}
 						<span className="bg-linear-to-r from-accent-blue to-primary-light bg-clip-text text-transparent">
-							Me
+							{data.headingHighlight}
 						</span>
 					</h2>
 
 					<p className="mt-5 max-w-2xl text-base leading-8 text-muted">
-						A software developer passionate about building meaningful
-						applications, exploring technologies, and continuously improving my
-						engineering skills.
+						{data.intro}
 					</p>
 				</div>
 
@@ -70,31 +63,13 @@ export default function About() {
 					{/* About Description */}
 					<div className="flex flex-1 flex-col">
 						<h3 className="text-2xl font-bold text-foreground">
-							A Little About Myself
+							{data.bioHeading}
 						</h3>
 
 						<div className="mt-6 flex flex-col gap-5 text-base leading-8 text-foreground-secondary">
-							<p>
-								I&apos;m a software developer with an academic background in
-								Computer Science and a strong interest in web application
-								development. I enjoy turning ideas into functional applications
-								and understanding how different technologies work together.
-							</p>
-
-							<p>
-								My development journey has allowed me to explore both frontend
-								and backend engineering, from building interactive user
-								interfaces to designing REST APIs, managing databases, and
-								configuring application servers.
-							</p>
-
-							<p>
-								Beyond writing code, I enjoy exploring new technologies,
-								understanding software architecture, and finding better ways to
-								solve engineering problems. I&apos;m particularly interested in
-								building applications that are maintainable, efficient, and
-								reliable.
-							</p>
+							{data.paragraphs.map((paragraph, index) => (
+								<p key={index}>{paragraph}</p>
+							))}
 						</div>
 
 						{/* Personal Approach */}
@@ -105,14 +80,11 @@ export default function About() {
 
 							<div>
 								<h4 className="font-semibold text-foreground">
-									My Development Philosophy
+									{data.philosophy.title}
 								</h4>
 
 								<p className="mt-2 text-sm leading-7 text-muted">
-									I believe good software isn&apos;t just about making things
-									work. It&apos;s about writing maintainable code, choosing the
-									right tools, and building solutions that remain reliable as
-									they grow.
+									{data.philosophy.description}
 								</p>
 							</div>
 						</div>
@@ -120,8 +92,8 @@ export default function About() {
 
 					{/* About Information Cards */}
 					<div className="flex flex-1 flex-col gap-5">
-						{aboutCards.map((card) => {
-							const Icon = card.icon;
+						{data.cards.map((card) => {
+							const Icon = aboutCardIcons[card.icon];
 
 							return (
 								<article
