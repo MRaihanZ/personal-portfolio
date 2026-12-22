@@ -46,7 +46,56 @@ export interface ContactSectionData {
 	footerTagline: string;
 }
 
+export interface EducationItemData {
+	institution: string;
+	degree: string;
+	period: string;
+	location: string;
+	description: string;
+	type: string;
+}
+
+export interface ExperienceItemData {
+	company: string;
+	role: string;
+	period: string;
+	employmentType: string;
+	location: string;
+	description: string;
+	responsibilities: string[];
+}
+
+export interface TrainingItemData {
+	title: string;
+	institution: string;
+	period: string;
+}
+
+export interface ExperienceSectionData {
+	eyebrow: string;
+	headingPrefix: string;
+	headingHighlight: string;
+	intro: string;
+	educationSection: {
+		title: string;
+		subtitle: string;
+		items: EducationItemData[];
+	};
+	experienceSection: {
+		title: string;
+		subtitle: string;
+		contributionsHeading: string;
+		items: ExperienceItemData[];
+	};
+	trainingSection: {
+		title: string;
+		subtitle: string;
+		items: TrainingItemData[];
+	};
+}
+
 export interface LocaleData {
 	about: AboutSectionData;
 	contact: ContactSectionData;
+	experience: ExperienceSectionData;
 }

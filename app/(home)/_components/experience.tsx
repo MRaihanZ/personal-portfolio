@@ -7,64 +7,19 @@ import {
 	ArrowUpRight,
 	Code2,
 } from "lucide-react";
+import enLocale from "@/data/locales/en.json";
+import type { ExperienceSectionData, LocaleData } from "@/types/locale";
 
-const education = [
-	{
-		institution: "Universitas Gunadarma",
-		degree: "Bachelor's Degree in Informatics",
-		period: "Academic Background",
-		location: "Indonesia",
-		description:
-			"Studied Computer Science with a focus on programming, software engineering, algorithms, database management, and web development. Developed a strong foundation in software development principles and practical application through academic projects.",
-		type: "Education",
-	},
-];
+const defaultExperienceData: ExperienceSectionData = (enLocale as LocaleData)
+	.experience;
 
-const experiences = [
-	{
-		company: "Arko Internasional",
-		role: "WordPress Developer",
-		period: "Professional Experience",
-		employmentType: "Freelance",
-		location: "Indonesia",
-		description:
-			"Worked as a freelance web developer, developing a company profile website using WordPress. Customized website themes and implemented layouts and features to meet the company's requirements and design expectations.",
-		responsibilities: [
-			"Custom WordPress theme development using PHP.",
-			"Implementation of website layouts based on UI/UX designs.",
-			"Customization of website structures, templates, and features according to business requirements.",
-		],
-	},
-	{
-		company: "Kawal RUU Sisdiknas",
-		role: "Web Developer",
-		period: "Professional Experience",
-		employmentType: "Internship",
-		location: "Indonesia",
-		description:
-			"Contributed to the development of an educational news portal using PHP and MySQL. Also participated in managing news content and supporting social media publication to help deliver educational information to a wider audience.",
-		responsibilities: [
-			"News portal development using PHP and MySQL.",
-			"Management and presentation of educational news content.",
-			"Creation and management of social media posts and content distribution.",
-		],
-	},
-];
+interface ExperienceProps {
+	data?: ExperienceSectionData;
+}
 
-const training = [
-	{
-		title: "Basic Web Application Development",
-		institution: "Universitas Gunadarma",
-		period: "May 25 - June 6, 2026",
-	},
-	{
-		title: "Basic Web Application Design",
-		institution: "Universitas Gunadarma",
-		period: "September 22 - 27, 2025",
-	},
-];
-
-export default function Experience() {
+export default function Experience({
+	data = defaultExperienceData,
+}: ExperienceProps) {
 	return (
 		<section
 			id="experience"
@@ -80,7 +35,7 @@ export default function Experience() {
 						<span className="h-0.5 w-8 bg-primary-light" />
 
 						<span className="text-sm font-semibold tracking-[0.2em] text-primary-light">
-							EXPERIENCE & EDUCATION
+							{data.eyebrow}
 						</span>
 					</div>
 
@@ -88,16 +43,14 @@ export default function Experience() {
 						id="experience-heading"
 						className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
 					>
-						My Professional{" "}
+						{data.headingPrefix}{" "}
 						<span className="bg-linear-to-r from-accent-blue to-primary-light bg-clip-text text-transparent">
-							Journey
+							{data.headingHighlight}
 						</span>
 					</h2>
 
 					<p className="mt-5 max-w-2xl text-base leading-8 text-muted">
-						My academic background and professional experiences have shaped my
-						journey in software development, providing opportunities to apply my
-						knowledge and develop practical engineering skills.
+						{data.intro}
 					</p>
 				</div>
 
@@ -111,14 +64,18 @@ export default function Experience() {
 							</div>
 
 							<div>
-								<h3 className="text-xl font-bold text-foreground">Education</h3>
+								<h3 className="text-xl font-bold text-foreground">
+									{data.educationSection.title}
+								</h3>
 
-								<p className="mt-1 text-sm text-muted">Academic Background</p>
+								<p className="mt-1 text-sm text-muted">
+									{data.educationSection.subtitle}
+								</p>
 							</div>
 						</div>
 
 						<div className="relative ml-2 flex flex-col gap-8 border-l border-border pl-8">
-							{education.map((item) => (
+							{data.educationSection.items.map((item) => (
 								<article
 									key={item.institution}
 									className="relative rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5"
@@ -167,15 +124,17 @@ export default function Experience() {
 
 							<div>
 								<h3 className="text-xl font-bold text-foreground">
-									Professional Experience
+									{data.experienceSection.title}
 								</h3>
 
-								<p className="mt-1 text-sm text-muted">Work & Contributions</p>
+								<p className="mt-1 text-sm text-muted">
+									{data.experienceSection.subtitle}
+								</p>
 							</div>
 						</div>
 
 						<div className="relative ml-2 flex flex-col gap-8 border-l border-border pl-8">
-							{experiences.map((item) => (
+							{data.experienceSection.items.map((item) => (
 								<article
 									key={item.company}
 									className="relative rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5"
@@ -211,7 +170,7 @@ export default function Experience() {
 									{/* Responsibilities */}
 									<div className="mt-5 border-t border-border pt-5">
 										<h5 className="mb-4 text-sm font-semibold text-foreground">
-											Key Contributions
+											{data.experienceSection.contributionsHeading}
 										</h5>
 
 										<ul className="flex flex-col gap-3">
@@ -245,17 +204,17 @@ export default function Experience() {
 
 						<div>
 							<h3 className="text-xl font-bold text-foreground">
-								Professional Development
+								{data.trainingSection.title}
 							</h3>
 
 							<p className="mt-1 text-sm text-muted">
-								Training & Additional Learning
+								{data.trainingSection.subtitle}
 							</p>
 						</div>
 					</div>
 
 					<div className="mt-7 flex flex-col sm:flex-row flex-wrap gap-5">
-						{training.map((item) => (
+						{data.trainingSection.items.map((item) => (
 							<article
 								key={item.title}
 								className="flex min-w-0 flex-1 flex-col rounded-xl border border-border bg-background-secondary p-5 sm:basis-[calc(50%-10px)]"

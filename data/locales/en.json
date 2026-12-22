@@ -60,5 +60,74 @@
 			}
 		],
 		"footerTagline": "Always Open to Learning"
+	},
+	"experience": {
+		"eyebrow": "EXPERIENCE & EDUCATION",
+		"headingPrefix": "My Professional",
+		"headingHighlight": "Journey",
+		"intro": "My academic background and professional experiences have shaped my journey in software development, providing opportunities to apply my knowledge and develop practical engineering skills.",
+		"educationSection": {
+			"title": "Education",
+			"subtitle": "Academic Background",
+			"items": [
+				{
+					"institution": "Universitas Gunadarma",
+					"degree": "Bachelor's Degree in Informatics",
+					"period": "Academic Background",
+					"location": "Indonesia",
+					"description": "Studied Computer Science with a focus on programming, software engineering, algorithms, database management, and web development. Developed a strong foundation in software development principles and practical application through academic projects.",
+					"type": "Education"
+				}
+			]
+		},
+		"experienceSection": {
+			"title": "Professional Experience",
+			"subtitle": "Work & Contributions",
+			"contributionsHeading": "Key Contributions",
+			"items": [
+				{
+					"company": "Arko Internasional",
+					"role": "WordPress Developer",
+					"period": "Professional Experience",
+					"employmentType": "Freelance",
+					"location": "Indonesia",
+					"description": "Worked as a freelance web developer, developing a company profile website using WordPress. Customized website themes and implemented layouts and features to meet the company's requirements and design expectations.",
+					"responsibilities": [
+						"Custom WordPress theme development using PHP.",
+						"Implementation of website layouts based on UI/UX designs.",
+						"Customization of website structures, templates, and features according to business requirements."
+					]
+				},
+				{
+					"company": "Kawal RUU Sisdiknas",
+					"role": "Web Developer",
+					"period": "Professional Experience",
+					"employmentType": "Internship",
+					"location": "Indonesia",
+					"description": "Contributed to the development of an educational news portal using PHP and MySQL. Also participated in managing news content and supporting social media publication to help deliver educational information to a wider audience.",
+					"responsibilities": [
+						"News portal development using PHP and MySQL.",
+						"Management and presentation of educational news content.",
+						"Creation and management of social media posts and content distribution."
+					]
+				}
+			]
+		},
+		"trainingSection": {
+			"title": "Professional Development",
+			"subtitle": "Training & Additional Learning",
+			"items": [
+				{
+					"title": "Basic Web Application Development",
+					"institution": "Universitas Gunadarma",
+					"period": "May 25 - June 6, 2026"
+				},
+				{
+					"title": "Basic Web Application Design",
+					"institution": "Universitas Gunadarma",
+					"period": "September 22 - 27, 2025"
+				}
+			]
+		}
 	}
 }
