@@ -1,0 +1,411 @@
+{
+	"about": {
+		"eyebrow": "TENTANG SAYA",
+		"headingPrefix": "Kenali Saya",
+		"headingHighlight": "Lebih Dekat",
+		"intro": "Seorang pengembang perangkat lunak yang bersemangat membangun aplikasi bermanfaat, mengeksplorasi teknologi baru, dan terus meningkatkan kemampuan rekayasa perangkat lunak.",
+		"bioHeading": "Sedikit Tentang Diri Saya",
+		"paragraphs": [
+			"Saya seorang pengembang perangkat lunak dengan latar belakang akademis di bidang Ilmu Komputer dan minat yang kuat pada pengembangan aplikasi web. Saya senang mewujudkan ide menjadi aplikasi yang fungsional serta memahami bagaimana berbagai teknologi bekerja bersama.",
+			"Perjalanan pengembangan saya memungkinkan saya mengeksplorasi rekayasa frontend maupun backend, mulai dari membangun antarmuka pengguna yang interaktif hingga merancang REST API, mengelola basis data, dan mengonfigurasi server aplikasi.",
+			"Selain menulis kode, saya senang mengeksplorasi teknologi baru, memahami arsitektur perangkat lunak, dan mencari cara yang lebih baik untuk memecahkan masalah rekayasa. Saya sangat tertarik membangun aplikasi yang mudah dirawat, efisien, dan andal."
+		],
+		"philosophy": {
+			"title": "Filosofi Pengembangan Saya",
+			"description": "Saya percaya perangkat lunak yang baik bukan hanya sekadar berjalan. Lebih dari itu, ini tentang menulis kode yang mudah dirawat, memilih alat yang tepat, dan membangun solusi yang tetap andal seiring pertumbuhannya."
+		},
+		"cards": [
+			{
+				"title": "Pendidikan",
+				"subtitle": "Latar Belakang Akademis",
+				"description": "Lulus dengan gelar di bidang Ilmu Komputer dari Universitas Gunadarma, tempat saya membangun dasar pemrograman, pengembangan perangkat lunak, dan fundamental ilmu komputer.",
+				"icon": "graduationCap"
+			},
+			{
+				"title": "Minat Pengembangan",
+				"subtitle": "Bidang Minat",
+				"description": "Tertarik pada pengembangan web full-stack, rekayasa backend, manajemen basis data, perancangan API, dan infrastruktur. Selalu ingin tahu untuk mengeksplorasi teknologi dan pendekatan pengembangan baru.",
+				"icon": "code2"
+			},
+			{
+				"title": "Pemecahan Masalah",
+				"subtitle": "Pendekatan Pengembangan",
+				"description": "Saya mendekati masalah dengan memahami akar penyebabnya, memecahnya menjadi bagian yang lebih terkelola, dan mencari solusi yang praktis. Saya mengutamakan kesederhanaan, kemudahan perawatan, dan perbaikan berkelanjutan.",
+				"icon": "lightbulb"
+			}
+		]
+	},
+	"contact": {
+		"availabilityBadge": "Terbuka untuk Peluang",
+		"headingPrefix": "Mari Bangun Sesuatu yang",
+		"headingHighlight": "Luar Biasa Bersama",
+		"description": "Punya ide proyek, peluang menarik, atau sekadar ingin berdiskusi tentang teknologi? Saya akan senang mendengarnya. Jangan ragu untuk menghubungi saya dan mari terhubung!",
+		"emailCta": {
+			"label": "Hubungi Saya",
+			"email": "contact@mraihanz.my.id"
+		},
+		"dividerLabel": "ATAU TEMUKAN SAYA DI",
+		"socialLinks": [
+			{
+				"name": "GitHub",
+				"username": "@MRaihanZ",
+				"href": "https://github.com/MRaihanZ",
+				"icon": "github"
+			},
+			{
+				"name": "LinkedIn",
+				"username": "Muhammad Raihan Zhafran",
+				"href": "https://linkedin.com/in/muhammad-raihan-zhafran",
+				"icon": "linkedin"
+			}
+		],
+		"footerTagline": "Selalu Terbuka untuk Belajar"
+	},
+	"experience": {
+		"eyebrow": "PENGALAMAN & PENDIDIKAN",
+		"headingPrefix": "Perjalanan",
+		"headingHighlight": "Profesional Saya",
+		"intro": "Latar belakang akademis dan pengalaman profesional saya telah membentuk perjalanan saya di dunia pengembangan perangkat lunak, memberi kesempatan untuk menerapkan ilmu dan mengasah keterampilan rekayasa praktis.",
+		"educationSection": {
+			"title": "Pendidikan",
+			"subtitle": "Latar Belakang Akademis",
+			"items": [
+				{
+					"institution": "Universitas Gunadarma",
+					"degree": "Sarjana Informatika",
+					"period": "Latar Belakang Akademis",
+					"location": "Indonesia",
+					"description": "Mempelajari Ilmu Komputer dengan fokus pada pemrograman, rekayasa perangkat lunak, algoritma, manajemen basis data, dan pengembangan web. Membangun fondasi yang kuat dalam prinsip pengembangan perangkat lunak serta penerapannya melalui proyek akademis.",
+					"type": "Pendidikan"
+				}
+			]
+		},
+		"experienceSection": {
+			"title": "Pengalaman Profesional",
+			"subtitle": "Pekerjaan & Kontribusi",
+			"contributionsHeading": "Kontribusi Utama",
+			"items": [
+				{
+					"company": "Arko Internasional",
+					"role": "WordPress Developer",
+					"period": "Pengalaman Profesional",
+					"employmentType": "Freelance",
+					"location": "Indonesia",
+					"description": "Bekerja sebagai pengembang web freelance dalam membangun situs profil perusahaan menggunakan WordPress. Menyesuaikan tema situs serta mengimplementasikan tata letak dan fitur sesuai kebutuhan dan desain perusahaan.",
+					"responsibilities": [
+						"Pengembangan tema WordPress kustom menggunakan PHP.",
+						"Implementasi tata letak situs berdasarkan desain UI/UX.",
+						"Kustomisasi struktur situs, template, dan fitur sesuai kebutuhan bisnis."
+					]
+				},
+				{
+					"company": "Kawal RUU Sisdiknas",
+					"role": "Web Developer",
+					"period": "Pengalaman Profesional",
+					"employmentType": "Magang",
+					"location": "Indonesia",
+					"description": "Berkontribusi dalam pengembangan portal berita pendidikan menggunakan PHP dan MySQL. Juga berpartisipasi dalam pengelolaan konten berita serta mendukung publikasi media sosial untuk menjangkau audiens yang lebih luas.",
+					"responsibilities": [
+						"Pengembangan portal berita menggunakan PHP dan MySQL.",
+						"Pengelolaan dan penyajian konten berita pendidikan.",
+						"Pembuatan dan pengelolaan unggahan media sosial serta distribusi konten."
+					]
+				}
+			]
+		},
+		"trainingSection": {
+			"title": "Pengembangan Profesional",
+			"subtitle": "Pelatihan & Pembelajaran Tambahan",
+			"items": [
+				{
+					"title": "Basic Web Application Development",
+					"institution": "Universitas Gunadarma",
+					"period": "25 Mei - 6 Juni 2026"
+				},
+				{
+					"title": "Basic Web Application Design",
+					"institution": "Universitas Gunadarma",
+					"period": "22 - 27 September 2025"
+				}
+			]
+		}
+	},
+	"hero": {
+		"availabilityBadge": "Terbuka untuk Peluang",
+		"headingPrefix": "Halo, saya seorang",
+		"headingHighlight": "Software Engineer",
+		"description": "Saya membangun aplikasi web modern dengan fokus pada arsitektur yang bersih, sistem backend yang andal, dan pengalaman pengguna yang intuitif. Bersemangat memecahkan masalah melalui teknologi dan terus mencari cara yang lebih baik dalam membangun perangkat lunak.",
+		"technologies": [
+			{
+				"name": "Go",
+				"icon": "go"
+			},
+			{
+				"name": "React",
+				"icon": "react"
+			},
+			{
+				"name": "Next.js",
+				"icon": "nextjs"
+			},
+			{
+				"name": "PostgreSQL",
+				"icon": "postgresql"
+			},
+			{
+				"name": "Docker",
+				"icon": "docker"
+			}
+		],
+		"cta": {
+			"projectsLabel": "Lihat Proyek Saya",
+			"cvLabel": "Unduh CV",
+			"cvHref": "/cv.pdf"
+		},
+		"image": {
+			"src": "/images/hero-workspace.webp",
+			"alt": "Ruang kerja developer dengan perangkat komputer dan lingkungan pemrograman"
+		},
+		"statusCard": {
+			"title": "Membangun Proyek",
+			"subtitle": "Selalu belajar dan berkembang"
+		},
+		"expertise": [
+			{
+				"title": "Pengembangan Web",
+				"description": "Membangun aplikasi web yang responsif dan modern dengan kode yang mudah dirawat.",
+				"icon": "laptop"
+			},
+			{
+				"title": "Backend & API",
+				"description": "Mengembangkan REST API yang andal dan arsitektur backend yang skalabel.",
+				"icon": "server"
+			},
+			{
+				"title": "DevOps",
+				"description": "Mengeksplorasi kontainerisasi, manajemen server, dan alur deployment.",
+				"icon": "box"
+			},
+			{
+				"title": "Fokus Performa",
+				"description": "Mengutamakan aplikasi yang efisien, kueri yang teroptimasi, dan implementasi yang bersih.",
+				"icon": "gauge"
+			}
+		]
+	},
+	"imageCarousel": {
+		"previewAltLabel": "pratinjau",
+		"previousImageAriaLabel": "Gambar proyek sebelumnya",
+		"nextImageAriaLabel": "Gambar proyek berikutnya",
+		"emptyTitleSuffix": "Pratinjau",
+		"emptySubtitle": "Tangkapan layar akan muncul di sini",
+		"goToSlideAriaLabelPrefix": "Ke slide"
+	},
+	"projectModal": {
+		"closeAriaLabel": "Tutup modal proyek",
+		"githubRepoAriaLabelSuffix": "repositori GitHub",
+		"liveDemoLabel": "Demo Langsung",
+		"liveDemoAriaLabelPrefix": "Buka",
+		"liveDemoAriaLabelSuffix": "demo langsung",
+		"overviewHeading": "Ringkasan Proyek",
+		"metadata": {
+			"role": "Peran",
+			"duration": "Durasi",
+			"type": "Tipe",
+			"repository": "Repositori",
+			"emptyValue": "-"
+		},
+		"keyFeaturesHeading": "Fitur Utama",
+		"emptyKeyFeatures": "Fitur utama akan segera ditambahkan.",
+		"techStackHeading": "Teknologi yang Digunakan",
+		"emptyTechStack": "Daftar teknologi akan segera ditambahkan.",
+		"systemArchitectureHeading": "Arsitektur Sistem",
+		"systemArchitectureAltSuffix": "arsitektur sistem"
+	},
+	"projects": {
+		"eyebrow": "PROYEK UNGGULAN",
+		"headingPrefix": "Proyek yang Telah",
+		"headingHighlight": "Saya Bangun",
+		"intro": "Kumpulan proyek yang telah saya kembangkan, mengeksplorasi berbagai aspek rekayasa perangkat lunak mulai dari aplikasi web full-stack hingga antarmuka frontend dan eksperimen pribadi.",
+		"projectBadgePrefix": "PROYEK",
+		"viewDetailsLabel": "Lihat Detail",
+		"viewDetailsAriaLabelPrefix": "Lihat detail",
+		"viewDetailsAriaLabelSuffix": "",
+		"ctaLabel": "Tertarik dengan Karya Saya?"
+	},
+	"skills": {
+		"eyebrow": "KEAHLIAN TEKNIS",
+		"headingPrefix": "Teknologi yang",
+		"headingHighlight": "Saya Gunakan",
+		"intro": "Teknologi dan alat yang saya gunakan untuk membangun aplikasi web, mengembangkan sistem backend, mengelola basis data, dan menjaga lingkungan pengembangan.",
+		"categories": [
+			{
+				"title": "Pengembangan Frontend",
+				"description": "Membangun aplikasi web yang responsif dan interaktif dengan framework JavaScript modern serta arsitektur berbasis komponen.",
+				"icon": "code2",
+				"skills": [
+					{ "name": "HTML5", "icon": "html5" },
+					{ "name": "CSS3", "icon": "css3" },
+					{ "name": "JavaScript", "icon": "javascript" },
+					{ "name": "TypeScript", "icon": "typescript" },
+					{ "name": "React", "icon": "react" },
+					{ "name": "Next.js", "icon": "nextjs" },
+					{ "name": "Tailwind CSS", "icon": "tailwindcss" },
+					{ "name": "Bootstrap", "icon": "bootstrap" }
+				]
+			},
+			{
+				"title": "Pengembangan Backend",
+				"description": "Mengembangkan RESTful API, mengimplementasikan sistem autentikasi, dan membangun aplikasi backend yang mudah dirawat.",
+				"icon": "server",
+				"skills": [
+					{ "name": "Go", "icon": "go" },
+					{ "name": "PHP", "icon": "php" },
+					{ "name": "Laravel", "icon": "laravel" },
+					{ "name": "REST API", "icon": "restApi" }
+				]
+			},
+			{
+				"title": "Teknologi Basis Data",
+				"description": "Bekerja dengan basis data relasional dan solusi caching untuk merancang struktur data yang efisien serta mengelola data aplikasi.",
+				"icon": "database",
+				"skills": [
+					{ "name": "PostgreSQL", "icon": "postgresql" },
+					{ "name": "Redis", "icon": "redis" },
+					{ "name": "SQLite", "icon": "sqlite" },
+					{ "name": "MariaDB", "icon": "mariadb" }
+				]
+			},
+			{
+				"title": "DevOps & Alat Pengembangan",
+				"description": "Mengelola lingkungan pengembangan, mengontainerisasi aplikasi, dan mengonfigurasi server untuk deployment serta pemeliharaan.",
+				"icon": "workflow",
+				"skills": [
+					{ "name": "Docker", "icon": "docker" },
+					{ "name": "Nginx", "icon": "nginx" },
+					{ "name": "Linux", "icon": "linux" },
+					{ "name": "Git", "icon": "git" },
+					{ "name": "GitHub", "icon": "github" },
+					{ "name": "Vite", "icon": "vite" }
+				]
+			}
+		],
+		"learningBanner": {
+			"title": "Selalu Belajar, Selalu Berkembang",
+			"description": "Teknologi tidak pernah berhenti berkembang, begitu pula saya. Saya terus mengeksplorasi alat baru, meningkatkan praktik rekayasa, dan memperluas pemahaman saya tentang pengembangan perangkat lunak.",
+			"badge": "Belajar Berkelanjutan"
+		}
+	},
+	"aiWorkflow": {
+		"eyebrow": "ALUR KERJA PENGEMBANGAN AI",
+		"headingPrefix": "Alur Kerja Pengembangan",
+		"headingHighlight": "dengan AI",
+		"intro": "Bagaimana saya memanfaatkan agen AI dalam proses pengembangan — dengan alur kerja yang lebih terstruktur, iteratif, dan berfokus pada kualitas.",
+		"quote": "AI adalah bagian dari perangkat pengembangan saya, tetapi keputusan rekayasa, kualitas kode, dan validasi akhir tetap menjadi tanggung jawab saya.",
+		"approaches": [
+			{
+				"icon": "users",
+				"title": "Pendekatan Umum",
+				"description": "Cara umum yang lebih sederhana yang sering digunakan banyak developer saat memakai AI.",
+				"badge": "Umumnya",
+				"steps": [
+					{
+						"title": "Prompt",
+						"description": "'Buatkan fitur A, B, dan C, lalu commit dan push kodenya ke GitHub.'",
+						"icon": "terminal"
+					},
+					{
+						"title": "Coding dengan AI",
+						"description": "AI menghasilkan dan menjalankan kode.",
+						"icon": "code2"
+					},
+					{
+						"title": "Commit",
+						"description": "AI melakukan commit dan push kode ke GitHub.",
+						"icon": "gitBranch"
+					},
+					{
+						"title": "Ulangi",
+						"description": "Ulangi untuk fitur berikutnya.",
+						"icon": "refreshCw"
+					}
+				]
+			},
+			{
+				"icon": "code2",
+				"title": "Pendekatan Saya",
+				"description": "Alur kerja yang lebih terstruktur dan iteratif untuk hasil yang lebih baik.",
+				"badge": "Alur Kerja Saya",
+				"steps": [
+					{
+						"title": "Rencanakan",
+						"description": "Tentukan tujuan, ruang lingkup, dan kebutuhan.",
+						"icon": "fileText"
+					},
+					{
+						"title": "Pecah Tugas",
+						"description": "Bagi menjadi tugas atau fitur yang lebih kecil dan terfokus.",
+						"icon": "layers"
+					},
+					{
+						"title": "Coding dengan AI",
+						"description": "Hasilkan kode untuk satu tugas kecil dalam satu waktu.",
+						"icon": "code2"
+					},
+					{
+						"title": "Tinjau",
+						"description": "Periksa, lakukan refactor, dan pastikan sesuai dengan rencana.",
+						"icon": "search"
+					},
+					{
+						"title": "Uji",
+						"description": "Jalankan aplikasi serta tulis/perbarui pengujian untuk memverifikasi.",
+						"icon": "flaskConical"
+					},
+					{
+						"title": "Commit",
+						"description": "Lakukan commit dengan pesan yang jelas dan bermakna.",
+						"icon": "gitBranch"
+					},
+					{
+						"title": "Push",
+						"description": "Push ke GitHub dan jaga riwayat commit tetap bersih.",
+						"icon": "github"
+					},
+					{
+						"title": "Ulangi",
+						"description": "Ulangi untuk fitur berikutnya.",
+						"icon": "refreshCw"
+					}
+				]
+			}
+		],
+		"benefitsHeading": "Mengapa Ini Efektif bagi Saya",
+		"benefits": [
+			{
+				"icon": "shieldCheck",
+				"iconTone": "success",
+				"title": "Kualitas Kode Lebih Tinggi",
+				"description": "Selalu ditinjau, diuji, dan selaras dengan rencana."
+			},
+			{
+				"icon": "target",
+				"iconTone": "primary",
+				"title": "Lebih Terfokus",
+				"description": "Tujuan yang jelas dan ruang lingkup kecil mengurangi kesalahan."
+			},
+			{
+				"icon": "layers",
+				"iconTone": "blue",
+				"title": "Lebih Mudah Dirawat",
+				"description": "Perubahan bertahap dan riwayat commit yang bersih."
+			},
+			{
+				"icon": "zap",
+				"iconTone": "primary",
+				"title": "Lebih Produktif",
+				"description": "Memanfaatkan kecepatan AI sambil tetap menjaga kendali dan konteks."
+			}
+		]
+	}
+}

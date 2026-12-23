@@ -1,4 +1,4 @@
-export type SupportedLocale = "en";
+export type SupportedLocale = "en" | "id";
 
 export type AboutCardIcon = "graduationCap" | "code2" | "lightbulb";
 
