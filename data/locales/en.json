@@ -200,5 +200,26 @@
 		"emptyTitleSuffix": "Preview",
 		"emptySubtitle": "Screenshots will appear here",
 		"goToSlideAriaLabelPrefix": "Go to slide"
+	},
+	"projectModal": {
+		"closeAriaLabel": "Close project modal",
+		"githubRepoAriaLabelSuffix": "GitHub repository",
+		"liveDemoLabel": "Live Demo",
+		"liveDemoAriaLabelPrefix": "Open",
+		"liveDemoAriaLabelSuffix": "live demo",
+		"overviewHeading": "Project Overview",
+		"metadata": {
+			"role": "Role",
+			"duration": "Duration",
+			"type": "Type",
+			"repository": "Repository",
+			"emptyValue": "-"
+		},
+		"keyFeaturesHeading": "Key Features",
+		"emptyKeyFeatures": "Key features will be added soon.",
+		"techStackHeading": "Technology Stack",
+		"emptyTechStack": "Technology stack will be added soon.",
+		"systemArchitectureHeading": "System Architecture",
+		"systemArchitectureAltSuffix": "system architecture"
 	}
 }

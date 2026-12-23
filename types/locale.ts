@@ -140,10 +140,33 @@ export interface ImageCarouselLabelsData {
 	goToSlideAriaLabelPrefix: string;
 }
 
+export interface ProjectModalLabelsData {
+	closeAriaLabel: string;
+	githubRepoAriaLabelSuffix: string;
+	liveDemoLabel: string;
+	liveDemoAriaLabelPrefix: string;
+	liveDemoAriaLabelSuffix: string;
+	overviewHeading: string;
+	metadata: {
+		role: string;
+		duration: string;
+		type: string;
+		repository: string;
+		emptyValue: string;
+	};
+	keyFeaturesHeading: string;
+	emptyKeyFeatures: string;
+	techStackHeading: string;
+	emptyTechStack: string;
+	systemArchitectureHeading: string;
+	systemArchitectureAltSuffix: string;
+}
+
 export interface LocaleData {
 	about: AboutSectionData;
 	contact: ContactSectionData;
 	experience: ExperienceSectionData;
 	hero: HeroSectionData;
 	imageCarousel: ImageCarouselLabelsData;
+	projectModal: ProjectModalLabelsData;
 }

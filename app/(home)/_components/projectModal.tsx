@@ -26,6 +26,12 @@ import {
 	FiSettings,
 } from "react-icons/fi";
 import { SiGithub } from "react-icons/si";
+import enLocale from "@/data/locales/en.json";
+import type {
+	ImageCarouselLabelsData,
+	LocaleData,
+	ProjectModalLabelsData,
+} from "@/types/locale";
 import ImageCarousel, { type CarouselImage } from "./imageCarousel";
 import InfoCard from "./infoCard";
 import TechBadge from "./techBadge";
@@ -74,10 +80,15 @@ export interface ProjectModalData {
 	};
 }
 
+const defaultModalLabels: ProjectModalLabelsData = (enLocale as LocaleData)
+	.projectModal;
+
 interface ProjectModalProps {
 	project: ProjectModalData | null;
 	onClose: () => void;
 	enableLiveDemo?: boolean;
+	labels?: ProjectModalLabelsData;
+	carouselLabels?: ImageCarouselLabelsData;
 }
 
 function getCardSlotClass(count: number) {
@@ -105,6 +116,8 @@ export default function ProjectModal({
 	project,
 	onClose,
 	enableLiveDemo,
+	labels = defaultModalLabels,
+	carouselLabels,
 }: ProjectModalProps) {
 	useEffect(() => {
 		if (!project) return;
@@ -136,6 +149,7 @@ export default function ProjectModal({
 		: project.github.type === "monorepo"
 			? project.github.repository.slice(0, 1)
 			: project.github.repository;
+	const liveDemoAriaLabel = `${labels.liveDemoAriaLabelPrefix} ${project.name} ${labels.liveDemoAriaLabelSuffix}`;
 
 	return (
 		<div
@@ -179,7 +193,7 @@ export default function ProjectModal({
 					<button
 						type="button"
 						onClick={onClose}
-						aria-label="Close project modal"
+						aria-label={labels.closeAriaLabel}
 						className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface-elevated text-muted transition-colors hover:border-primary/50 hover:text-foreground"
 					>
 						<X size={18} />
@@ -206,7 +220,7 @@ export default function ProjectModal({
 										href={repo.link}
 										target="_blank"
 										rel="noopener noreferrer"
-										aria-label={`${repo.title} GitHub repository`}
+										aria-label={`${repo.title} ${labels.githubRepoAriaLabelSuffix}`}
 										className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
 									>
 										<SiGithub size={20} />
@@ -220,22 +234,22 @@ export default function ProjectModal({
 										href={liveDemoUrl}
 										target="_blank"
 										rel="noopener noreferrer"
-										aria-label={`Open ${project.name} live demo`}
+										aria-label={liveDemoAriaLabel}
 										className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-background-secondary px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-surface-elevated"
 									>
 										<CirclePlay size={17} />
-										Live Demo
+										{labels.liveDemoLabel}
 										<ExternalLink size={14} />
 									</Link>
 								) : (
 									<button
 										type="button"
 										disabled={!isLiveDemoEnabled}
-										aria-label={`Open ${project.name} live demo`}
+										aria-label={liveDemoAriaLabel}
 										className="flex-1 inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-border bg-background-secondary px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-surface-elevated disabled:cursor-not-allowed disabled:opacity-50"
 									>
 										<CirclePlay size={17} />
-										Live Demo
+										{labels.liveDemoLabel}
 										<ExternalLink size={14} />
 									</button>
 								)}
@@ -247,6 +261,7 @@ export default function ProjectModal({
 								key={project.number}
 								images={project.images}
 								projectName={project.name}
+								labels={carouselLabels}
 							/>
 						</div>
 					</div>
@@ -257,7 +272,7 @@ export default function ProjectModal({
 							<div className="flex items-center gap-2.5">
 								<Info size={20} className="shrink-0 text-primary-light" />
 								<h3 className="text-lg font-bold text-foreground">
-									Project Overview
+									{labels.overviewHeading}
 								</h3>
 							</div>
 
@@ -270,37 +285,37 @@ export default function ProjectModal({
 							<div className="grid grid-cols-[120px_1fr] items-center gap-3 pb-3">
 								<span className="inline-flex items-center gap-2 text-xs font-medium text-muted sm:text-sm">
 									<Code2 size={15} className="shrink-0 text-muted" />
-									Role
+									{labels.metadata.role}
 								</span>
 								<span className="text-xs font-medium text-foreground sm:text-sm">
-									{project.role || "-"}
+									{project.role || labels.metadata.emptyValue}
 								</span>
 							</div>
 
 							<div className="grid grid-cols-[120px_1fr] items-center gap-3 py-3">
 								<span className="inline-flex items-center gap-2 text-xs font-medium text-muted sm:text-sm">
 									<Calendar size={15} className="shrink-0 text-muted" />
-									Duration
+									{labels.metadata.duration}
 								</span>
 								<span className="text-xs font-medium text-foreground sm:text-sm">
-									{project.duration || "-"}
+									{project.duration || labels.metadata.emptyValue}
 								</span>
 							</div>
 
 							<div className="grid grid-cols-[120px_1fr] items-center gap-3 py-3">
 								<span className="inline-flex items-center gap-2 text-xs font-medium text-muted sm:text-sm">
 									<Tag size={15} className="shrink-0 text-muted" />
-									Type
+									{labels.metadata.type}
 								</span>
 								<span className="text-xs font-medium text-foreground sm:text-sm">
-									{project.type || "-"}
+									{project.type || labels.metadata.emptyValue}
 								</span>
 							</div>
 
 							<div className="grid grid-cols-[120px_1fr] items-start gap-3 pt-3">
 								<span className="inline-flex items-center gap-2 text-xs font-medium text-muted sm:text-sm">
 									<Link2 size={15} className="shrink-0 text-muted" />
-									Repository
+									{labels.metadata.repository}
 								</span>
 								<div className="flex flex-col gap-1">
 									{githubRepos.length > 0 ? (
@@ -317,7 +332,9 @@ export default function ProjectModal({
 											</Link>
 										))
 									) : (
-										<span className="text-xs text-muted sm:text-sm">-</span>
+										<span className="text-xs text-muted sm:text-sm">
+											{labels.metadata.emptyValue}
+										</span>
 									)}
 								</div>
 							</div>
@@ -329,7 +346,7 @@ export default function ProjectModal({
 						<div className="flex items-center gap-2.5">
 							<Rocket size={20} className="shrink-0 text-primary-light" />
 							<h3 className="text-lg font-bold text-foreground">
-								Key Features
+								{labels.keyFeaturesHeading}
 							</h3>
 						</div>
 
@@ -353,7 +370,7 @@ export default function ProjectModal({
 							</div>
 						) : (
 							<p className="mt-3 text-sm text-muted">
-								Key features will be added soon.
+								{labels.emptyKeyFeatures}
 							</p>
 						)}
 					</div>
@@ -363,7 +380,7 @@ export default function ProjectModal({
 						<div className="flex items-center gap-2.5">
 							<Layers size={20} className="shrink-0 text-primary-light" />
 							<h3 className="text-lg font-bold text-foreground">
-								Technology Stack
+								{labels.techStackHeading}
 							</h3>
 						</div>
 
@@ -396,9 +413,7 @@ export default function ProjectModal({
 								))}
 							</div>
 						) : (
-							<p className="mt-3 text-sm text-muted">
-								Technology stack will be added soon.
-							</p>
+							<p className="mt-3 text-sm text-muted">{labels.emptyTechStack}</p>
 						)}
 					</div>
 
@@ -407,7 +422,7 @@ export default function ProjectModal({
 						<div className="flex items-center gap-2.5">
 							<Network size={20} className="shrink-0 text-primary-light" />
 							<h3 className="text-lg font-bold text-foreground">
-								System Architecture
+								{labels.systemArchitectureHeading}
 							</h3>
 						</div>
 
@@ -424,7 +439,7 @@ export default function ProjectModal({
 												}
 												alt={
 													project.systemArchitecture?.alt ??
-													`${project.name} system architecture`
+													`${project.name} ${labels.systemArchitectureAltSuffix}`
 												}
 												fill
 												sizes="(max-width: 1024px) 100vw, 900px"
