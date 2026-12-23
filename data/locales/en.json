@@ -332,7 +332,7 @@
 					},
 					{
 						"title": "Commit",
-						"description": "AI Commit the code and push to GitHub.",
+						"description": "AI Commits the code and push to GitHub.",
 						"icon": "gitBranch"
 					},
 					{
