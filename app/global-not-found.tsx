@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_LOCALE } from "@/app/lib/locales";
 import enLocale from "@/data/locales/en.json";
 import type { LocaleData } from "@/types/locale";
 import "./globals.css";
@@ -15,7 +16,10 @@ export default function GlobalNotFound() {
 	return (
 		<html lang="en" className="h-full antialiased">
 			<body>
-				<NotFoundView data={notFoundData} />
+				<NotFoundView
+					data={notFoundData}
+					fallbackHref={`/${DEFAULT_LOCALE}`}
+				/>
 			</body>
 		</html>
 	);

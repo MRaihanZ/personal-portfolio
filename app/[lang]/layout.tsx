@@ -18,7 +18,12 @@ export async function generateMetadata(): Promise<Metadata> {
 	const currentLang = await lang();
 
 	if (!isSupportedLocale(currentLang)) {
-		return {};
+		const { notFound: notFoundData } = await getLocaleData(DEFAULT_LOCALE);
+
+		return {
+			title: notFoundData.metadata.title,
+			description: notFoundData.metadata.description,
+		};
 	}
 
 	const { metadata } = await getLocaleData(currentLang);

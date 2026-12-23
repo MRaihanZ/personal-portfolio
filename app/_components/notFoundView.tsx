@@ -4,9 +4,13 @@ import BackButton from "./backButton";
 
 interface NotFoundViewProps {
 	data: NotFoundSectionData;
+	fallbackHref: string;
 }
 
-export default function NotFoundView({ data }: NotFoundViewProps) {
+export default function NotFoundView({
+	data,
+	fallbackHref,
+}: NotFoundViewProps) {
 	return (
 		<main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-6 py-16">
 			{/* Background Decorations */}
@@ -61,7 +65,7 @@ export default function NotFoundView({ data }: NotFoundViewProps) {
 				</div>
 
 				{/* Back Button */}
-				<BackButton label={data.backButtonLabel} />
+				<BackButton label={data.backButtonLabel} fallbackHref={fallbackHref} />
 
 				{/* Bottom Decoration */}
 				<div className="mt-16 flex items-center gap-3 text-xs font-medium tracking-wider text-disabled">

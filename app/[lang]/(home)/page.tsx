@@ -40,34 +40,20 @@ export default async function HomePage() {
 
 			<main>
 				{/* client */}
-				<section id="home">
-					<Hero data={locale.hero} />
-				</section>
-				<section id="about">
-					<About data={locale.about} />
-				</section>
-				<section id="skills">
-					<Skills data={locale.skills} />
-				</section>
+				<Hero data={locale.hero} />
+				<About data={locale.about} />
+				<Skills data={locale.skills} />
 				{/* client */}
-				<section id="projects">
-					<Suspense fallback={<LoadingProjects />}>
-						<Projects
-							data={locale.projects}
-							modalLabels={locale.projectModal}
-							carouselLabels={locale.imageCarousel}
-						/>
-					</Suspense>
-				</section>
-				<section id="ai-workflow">
-					<AiWorkflow data={locale.aiWorkflow} />
-				</section>
-				<section id="experience">
-					<Experience data={locale.experience} />
-				</section>
-				<section id="contact">
-					<Contact data={locale.contact} />
-				</section>
+				<Suspense fallback={<LoadingProjects />}>
+					<Projects
+						data={locale.projects}
+						modalLabels={locale.projectModal}
+						carouselLabels={locale.imageCarousel}
+					/>
+				</Suspense>
+				<AiWorkflow data={locale.aiWorkflow} />
+				<Experience data={locale.experience} />
+				<Contact data={locale.contact} />
 			</main>
 
 			<Footer data={locale.footer} currentYear={currentYear} />

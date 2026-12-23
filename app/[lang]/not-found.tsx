@@ -11,5 +11,5 @@ export default async function LangNotFound() {
 	const locale = isSupportedLocale(currentLang) ? currentLang : DEFAULT_LOCALE;
 	const { notFound: notFoundData } = await getLocaleData(locale);
 
-	return <NotFoundView data={notFoundData} />;
+	return <NotFoundView data={notFoundData} fallbackHref={`/${locale}`} />;
 }
