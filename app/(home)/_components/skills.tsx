@@ -1,5 +1,12 @@
-import { Code2, Server, Database, Workflow, Terminal } from "lucide-react";
-
+import {
+	Code2,
+	Server,
+	Database,
+	Workflow,
+	Terminal,
+	type LucideIcon,
+} from "lucide-react";
+import type { IconType } from "react-icons";
 import {
 	SiHtml5,
 	SiCss,
@@ -23,65 +30,53 @@ import {
 	SiGithub,
 	SiVite,
 } from "react-icons/si";
+import enLocale from "@/data/locales/en.json";
+import type {
+	LocaleData,
+	SkillCategoryIcon,
+	SkillItemIcon,
+	SkillsSectionData,
+} from "@/types/locale";
 
-const skillCategories = [
-	{
-		title: "Frontend Development",
-		description:
-			"Building responsive and interactive web applications with modern JavaScript frameworks and component-based architectures.",
-		icon: Code2,
-		skills: [
-			{ name: "HTML5", icon: SiHtml5 },
-			{ name: "CSS3", icon: SiCss },
-			{ name: "JavaScript", icon: SiJavascript },
-			{ name: "TypeScript", icon: SiTypescript },
-			{ name: "React", icon: SiReact },
-			{ name: "Next.js", icon: SiNextdotjs },
-			{ name: "Tailwind CSS", icon: SiTailwindcss },
-			{ name: "Bootstrap", icon: SiBootstrap },
-		],
-	},
-	{
-		title: "Backend Development",
-		description:
-			"Developing RESTful APIs, implementing authentication systems, and building maintainable backend applications.",
-		icon: Server,
-		skills: [
-			{ name: "Go", icon: SiGo },
-			{ name: "PHP", icon: SiPhp },
-			{ name: "Laravel", icon: SiLaravel },
-			{ name: "REST API", icon: Terminal },
-		],
-	},
-	{
-		title: "Database Technologies",
-		description:
-			"Working with relational databases and caching solutions to design efficient data structures and manage application data.",
-		icon: Database,
-		skills: [
-			{ name: "PostgreSQL", icon: SiPostgresql },
-			{ name: "Redis", icon: SiRedis },
-			{ name: "SQLite", icon: SiSqlite },
-			{ name: "MariaDB", icon: SiMariadb },
-		],
-	},
-	{
-		title: "DevOps & Development Tools",
-		description:
-			"Managing development environments, containerizing applications, and configuring servers for deployment and maintenance.",
-		icon: Workflow,
-		skills: [
-			{ name: "Docker", icon: SiDocker },
-			{ name: "Nginx", icon: SiNginx },
-			{ name: "Linux", icon: SiLinux },
-			{ name: "Git", icon: SiGit },
-			{ name: "GitHub", icon: SiGithub },
-			{ name: "Vite", icon: SiVite },
-		],
-	},
-];
+const categoryIcons: Record<SkillCategoryIcon, LucideIcon> = {
+	code2: Code2,
+	server: Server,
+	database: Database,
+	workflow: Workflow,
+};
 
-export default function Skills() {
+const skillIcons: Record<SkillItemIcon, IconType> = {
+	html5: SiHtml5,
+	css3: SiCss,
+	javascript: SiJavascript,
+	typescript: SiTypescript,
+	react: SiReact,
+	nextjs: SiNextdotjs,
+	tailwindcss: SiTailwindcss,
+	bootstrap: SiBootstrap,
+	go: SiGo,
+	php: SiPhp,
+	laravel: SiLaravel,
+	restApi: Terminal,
+	postgresql: SiPostgresql,
+	redis: SiRedis,
+	sqlite: SiSqlite,
+	mariadb: SiMariadb,
+	docker: SiDocker,
+	nginx: SiNginx,
+	linux: SiLinux,
+	git: SiGit,
+	github: SiGithub,
+	vite: SiVite,
+};
+
+const defaultSkillsData: SkillsSectionData = (enLocale as LocaleData).skills;
+
+interface SkillsProps {
+	data?: SkillsSectionData;
+}
+
+export default function Skills({ data = defaultSkillsData }: SkillsProps) {
 	return (
 		<section
 			id="skills"
@@ -97,7 +92,7 @@ export default function Skills() {
 						<span className="h-0.5 w-8 bg-primary-light" />
 
 						<span className="text-sm font-semibold tracking-[0.2em] text-primary-light">
-							TECHNICAL SKILLS
+							{data.eyebrow}
 						</span>
 					</div>
 
@@ -105,23 +100,21 @@ export default function Skills() {
 						id="skills-heading"
 						className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
 					>
-						Technologies I{" "}
+						{data.headingPrefix}{" "}
 						<span className="bg-linear-to-r from-accent-blue to-primary-light bg-clip-text text-transparent">
-							Work With
+							{data.headingHighlight}
 						</span>
 					</h2>
 
 					<p className="mt-5 max-w-2xl text-base leading-8 text-muted">
-						Technologies and tools I&apos;ve worked with to build web
-						applications, develop backend systems, manage databases, and
-						maintain development environments.
+						{data.intro}
 					</p>
 				</div>
 
 				{/* Skill Categories */}
 				<div className="flex flex-col sm:flex-row flex-wrap gap-6">
-					{skillCategories.map((category) => {
-						const CategoryIcon = category.icon;
+					{data.categories.map((category) => {
+						const CategoryIcon = categoryIcons[category.icon];
 
 						return (
 							<article
@@ -148,7 +141,7 @@ export default function Skills() {
 								{/* Technology List */}
 								<div className="mt-7 flex flex-wrap gap-3">
 									{category.skills.map((skill) => {
-										const SkillIcon = skill.icon;
+										const SkillIcon = skillIcons[skill.icon];
 
 										return (
 											<div
@@ -178,19 +171,17 @@ export default function Skills() {
 
 						<div>
 							<h3 className="font-semibold text-foreground">
-								Always Learning, Always Improving
+								{data.learningBanner.title}
 							</h3>
 
 							<p className="mt-1 text-sm leading-6 text-muted">
-								Technology never stands still, and neither do I. I continuously
-								explore new tools, improve my engineering practices, and expand
-								my understanding of software development.
+								{data.learningBanner.description}
 							</p>
 						</div>
 					</div>
 
 					<span className="shrink-0 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-xs font-semibold text-primary-light">
-						Continuous Learning
+						{data.learningBanner.badge}
 					</span>
 				</div>
 			</div>

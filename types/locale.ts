@@ -174,6 +174,57 @@ export interface ProjectsSectionData {
 	ctaLabel: string;
 }
 
+export type SkillCategoryIcon = "code2" | "server" | "database" | "workflow";
+
+export type SkillItemIcon =
+	| "html5"
+	| "css3"
+	| "javascript"
+	| "typescript"
+	| "react"
+	| "nextjs"
+	| "tailwindcss"
+	| "bootstrap"
+	| "go"
+	| "php"
+	| "laravel"
+	| "restApi"
+	| "postgresql"
+	| "redis"
+	| "sqlite"
+	| "mariadb"
+	| "docker"
+	| "nginx"
+	| "linux"
+	| "git"
+	| "github"
+	| "vite";
+
+export interface SkillItemData {
+	name: string;
+	icon: SkillItemIcon;
+}
+
+export interface SkillCategoryData {
+	title: string;
+	description: string;
+	icon: SkillCategoryIcon;
+	skills: SkillItemData[];
+}
+
+export interface SkillsSectionData {
+	eyebrow: string;
+	headingPrefix: string;
+	headingHighlight: string;
+	intro: string;
+	categories: SkillCategoryData[];
+	learningBanner: {
+		title: string;
+		description: string;
+		badge: string;
+	};
+}
+
 export interface LocaleData {
 	about: AboutSectionData;
 	contact: ContactSectionData;
@@ -182,4 +233,5 @@ export interface LocaleData {
 	imageCarousel: ImageCarouselLabelsData;
 	projectModal: ProjectModalLabelsData;
 	projects: ProjectsSectionData;
+	skills: SkillsSectionData;
 }

@@ -232,5 +232,68 @@
 		"viewDetailsAriaLabelPrefix": "View",
 		"viewDetailsAriaLabelSuffix": "details",
 		"ctaLabel": "Interested in My Work?"
+	},
+	"skills": {
+		"eyebrow": "TECHNICAL SKILLS",
+		"headingPrefix": "Technologies I",
+		"headingHighlight": "Work With",
+		"intro": "Technologies and tools I've worked with to build web applications, develop backend systems, manage databases, and maintain development environments.",
+		"categories": [
+			{
+				"title": "Frontend Development",
+				"description": "Building responsive and interactive web applications with modern JavaScript frameworks and component-based architectures.",
+				"icon": "code2",
+				"skills": [
+					{ "name": "HTML5", "icon": "html5" },
+					{ "name": "CSS3", "icon": "css3" },
+					{ "name": "JavaScript", "icon": "javascript" },
+					{ "name": "TypeScript", "icon": "typescript" },
+					{ "name": "React", "icon": "react" },
+					{ "name": "Next.js", "icon": "nextjs" },
+					{ "name": "Tailwind CSS", "icon": "tailwindcss" },
+					{ "name": "Bootstrap", "icon": "bootstrap" }
+				]
+			},
+			{
+				"title": "Backend Development",
+				"description": "Developing RESTful APIs, implementing authentication systems, and building maintainable backend applications.",
+				"icon": "server",
+				"skills": [
+					{ "name": "Go", "icon": "go" },
+					{ "name": "PHP", "icon": "php" },
+					{ "name": "Laravel", "icon": "laravel" },
+					{ "name": "REST API", "icon": "restApi" }
+				]
+			},
+			{
+				"title": "Database Technologies",
+				"description": "Working with relational databases and caching solutions to design efficient data structures and manage application data.",
+				"icon": "database",
+				"skills": [
+					{ "name": "PostgreSQL", "icon": "postgresql" },
+					{ "name": "Redis", "icon": "redis" },
+					{ "name": "SQLite", "icon": "sqlite" },
+					{ "name": "MariaDB", "icon": "mariadb" }
+				]
+			},
+			{
+				"title": "DevOps & Development Tools",
+				"description": "Managing development environments, containerizing applications, and configuring servers for deployment and maintenance.",
+				"icon": "workflow",
+				"skills": [
+					{ "name": "Docker", "icon": "docker" },
+					{ "name": "Nginx", "icon": "nginx" },
+					{ "name": "Linux", "icon": "linux" },
+					{ "name": "Git", "icon": "git" },
+					{ "name": "GitHub", "icon": "github" },
+					{ "name": "Vite", "icon": "vite" }
+				]
+			}
+		],
+		"learningBanner": {
+			"title": "Always Learning, Always Improving",
+			"description": "Technology never stands still, and neither do I. I continuously explore new tools, improve my engineering practices, and expand my understanding of software development.",
+			"badge": "Continuous Learning"
+		}
 	}
 }
