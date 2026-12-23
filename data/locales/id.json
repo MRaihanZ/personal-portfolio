@@ -445,21 +445,12 @@
 			{ "name": "Pengalaman", "href": "#experience" },
 			{ "name": "Kontak", "href": "#contact" }
 		],
-		"socialLinks": [
-			{
-				"name": "GitHub",
-				"href": "https://github.com/MRaihanZ",
-				"icon": "github"
-			},
-			{
-				"name": "LinkedIn",
-				"href": "https://linkedin.com/in/muhammad-raihan-zhafran",
-				"icon": "linkedin"
-			}
-		],
-		"contactCta": {
-			"label": "Hubungi Saya",
-			"href": "#contact"
+		"languageSwitcher": {
+			"ariaLabel": "Ganti bahasa",
+			"options": [
+				{ "code": "en", "label": "EN", "name": "English" },
+				{ "code": "id", "label": "ID", "name": "Bahasa Indonesia" }
+			]
 		},
 		"mobileMenuAriaLabel": {
 			"open": "Buka menu navigasi",

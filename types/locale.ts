@@ -305,10 +305,21 @@ export interface NavbarLinkData {
 	href: string;
 }
 
-export interface NavbarSocialLinkData {
+export interface SocialLinkData {
 	name: string;
 	href: string;
 	icon: SocialIcon;
+}
+
+export interface LanguageSwitcherOptionData {
+	code: SupportedLocale;
+	label: string;
+	name: string;
+}
+
+export interface LanguageSwitcherData {
+	ariaLabel: string;
+	options: LanguageSwitcherOptionData[];
 }
 
 export interface NavbarSectionData {
@@ -317,11 +328,7 @@ export interface NavbarSectionData {
 	mainNavAriaLabel: string;
 	mobileNavAriaLabel: string;
 	navigation: NavbarLinkData[];
-	socialLinks: NavbarSocialLinkData[];
-	contactCta: {
-		label: string;
-		href: string;
-	};
+	languageSwitcher: LanguageSwitcherData;
 	mobileMenuAriaLabel: {
 		open: string;
 		close: string;
@@ -359,7 +366,7 @@ export interface FooterSectionData {
 		name: string;
 		description: string;
 	};
-	socialLinks: NavbarSocialLinkData[];
+	socialLinks: SocialLinkData[];
 	email: {
 		address: string;
 		ariaLabel: string;

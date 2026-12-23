@@ -2,20 +2,8 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Code2, Send, Menu, X } from "lucide-react";
-import type { IconType } from "react-icons";
-import { SiGithub } from "react-icons/si";
-import { FaLinkedin } from "react-icons/fa6";
-import type {
-	NavbarSectionData,
-	SocialIcon,
-	SupportedLocale,
-} from "@/types/locale";
-
-const socialIcons: Record<SocialIcon, IconType> = {
-	github: SiGithub,
-	linkedin: FaLinkedin,
-};
+import { Code2, Globe, Menu, X } from "lucide-react";
+import type { NavbarSectionData, SupportedLocale } from "@/types/locale";
 
 interface NavbarProps {
 	data: NavbarSectionData;
@@ -106,9 +94,8 @@ export default function Navbar({ data, lang }: NavbarProps) {
 	}, [activeIndex, data.navigation]);
 
 	const closeMenu = () => setIsMenuOpen(false);
-	const contactIndex = data.navigation.findIndex(
-		(item) => item.href === data.contactCta.href,
-	);
+	const activeHash =
+		activeIndex > 0 ? (data.navigation[activeIndex]?.href ?? "") : "";
 
 	return (
 		<header className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur-lg">
@@ -158,37 +145,45 @@ export default function Navbar({ data, lang }: NavbarProps) {
 					))}
 				</nav>
 
-				{/* Desktop Actions */}
-				<div className="hidden shrink-0 items-center lg:flex lg:gap-4 xl:gap-5">
-					<div className="flex items-center gap-4">
-						{data.socialLinks.map((social) => {
-							const Icon = socialIcons[social.icon];
+				{/* Desktop Language Switcher */}
+				<div
+					role="group"
+					aria-label={data.languageSwitcher.ariaLabel}
+					className="hidden shrink-0 items-center gap-1 rounded-xl border border-border bg-surface p-1 lg:flex"
+				>
+					<Globe
+						size={15}
+						aria-hidden="true"
+						className="mx-1.5 shrink-0 text-muted"
+					/>
+					{data.languageSwitcher.options.map((option) => {
+						const isActive = option.code === lang;
 
+						if (isActive) {
 							return (
-								<Link
-									key={social.name}
-									href={social.href}
-									target="_blank"
-									rel="noopener noreferrer"
-									aria-label={social.name}
-									className="text-foreground-secondary transition-colors duration-200 hover:text-primary-light"
+								<span
+									key={option.code}
+									aria-label={option.name}
+									aria-current="true"
+									className="rounded-lg bg-primary px-2.5 py-1.5 text-xs font-semibold tracking-wide text-white shadow-sm shadow-primary/25"
 								>
-									<Icon size={21} />
-								</Link>
+									{option.label}
+								</span>
 							);
-						})}
-					</div>
-
-					<Link
-						href={data.contactCta.href}
-						onClick={() =>
-							setActiveIndex(contactIndex >= 0 ? contactIndex : 5)
 						}
-						className="flex items-center gap-2 whitespace-nowrap rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-primary-hover hover:shadow-lg hover:shadow-primary/20 xl:px-5"
-					>
-						<Send size={16} />
-						{data.contactCta.label}
-					</Link>
+
+						return (
+							<Link
+								key={option.code}
+								href={`/${option.code}${activeHash}`}
+								hrefLang={option.code}
+								aria-label={option.name}
+								className="rounded-lg px-2.5 py-1.5 text-xs font-semibold tracking-wide text-muted transition-colors duration-200 hover:bg-surface-elevated hover:text-foreground"
+							>
+								{option.label}
+							</Link>
+						);
+					})}
 				</div>
 
 				{/* Mobile Menu Button */}
@@ -238,37 +233,51 @@ export default function Navbar({ data, lang }: NavbarProps) {
 						))}
 					</nav>
 
-					{/* Mobile Social Links */}
-					<div className="mt-5 flex items-center gap-5 border-t border-border pt-5">
-						{data.socialLinks.map((social) => {
-							const Icon = socialIcons[social.icon];
+					{/* Mobile Language Switcher */}
+					<div className="mt-5 border-t border-border pt-5">
+						<div className="mb-3 flex items-center gap-2 px-1 text-xs font-medium text-muted">
+							<Globe
+								size={15}
+								aria-hidden="true"
+								className="text-primary-light"
+							/>
+							<span>{data.languageSwitcher.ariaLabel}</span>
+						</div>
 
-							return (
-								<Link
-									key={social.name}
-									href={social.href}
-									target="_blank"
-									rel="noopener noreferrer"
-									aria-label={social.name}
-									className="text-foreground-secondary transition-colors hover:text-primary-light"
-								>
-									<Icon size={22} />
-								</Link>
-							);
-						})}
+						<div
+							role="group"
+							aria-label={data.languageSwitcher.ariaLabel}
+							className="grid grid-cols-2 gap-2 rounded-xl border border-border bg-surface p-1.5"
+						>
+							{data.languageSwitcher.options.map((option) => {
+								const isActive = option.code === lang;
+
+								if (isActive) {
+									return (
+										<span
+											key={option.code}
+											aria-current="true"
+											className="flex items-center justify-center rounded-lg bg-primary px-2.5 py-2.5 text-xs font-semibold text-white shadow-sm shadow-primary/25 sm:text-sm"
+										>
+											{option.name}
+										</span>
+									);
+								}
+
+								return (
+									<Link
+										key={option.code}
+										href={`/${option.code}${activeHash}`}
+										hrefLang={option.code}
+										onClick={closeMenu}
+										className="flex items-center justify-center rounded-lg px-2.5 py-2.5 text-xs font-medium text-foreground-secondary transition-colors hover:bg-surface-elevated hover:text-foreground sm:text-sm"
+									>
+										{option.name}
+									</Link>
+								);
+							})}
+						</div>
 					</div>
-
-					<Link
-						href={data.contactCta.href}
-						onClick={() => {
-							setActiveIndex(contactIndex >= 0 ? contactIndex : 5);
-							closeMenu();
-						}}
-						className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
-					>
-						<Send size={16} />
-						{data.contactCta.label}
-					</Link>
 				</div>
 			)}
 		</header>
