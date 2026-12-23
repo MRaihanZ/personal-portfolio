@@ -225,8 +225,58 @@ export interface SkillsSectionData {
 	};
 }
 
+export type AiWorkflowIconTone = "primary" | "success" | "blue";
+
+export type AiWorkflowBenefitIcon = "shieldCheck" | "target" | "layers" | "zap";
+
+export type AiWorkflowApproachIcon = "users" | "code2";
+
+export type AiWorkflowStepIcon =
+	| "terminal"
+	| "code2"
+	| "gitBranch"
+	| "refreshCw"
+	| "fileText"
+	| "layers"
+	| "search"
+	| "flaskConical"
+	| "github";
+
+export interface AiWorkflowBenefitData {
+	icon: AiWorkflowBenefitIcon;
+	iconTone: AiWorkflowIconTone;
+	title: string;
+	description: string;
+}
+
+export interface AiWorkflowStepData {
+	title?: string;
+	description: string;
+	icon: AiWorkflowStepIcon;
+}
+
+export interface AiWorkflowApproachData {
+	icon: AiWorkflowApproachIcon;
+	title: string;
+	description: string;
+	badge: string;
+	steps: AiWorkflowStepData[];
+}
+
+export interface AiWorkflowSectionData {
+	eyebrow: string;
+	headingPrefix: string;
+	headingHighlight: string;
+	intro: string;
+	quote: string;
+	approaches: AiWorkflowApproachData[];
+	benefitsHeading: string;
+	benefits: AiWorkflowBenefitData[];
+}
+
 export interface LocaleData {
 	about: AboutSectionData;
+	aiWorkflow: AiWorkflowSectionData;
 	contact: ContactSectionData;
 	experience: ExperienceSectionData;
 	hero: HeroSectionData;

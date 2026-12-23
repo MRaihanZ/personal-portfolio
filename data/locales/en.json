@@ -295,5 +295,117 @@
 			"description": "Technology never stands still, and neither do I. I continuously explore new tools, improve my engineering practices, and expand my understanding of software development.",
 			"badge": "Continuous Learning"
 		}
+	},
+	"aiWorkflow": {
+		"eyebrow": "AI DEVELOPMENT WORKFLOW",
+		"headingPrefix": "My Development Workflow",
+		"headingHighlight": "with AI",
+		"intro": "How I leverage AI agents in my development process — with a more structured, iterative, and quality-focused workflow.",
+		"quote": "AI is part of my development toolkit, but engineering decisions, code quality, and final validation remain my responsibility.",
+		"approaches": [
+			{
+				"icon": "users",
+				"title": "Typical Approach",
+				"description": "A common, simpler way many developers use AI.",
+				"badge": "Others",
+				"steps": [
+					{
+						"title": "Prompt",
+						"description": "'Create features A, B, and C, then commit and push the code to GitHub.'",
+						"icon": "terminal"
+					},
+					{
+						"title": "Code with AI",
+						"description": "AI generates and executes the code.",
+						"icon": "code2"
+					},
+					{
+						"title": "Commit",
+						"description": "AI Commit the code and push to GitHub.",
+						"icon": "gitBranch"
+					},
+					{
+						"title": "Repeat",
+						"description": "Repeat for the next features.",
+						"icon": "refreshCw"
+					}
+				]
+			},
+			{
+				"icon": "code2",
+				"title": "My Approach",
+				"description": "A more structured and iterative workflow for better results.",
+				"badge": "My Workflow",
+				"steps": [
+					{
+						"title": "Plan",
+						"description": "Define goals, scope, and requirements.",
+						"icon": "fileText"
+					},
+					{
+						"title": "Break Down",
+						"description": "Split into smaller, focused tasks/features.",
+						"icon": "layers"
+					},
+					{
+						"title": "Code with AI",
+						"description": "Generate code for one small task at a time.",
+						"icon": "code2"
+					},
+					{
+						"title": "Review",
+						"description": "Check, refactor, and ensure it fits the plan.",
+						"icon": "search"
+					},
+					{
+						"title": "Test",
+						"description": "Run the app and write/update tests to verify.",
+						"icon": "flaskConical"
+					},
+					{
+						"title": "Commit",
+						"description": "Commit with a clear and meaningful message.",
+						"icon": "gitBranch"
+					},
+					{
+						"title": "Push",
+						"description": "Push to GitHub and keep the history clean.",
+						"icon": "github"
+					},
+					{
+						"title": "Repeat",
+						"description": "Repeat for the next features.",
+						"icon": "refreshCw"
+					}
+				]
+			}
+		],
+		"benefitsHeading": "Why This Works for Me",
+		"benefits": [
+			{
+				"icon": "shieldCheck",
+				"iconTone": "success",
+				"title": "Higher Code Quality",
+				"description": "Always reviewed, tested, and aligned with the plan."
+			},
+			{
+				"icon": "target",
+				"iconTone": "primary",
+				"title": "More Focused",
+				"description": "Clear goals and smaller scopes reduce mistakes."
+			},
+			{
+				"icon": "layers",
+				"iconTone": "blue",
+				"title": "Easier to Maintain",
+				"description": "Incremental changes and clean commit history."
+			},
+			{
+				"icon": "zap",
+				"iconTone": "primary",
+				"title": "More Productive",
+				"description": "Leverage AI's speed while keeping control and context."
+			}
+		]
 	}
 }
