@@ -1,31 +1,31 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { lang } from "next/root-params";
 import {
 	DEFAULT_LOCALE,
 	getLocaleData,
 	isSupportedLocale,
 	SUPPORTED_LOCALES,
 } from "@/app/lib/locales";
+import "../globals.css";
 
 const SITE_URL = "https://mraihanz.my.id";
 
 export function generateStaticParams() {
-	return SUPPORTED_LOCALES.map((lang) => ({ lang }));
+	return SUPPORTED_LOCALES.map((locale) => ({ lang: locale }));
 }
 
-export async function generateMetadata({
-	params,
-}: LayoutProps<"/[lang]">): Promise<Metadata> {
-	const { lang } = await params;
+export async function generateMetadata(): Promise<Metadata> {
+	const currentLang = await lang();
 
-	if (!isSupportedLocale(lang)) {
+	if (!isSupportedLocale(currentLang)) {
 		return {};
 	}
 
-	const { metadata } = await getLocaleData(lang);
-	const alternateLocale = lang === "en" ? "id_ID" : "en_US";
+	const { metadata } = await getLocaleData(currentLang);
+	const alternateLocale = currentLang === "en" ? "id_ID" : "en_US";
 
 	return {
+		metadataBase: new URL(SITE_URL),
 		title: {
 			default: metadata.title,
 			template: metadata.titleTemplate,
@@ -33,7 +33,7 @@ export async function generateMetadata({
 		description: metadata.description,
 		applicationName: metadata.applicationName,
 		alternates: {
-			canonical: `${SITE_URL}/${lang}`,
+			canonical: `${SITE_URL}/${currentLang}`,
 			languages: {
 				en: `${SITE_URL}/en`,
 				id: `${SITE_URL}/id`,
@@ -43,7 +43,7 @@ export async function generateMetadata({
 		openGraph: {
 			title: metadata.openGraph.title,
 			description: metadata.openGraph.description,
-			url: `${SITE_URL}/${lang}`,
+			url: `${SITE_URL}/${currentLang}`,
 			locale: metadata.openGraph.locale,
 			alternateLocale: [alternateLocale],
 			type: "website",
@@ -51,15 +51,17 @@ export async function generateMetadata({
 	};
 }
 
-export default async function LangLayout({
+export default async function RootLayout({
 	children,
-	params,
 }: LayoutProps<"/[lang]">) {
-	const { lang } = await params;
+	const currentLang = await lang();
+	const htmlLang = isSupportedLocale(currentLang)
+		? currentLang
+		: DEFAULT_LOCALE;
 
-	if (!isSupportedLocale(lang)) {
-		notFound();
-	}
-
-	return <>{children}</>;
+	return (
+		<html lang={htmlLang} className="h-full antialiased">
+			<body>{children}</body>
+		</html>
+	);
 }

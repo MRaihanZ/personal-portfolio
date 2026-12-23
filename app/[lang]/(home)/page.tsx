@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { lang } from "next/root-params";
 
 import { getLocaleData, isSupportedLocale } from "@/app/lib/locales";
 import Navbar from "./_components/navbar";
@@ -13,14 +14,14 @@ import Contact from "./_components/contact";
 import Footer from "./_components/footer";
 import LoadingProjects from "./_components/loadingProjects";
 
-export default async function HomePage({ params }: PageProps<"/[lang]">) {
-	const { lang } = await params;
+export default async function HomePage() {
+	const currentLang = await lang();
 
-	if (!isSupportedLocale(lang)) {
+	if (!isSupportedLocale(currentLang)) {
 		notFound();
 	}
 
-	const locale = await getLocaleData(lang);
+	const locale = await getLocaleData(currentLang);
 
 	return (
 		<main>

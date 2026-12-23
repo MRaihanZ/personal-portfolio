@@ -1,12 +1,7 @@
-"use client";
+import { Compass, Ghost, Sparkles } from "lucide-react";
+import BackButton from "./backButton";
 
-import { useRouter } from "next/navigation";
-
-import { ArrowLeft, Compass, Ghost, Sparkles } from "lucide-react";
-
-export default function NotFound() {
-	const router = useRouter();
-
+export default function NotFoundView() {
 	return (
 		<main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-6 py-16">
 			{/* Background Decorations */}
@@ -63,17 +58,7 @@ export default function NotFound() {
 				</div>
 
 				{/* Back Button */}
-				<button
-					type="button"
-					onClick={() => router.back()}
-					className="group mt-9 inline-flex items-center gap-3 rounded-xl bg-primary px-7 py-4 font-semibold text-white shadow-lg shadow-primary/20 transition-all duration-300 hover:-translate-y-1 hover:bg-primary-hover hover:shadow-xl hover:shadow-primary/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-light cursor-pointer"
-				>
-					<ArrowLeft
-						size={19}
-						className="transition-transform duration-300 group-hover:-translate-x-1"
-					/>
-					Go Back
-				</button>
+				<BackButton />
 
 				{/* Bottom Decoration */}
 				<div className="mt-16 flex items-center gap-3 text-xs font-medium tracking-wider text-disabled">

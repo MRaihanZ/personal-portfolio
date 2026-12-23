@@ -6,9 +6,19 @@ const nextConfig: NextConfig = {
 	allowedDevOrigins: ["192.168.1.2"],
 	experimental: {
 		agentFeedback: true,
+		globalNotFound: true,
 	},
 	cacheComponents: true,
 	partialPrefetching: true,
+	async redirects() {
+		return [
+			{
+				source: "/",
+				destination: "/en",
+				permanent: false,
+			},
+		];
+	},
 	turbopack: {
 		rules: {
 			"*.css": {
