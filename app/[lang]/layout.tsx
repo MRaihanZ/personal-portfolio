@@ -65,7 +65,11 @@ export default async function RootLayout({
 		: DEFAULT_LOCALE;
 
 	return (
-		<html lang={htmlLang} className="h-full antialiased">
+		<html
+			lang={htmlLang}
+			data-scroll-behavior="smooth"
+			className="h-full antialiased"
+		>
 			<body>{children}</body>
 		</html>
 	);

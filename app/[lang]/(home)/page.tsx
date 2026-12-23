@@ -34,7 +34,7 @@ export default async function HomePage() {
 	]);
 
 	return (
-		<>
+		<div>
 			{/* client */}
 			<Navbar data={locale.navbar} lang={currentLang} />
 
@@ -57,6 +57,6 @@ export default async function HomePage() {
 			</main>
 
 			<Footer data={locale.footer} currentYear={currentYear} />
-		</>
+		</div>
 	);
 }
