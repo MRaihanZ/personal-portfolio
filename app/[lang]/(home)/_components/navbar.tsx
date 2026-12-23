@@ -1,69 +1,61 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Code2, Send, Menu, X } from "lucide-react";
-import { SiGithub, SiYoutube } from "react-icons/si";
+import type { IconType } from "react-icons";
+import { SiGithub } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa6";
+import enLocale from "@/data/locales/en.json";
+import type {
+	LocaleData,
+	NavbarSectionData,
+	SocialIcon,
+	SupportedLocale,
+} from "@/types/locale";
 
-const navigation = [
-	{ name: "Home", href: "#home" },
-	{ name: "About", href: "#about" },
-	{ name: "Skills", href: "#skills" },
-	{ name: "Projects", href: "#projects" },
-	{ name: "Experience", href: "#experience" },
-	{ name: "Contact", href: "#contact" },
-];
-
-const socialLinks = [
-	{
-		name: "GitHub",
-		href: "https://github.com/MRaihanZ",
-		icon: SiGithub,
-	},
-	{
-		name: "LinkedIn",
-		href: "https://linkedin.com/in/muhammad-raihan-zhafran",
-		icon: FaLinkedin,
-	},
-	// {
-	// 	name: "YouTube",
-	// 	href: "https://youtube.com/@yourusername",
-	// 	icon: SiYoutube,
-	// },
-];
-
-const PATH_INDEX: Record<string, number> = {
-	"/": 0,
-	"/#home": 0,
-	"/#about": 1,
-	"/#skills": 2,
-	"/#projects": 3,
-	"/#experience": 4,
-	"/#contact": 5,
+const socialIcons: Record<SocialIcon, IconType> = {
+	github: SiGithub,
+	linkedin: FaLinkedin,
 };
 
-function getInitialTab(path: string): number {
-	const state = PATH_INDEX[path] ?? 0;
-	return state;
+const defaultNavbarData: NavbarSectionData = (enLocale as LocaleData).navbar;
+
+interface NavbarProps {
+	data?: NavbarSectionData;
+	lang?: SupportedLocale;
 }
 
-export default function Navbar() {
+export default function Navbar({
+	data = defaultNavbarData,
+	lang = "en",
+}: NavbarProps) {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [activeIndex, setActiveIndex] = useState(0);
+	const navLinkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+	const indicatorRef = useRef<HTMLDivElement | null>(null);
 
 	useEffect(() => {
-		const updateActiveIndex = () => {
-			const currentLocation = window.location.pathname + window.location.hash;
+		const updateActiveFromHash = () => {
+			const hash = window.location.hash;
+			const matchedIndex = data.navigation.findIndex(
+				(item) => item.href === hash,
+			);
 
-			setActiveIndex(getInitialTab(currentLocation));
+			setActiveIndex(matchedIndex >= 0 ? matchedIndex : 0);
 		};
 
-		// Initial state
-		updateActiveIndex();
-	}, []);
+		// Sync initial active tab from URL hash
+		updateActiveFromHash();
 
-	// listen to navbar-update event from footer
+		window.addEventListener("hashchange", updateActiveFromHash);
+
+		return () => {
+			window.removeEventListener("hashchange", updateActiveFromHash);
+		};
+	}, [data.navigation]);
+
+	// Listen to navbar-update event from hero, projects, and footer
 	useEffect(() => {
 		const handleNavbarUpdate = (event: Event) => {
 			const index = (event as CustomEvent<number>).detail;
@@ -78,67 +70,67 @@ export default function Navbar() {
 		};
 	}, []);
 
-	const activeNavLink =
-		activeIndex === 0
-			? 0
-			: activeIndex === 1
-				? 69
-				: activeIndex === 2
-					? 138
-					: activeIndex === 3
-						? 202
-						: activeIndex === 4
-							? 285
-							: 387;
+	// Keep active underline aligned to the exact link position/width across languages
+	useEffect(() => {
+		const updateIndicator = () => {
+			const activeEl = navLinkRefs.current[activeIndex];
+			const indicatorEl = indicatorRef.current;
 
-	const activeWidthNavLink =
-		activeIndex === 0
-			? "w-9.5"
-			: activeIndex === 1
-				? "w-9.5"
-				: activeIndex === 2
-					? "w-8"
-					: activeIndex === 3
-						? "w-13"
-						: activeIndex === 4
-							? "w-17.5"
-							: "w-12";
+			if (!activeEl || !indicatorEl) return;
+
+			indicatorEl.style.transform = `translateX(${activeEl.offsetLeft}px)`;
+			indicatorEl.style.width = `${activeEl.offsetWidth}px`;
+			indicatorEl.style.opacity = "1";
+		};
+
+		updateIndicator();
+
+		window.addEventListener("resize", updateIndicator);
+
+		return () => {
+			window.removeEventListener("resize", updateIndicator);
+		};
+	}, [activeIndex, data.navigation]);
 
 	const closeMenu = () => setIsMenuOpen(false);
+	const contactIndex = data.navigation.findIndex(
+		(item) => item.href === data.contactCta.href,
+	);
 
 	return (
 		<header className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur-lg">
 			<div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
 				{/* Logo */}
 				<Link
-					href="/"
+					href={`/${lang}`}
 					onClick={() => {
 						closeMenu();
 						setActiveIndex(0);
 					}}
 					className="flex items-center gap-2 text-xl font-bold tracking-tight"
-					aria-label="Go to homepage"
+					aria-label={data.logoAriaLabel}
 				>
 					<Code2 size={30} strokeWidth={2.5} className="text-primary-light" />
 
-					<span>M Raihan Z</span>
+					<span>{data.brandName}</span>
 				</Link>
 
 				{/* Desktop Navigation */}
 				<nav
-					aria-label="Main navigation"
+					aria-label={data.mainNavAriaLabel}
 					className="hidden items-center gap-8 md:relative md:flex"
 				>
-					{/* active link background */}
+					{/* Active link underline */}
 					<div
-						className={`absolute -bottom-3 left-0 h-0.5 transition-transform duration-300 ease-in-out border-b border-b-primary-light ${activeWidthNavLink}`}
-						style={{
-							transform: `translatex(${activeNavLink}px)`,
-						}}
+						ref={indicatorRef}
+						className="absolute -bottom-3 left-0 h-0.5 border-b border-b-primary-light opacity-0 transition-all duration-300 ease-in-out"
 					/>
-					{navigation.map((item, index) => (
+					{data.navigation.map((item, index) => (
 						<Link
-							key={item.name}
+							key={item.href}
+							ref={(el) => {
+								navLinkRefs.current[index] = el;
+							}}
 							href={item.href}
 							onClick={() => setActiveIndex(index)}
 							className={`relative text-sm font-medium transition-colors duration-200
@@ -156,8 +148,8 @@ export default function Navbar() {
 				{/* Desktop Actions */}
 				<div className="hidden items-center gap-5 md:flex">
 					<div className="flex items-center gap-4">
-						{socialLinks.map((social) => {
-							const Icon = social.icon;
+						{data.socialLinks.map((social) => {
+							const Icon = socialIcons[social.icon];
 
 							return (
 								<Link
@@ -175,12 +167,14 @@ export default function Navbar() {
 					</div>
 
 					<Link
-						href="#contact"
-						onClick={() => setActiveIndex(5)}
+						href={data.contactCta.href}
+						onClick={() =>
+							setActiveIndex(contactIndex >= 0 ? contactIndex : 5)
+						}
 						className="flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-primary-hover hover:shadow-lg hover:shadow-primary/20"
 					>
 						<Send size={16} />
-						Contact Me
+						{data.contactCta.label}
 					</Link>
 				</div>
 
@@ -189,7 +183,9 @@ export default function Navbar() {
 					type="button"
 					onClick={() => setIsMenuOpen((prev) => !prev)}
 					aria-label={
-						isMenuOpen ? "Close navigation menu" : "Open navigation menu"
+						isMenuOpen
+							? data.mobileMenuAriaLabel.close
+							: data.mobileMenuAriaLabel.open
 					}
 					aria-expanded={isMenuOpen}
 					aria-controls="mobile-navigation"
@@ -205,12 +201,18 @@ export default function Navbar() {
 					id="mobile-navigation"
 					className="border-t border-border bg-background px-6 py-5 md:hidden"
 				>
-					<nav aria-label="Mobile navigation" className="flex flex-col gap-2">
-						{navigation.map((item) => (
+					<nav
+						aria-label={data.mobileNavAriaLabel}
+						className="flex flex-col gap-2"
+					>
+						{data.navigation.map((item, index) => (
 							<Link
-								key={item.name}
+								key={item.href}
 								href={item.href}
-								onClick={closeMenu}
+								onClick={() => {
+									setActiveIndex(index);
+									closeMenu();
+								}}
 								className="rounded-lg px-4 py-3 text-sm font-medium text-foreground-secondary transition-colors hover:bg-surface hover:text-primary-light"
 							>
 								{item.name}
@@ -220,8 +222,8 @@ export default function Navbar() {
 
 					{/* Mobile Social Links */}
 					<div className="mt-5 flex items-center gap-5 border-t border-border pt-5">
-						{socialLinks.map((social) => {
-							const Icon = social.icon;
+						{data.socialLinks.map((social) => {
+							const Icon = socialIcons[social.icon];
 
 							return (
 								<Link
@@ -239,12 +241,15 @@ export default function Navbar() {
 					</div>
 
 					<Link
-						href="#contact"
-						onClick={closeMenu}
+						href={data.contactCta.href}
+						onClick={() => {
+							setActiveIndex(contactIndex >= 0 ? contactIndex : 5);
+							closeMenu();
+						}}
 						className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
 					>
 						<Send size={16} />
-						Contact Me
+						{data.contactCta.label}
 					</Link>
 				</div>
 			)}

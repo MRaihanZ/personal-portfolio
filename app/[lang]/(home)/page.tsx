@@ -26,7 +26,7 @@ export default async function HomePage() {
 	return (
 		<main>
 			{/* client */}
-			<Navbar />
+			<Navbar data={locale.navbar} lang={currentLang} />
 
 			<main>
 				{/* client */}
@@ -60,7 +60,7 @@ export default async function HomePage() {
 				</section>
 			</main>
 
-			<Footer />
+			<Footer data={locale.footer} />
 		</main>
 	);
 }

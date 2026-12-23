@@ -300,12 +300,108 @@ export interface NotFoundSectionData {
 	footerTagline: string;
 }
 
+export type SocialIcon = "github" | "linkedin";
+
+export interface NavbarLinkData {
+	name: string;
+	href: string;
+}
+
+export interface NavbarSocialLinkData {
+	name: string;
+	href: string;
+	icon: SocialIcon;
+}
+
+export interface NavbarSectionData {
+	brandName: string;
+	logoAriaLabel: string;
+	mainNavAriaLabel: string;
+	mobileNavAriaLabel: string;
+	navigation: NavbarLinkData[];
+	socialLinks: NavbarSocialLinkData[];
+	contactCta: {
+		label: string;
+		href: string;
+	};
+	mobileMenuAriaLabel: {
+		open: string;
+		close: string;
+	};
+}
+
+export type FooterNavIcon =
+	| "house"
+	| "user"
+	| "codeXml"
+	| "layers"
+	| "briefcaseBusiness"
+	| "mail";
+
+export interface FooterNavLinkData {
+	name: string;
+	href: string;
+	icon: FooterNavIcon;
+}
+
+export interface FooterProjectLinkData {
+	name: string;
+	href: string;
+}
+
+export interface FooterResourceLinkData {
+	name: string;
+	href: string;
+	icon: FooterNavIcon;
+	navIndex: number;
+}
+
+export interface FooterSectionData {
+	brand: {
+		name: string;
+		description: string;
+	};
+	socialLinks: NavbarSocialLinkData[];
+	email: {
+		address: string;
+		ariaLabel: string;
+	};
+	navigationSection: {
+		title: string;
+		links: FooterNavLinkData[];
+	};
+	projectsSection: {
+		title: string;
+		links: FooterProjectLinkData[];
+		exploreLink: {
+			label: string;
+			href: string;
+		};
+	};
+	resourcesSection: {
+		title: string;
+		links: FooterResourceLinkData[];
+	};
+	connectCard: {
+		title: string;
+		description: string;
+		ctaLabel: string;
+	};
+	bottom: {
+		rightsReserved: string;
+		builtWithPrefix: string;
+		builtWithTech: string;
+	};
+}
+
 export interface LocaleData {
 	metadata: MetadataSectionData;
+	navbar: NavbarSectionData;
 	about: AboutSectionData;
 	aiWorkflow: AiWorkflowSectionData;
 	contact: ContactSectionData;
 	experience: ExperienceSectionData;
+	footer: FooterSectionData;
 	hero: HeroSectionData;
 	imageCarousel: ImageCarouselLabelsData;
 	notFound: NotFoundSectionData;

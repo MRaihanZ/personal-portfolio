@@ -431,5 +431,121 @@
 		"description": "Ups! Halaman yang Anda cari tidak ada, mungkin telah dipindahkan, atau sedang tidak tersedia untuk sementara. Mari kembali ke jalur yang benar.",
 		"backButtonLabel": "Kembali",
 		"footerTagline": "MENJELAJAHI YANG TAK DIKENAL"
+	},
+	"navbar": {
+		"brandName": "M Raihan Z",
+		"logoAriaLabel": "Ke beranda",
+		"mainNavAriaLabel": "Navigasi utama",
+		"mobileNavAriaLabel": "Navigasi seluler",
+		"navigation": [
+			{ "name": "Beranda", "href": "#home" },
+			{ "name": "Tentang", "href": "#about" },
+			{ "name": "Keahlian", "href": "#skills" },
+			{ "name": "Proyek", "href": "#projects" },
+			{ "name": "Pengalaman", "href": "#experience" },
+			{ "name": "Kontak", "href": "#contact" }
+		],
+		"socialLinks": [
+			{
+				"name": "GitHub",
+				"href": "https://github.com/MRaihanZ",
+				"icon": "github"
+			},
+			{
+				"name": "LinkedIn",
+				"href": "https://linkedin.com/in/muhammad-raihan-zhafran",
+				"icon": "linkedin"
+			}
+		],
+		"contactCta": {
+			"label": "Hubungi Saya",
+			"href": "#contact"
+		},
+		"mobileMenuAriaLabel": {
+			"open": "Buka menu navigasi",
+			"close": "Tutup menu navigasi"
+		}
+	},
+	"footer": {
+		"brand": {
+			"name": "M Raihan Z",
+			"description": "Seorang pengembang perangkat lunak yang bersemangat membangun aplikasi web modern, mengeksplorasi teknologi, dan menciptakan solusi bermakna melalui kode."
+		},
+		"socialLinks": [
+			{
+				"name": "GitHub",
+				"href": "https://github.com/MRaihanZ",
+				"icon": "github"
+			},
+			{
+				"name": "LinkedIn",
+				"href": "https://linkedin.com/in/muhammad-raihan-zhafran",
+				"icon": "linkedin"
+			}
+		],
+		"email": {
+			"address": "contact@mraihanz.my.id",
+			"ariaLabel": "Kirim email"
+		},
+		"navigationSection": {
+			"title": "Navigasi",
+			"links": [
+				{ "name": "Beranda", "href": "#home", "icon": "house" },
+				{ "name": "Tentang", "href": "#about", "icon": "user" },
+				{ "name": "Keahlian", "href": "#skills", "icon": "codeXml" },
+				{ "name": "Proyek", "href": "#projects", "icon": "layers" },
+				{
+					"name": "Pengalaman",
+					"href": "#experience",
+					"icon": "briefcaseBusiness"
+				},
+				{ "name": "Kontak", "href": "#contact", "icon": "mail" }
+			]
+		},
+		"projectsSection": {
+			"title": "Proyek",
+			"links": [
+				{ "name": "Subcommerce", "href": "#projects" },
+				{ "name": "ApplyLog", "href": "#projects" },
+				{ "name": "Personal Portfolio", "href": "#projects" }
+			],
+			"exploreLink": {
+				"label": "Jelajahi Proyek",
+				"href": "#projects"
+			}
+		},
+		"resourcesSection": {
+			"title": "Sumber Daya",
+			"links": [
+				{
+					"name": "Keahlian Teknis",
+					"href": "#skills",
+					"icon": "codeXml",
+					"navIndex": 2
+				},
+				{
+					"name": "Pengalaman",
+					"href": "#experience",
+					"icon": "briefcaseBusiness",
+					"navIndex": 4
+				},
+				{
+					"name": "Hubungi Saya",
+					"href": "#contact",
+					"icon": "mail",
+					"navIndex": 5
+				}
+			]
+		},
+		"connectCard": {
+			"title": "Mari Terhubung",
+			"description": "Punya ide atau peluang menarik? Mari terhubung dan bangun sesuatu yang bermakna bersama.",
+			"ctaLabel": "Hubungi Saya"
+		},
+		"bottom": {
+			"rightsReserved": "Hak cipta dilindungi.",
+			"builtWithPrefix": "Dibangun dengan",
+			"builtWithTech": "Next.js, Tailwind CSS, dan TypeScript."
+		}
 	}
 }

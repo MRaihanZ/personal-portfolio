@@ -431,5 +431,121 @@
 		"description": "Oops! The page you're looking for doesn't exist, might have been moved, or is temporarily unavailable. Let's get you back on track.",
 		"backButtonLabel": "Go Back",
 		"footerTagline": "EXPLORING THE UNKNOWN"
+	},
+	"navbar": {
+		"brandName": "M Raihan Z",
+		"logoAriaLabel": "Go to homepage",
+		"mainNavAriaLabel": "Main navigation",
+		"mobileNavAriaLabel": "Mobile navigation",
+		"navigation": [
+			{ "name": "Home", "href": "#home" },
+			{ "name": "About", "href": "#about" },
+			{ "name": "Skills", "href": "#skills" },
+			{ "name": "Projects", "href": "#projects" },
+			{ "name": "Experience", "href": "#experience" },
+			{ "name": "Contact", "href": "#contact" }
+		],
+		"socialLinks": [
+			{
+				"name": "GitHub",
+				"href": "https://github.com/MRaihanZ",
+				"icon": "github"
+			},
+			{
+				"name": "LinkedIn",
+				"href": "https://linkedin.com/in/muhammad-raihan-zhafran",
+				"icon": "linkedin"
+			}
+		],
+		"contactCta": {
+			"label": "Contact Me",
+			"href": "#contact"
+		},
+		"mobileMenuAriaLabel": {
+			"open": "Open navigation menu",
+			"close": "Close navigation menu"
+		}
+	},
+	"footer": {
+		"brand": {
+			"name": "M Raihan Z",
+			"description": "A software developer passionate about building modern web applications, exploring technologies, and creating meaningful solutions through code."
+		},
+		"socialLinks": [
+			{
+				"name": "GitHub",
+				"href": "https://github.com/MRaihanZ",
+				"icon": "github"
+			},
+			{
+				"name": "LinkedIn",
+				"href": "https://linkedin.com/in/muhammad-raihan-zhafran",
+				"icon": "linkedin"
+			}
+		],
+		"email": {
+			"address": "contact@mraihanz.my.id",
+			"ariaLabel": "Send an email"
+		},
+		"navigationSection": {
+			"title": "Navigation",
+			"links": [
+				{ "name": "Home", "href": "#home", "icon": "house" },
+				{ "name": "About", "href": "#about", "icon": "user" },
+				{ "name": "Skills", "href": "#skills", "icon": "codeXml" },
+				{ "name": "Projects", "href": "#projects", "icon": "layers" },
+				{
+					"name": "Experience",
+					"href": "#experience",
+					"icon": "briefcaseBusiness"
+				},
+				{ "name": "Contact", "href": "#contact", "icon": "mail" }
+			]
+		},
+		"projectsSection": {
+			"title": "Projects",
+			"links": [
+				{ "name": "Subcommerce", "href": "#projects" },
+				{ "name": "ApplyLog", "href": "#projects" },
+				{ "name": "Personal Portfolio", "href": "#projects" }
+			],
+			"exploreLink": {
+				"label": "Explore Projects",
+				"href": "#projects"
+			}
+		},
+		"resourcesSection": {
+			"title": "Resources",
+			"links": [
+				{
+					"name": "Technical Skills",
+					"href": "#skills",
+					"icon": "codeXml",
+					"navIndex": 2
+				},
+				{
+					"name": "Experience",
+					"href": "#experience",
+					"icon": "briefcaseBusiness",
+					"navIndex": 4
+				},
+				{
+					"name": "Contact Me",
+					"href": "#contact",
+					"icon": "mail",
+					"navIndex": 5
+				}
+			]
+		},
+		"connectCard": {
+			"title": "Let's Connect",
+			"description": "Have an idea or opportunity in mind? Let's connect and make something meaningful together.",
+			"ctaLabel": "Get In Touch"
+		},
+		"bottom": {
+			"rightsReserved": "All rights reserved.",
+			"builtWithPrefix": "Built with",
+			"builtWithTech": "Next.js, Tailwind CSS, and TypeScript."
+		}
 	}
 }
