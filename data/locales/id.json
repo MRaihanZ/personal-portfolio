@@ -1,4 +1,15 @@
 {
+	"metadata": {
+		"title": "Raihan | Software Engineer",
+		"titleTemplate": "%s | Raihan",
+		"description": "Portofolio pribadi yang menampilkan proyek pengembangan perangkat lunak, keahlian teknis, dan pengalaman profesional saya.",
+		"applicationName": "Portofolio Pribadi Muhammad Raihan Zhafran",
+		"openGraph": {
+			"title": "Raihan | Software Engineer",
+			"description": "Jelajahi proyek pengembangan perangkat lunak, keahlian teknis, dan pengalaman saya.",
+			"locale": "id_ID"
+		}
+	},
 	"about": {
 		"eyebrow": "TENTANG SAYA",
 		"headingPrefix": "Kenali Saya",

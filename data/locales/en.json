@@ -1,4 +1,15 @@
 {
+	"metadata": {
+		"title": "Raihan | Software Engineer",
+		"titleTemplate": "%s | Raihan",
+		"description": "Personal portfolio showcasing my software development projects, technical skills, and professional experience.",
+		"applicationName": "Muhammad Raihan Zhafran Personal Portfolio",
+		"openGraph": {
+			"title": "Raihan | Software Engineer",
+			"description": "Explore my software development projects, technical skills, and experience.",
+			"locale": "en_US"
+		}
+	},
 	"about": {
 		"eyebrow": "ABOUT ME",
 		"headingPrefix": "Get to Know",

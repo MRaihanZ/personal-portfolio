@@ -1,5 +1,7 @@
 import { Suspense } from "react";
+import { notFound } from "next/navigation";
 
+import { getLocaleData, isSupportedLocale } from "@/app/lib/locales";
 import Navbar from "./_components/navbar";
 import Hero from "./_components/hero";
 import About from "./_components/about";
@@ -11,7 +13,15 @@ import Contact from "./_components/contact";
 import Footer from "./_components/footer";
 import LoadingProjects from "./_components/loadingProjects";
 
-export default function HomePage() {
+export default async function HomePage({ params }: PageProps<"/[lang]">) {
+	const { lang } = await params;
+
+	if (!isSupportedLocale(lang)) {
+		notFound();
+	}
+
+	const locale = await getLocaleData(lang);
+
 	return (
 		<main>
 			{/* client */}
@@ -20,28 +30,32 @@ export default function HomePage() {
 			<main>
 				{/* client */}
 				<section id="home">
-					<Hero />
+					<Hero data={locale.hero} />
 				</section>
 				<section id="about">
-					<About />
+					<About data={locale.about} />
 				</section>
 				<section id="skills">
-					<Skills />
+					<Skills data={locale.skills} />
 				</section>
 				{/* client */}
 				<section id="projects">
 					<Suspense fallback={<LoadingProjects />}>
-						<Projects />
+						<Projects
+							data={locale.projects}
+							modalLabels={locale.projectModal}
+							carouselLabels={locale.imageCarousel}
+						/>
 					</Suspense>
 				</section>
 				<section id="ai-workflow">
-					<AiWorkflow />
+					<AiWorkflow data={locale.aiWorkflow} />
 				</section>
 				<section id="experience">
-					<Experience />
+					<Experience data={locale.experience} />
 				</section>
 				<section id="contact">
-					<Contact />
+					<Contact data={locale.contact} />
 				</section>
 			</main>
 

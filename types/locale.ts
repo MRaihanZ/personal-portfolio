@@ -274,7 +274,20 @@ export interface AiWorkflowSectionData {
 	benefits: AiWorkflowBenefitData[];
 }
 
+export interface MetadataSectionData {
+	title: string;
+	titleTemplate: string;
+	description: string;
+	applicationName: string;
+	openGraph: {
+		title: string;
+		description: string;
+		locale: string;
+	};
+}
+
 export interface LocaleData {
+	metadata: MetadataSectionData;
 	about: AboutSectionData;
 	aiWorkflow: AiWorkflowSectionData;
 	contact: ContactSectionData;
