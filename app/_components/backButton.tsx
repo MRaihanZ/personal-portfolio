@@ -2,8 +2,19 @@
 
 import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import enLocale from "@/data/locales/en.json";
+import type { LocaleData } from "@/types/locale";
 
-export default function BackButton() {
+const defaultBackButtonLabel = (enLocale as LocaleData).notFound
+	.backButtonLabel;
+
+interface BackButtonProps {
+	label?: string;
+}
+
+export default function BackButton({
+	label = defaultBackButtonLabel,
+}: BackButtonProps) {
 	const router = useRouter();
 
 	return (
@@ -16,7 +27,7 @@ export default function BackButton() {
 				size={19}
 				className="transition-transform duration-300 group-hover:-translate-x-1"
 			/>
-			Go Back
+			{label}
 		</button>
 	);
 }

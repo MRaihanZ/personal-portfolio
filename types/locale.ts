@@ -286,6 +286,20 @@ export interface MetadataSectionData {
 	};
 }
 
+export interface NotFoundSectionData {
+	metadata: {
+		title: string;
+		description: string;
+	};
+	code: string;
+	eyebrow: string;
+	headingPrefix: string;
+	headingHighlight: string;
+	description: string;
+	backButtonLabel: string;
+	footerTagline: string;
+}
+
 export interface LocaleData {
 	metadata: MetadataSectionData;
 	about: AboutSectionData;
@@ -294,6 +308,7 @@ export interface LocaleData {
 	experience: ExperienceSectionData;
 	hero: HeroSectionData;
 	imageCarousel: ImageCarouselLabelsData;
+	notFound: NotFoundSectionData;
 	projectModal: ProjectModalLabelsData;
 	projects: ProjectsSectionData;
 	skills: SkillsSectionData;

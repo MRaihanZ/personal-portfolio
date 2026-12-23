@@ -1,7 +1,18 @@
 import { Compass, Ghost, Sparkles } from "lucide-react";
+import enLocale from "@/data/locales/en.json";
+import type { LocaleData, NotFoundSectionData } from "@/types/locale";
 import BackButton from "./backButton";
 
-export default function NotFoundView() {
+const defaultNotFoundData: NotFoundSectionData = (enLocale as LocaleData)
+	.notFound;
+
+interface NotFoundViewProps {
+	data?: NotFoundSectionData;
+}
+
+export default function NotFoundView({
+	data = defaultNotFoundData,
+}: NotFoundViewProps) {
 	return (
 		<main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-6 py-16">
 			{/* Background Decorations */}
@@ -30,7 +41,7 @@ export default function NotFoundView() {
 				{/* Error Code */}
 				<div className="relative">
 					<span className="select-none bg-linear-to-b from-primary-light via-primary to-primary/30 bg-clip-text text-[clamp(8rem,25vw,15rem)] leading-none font-black tracking-tighter text-transparent">
-						404
+						{data.code}
 					</span>
 
 					{/* Decorative Glow */}
@@ -40,31 +51,29 @@ export default function NotFoundView() {
 				{/* Error Heading */}
 				<div className="mt-5">
 					<span className="text-sm font-semibold tracking-[0.25em] text-primary-light">
-						PAGE NOT FOUND
+						{data.eyebrow}
 					</span>
 
 					<h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-						Lost in the{" "}
+						{data.headingPrefix}{" "}
 						<span className="bg-linear-to-r from-accent-blue to-primary-light bg-clip-text text-transparent">
-							Digital Space?
+							{data.headingHighlight}
 						</span>
 					</h1>
 
 					<p className="mx-auto mt-5 max-w-md text-sm leading-7 text-muted sm:text-base">
-						Oops! The page you&apos;re looking for doesn&apos;t exist, might
-						have been moved, or is temporarily unavailable. Let&apos;s get you
-						back on track.
+						{data.description}
 					</p>
 				</div>
 
 				{/* Back Button */}
-				<BackButton />
+				<BackButton label={data.backButtonLabel} />
 
 				{/* Bottom Decoration */}
 				<div className="mt-16 flex items-center gap-3 text-xs font-medium tracking-wider text-disabled">
 					<Compass size={15} />
 
-					<span>EXPLORING THE UNKNOWN</span>
+					<span>{data.footerTagline}</span>
 				</div>
 			</div>
 

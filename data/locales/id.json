@@ -418,5 +418,18 @@
 				"description": "Memanfaatkan kecepatan AI sambil tetap menjaga kendali dan konteks."
 			}
 		]
+	},
+	"notFound": {
+		"metadata": {
+			"title": "404 - Halaman Tidak Ditemukan | Raihan",
+			"description": "Halaman yang Anda cari tidak ada, mungkin telah dipindahkan, atau sedang tidak tersedia untuk sementara."
+		},
+		"code": "404",
+		"eyebrow": "HALAMAN TIDAK DITEMUKAN",
+		"headingPrefix": "Tersesat di",
+		"headingHighlight": "Ruang Digital?",
+		"description": "Ups! Halaman yang Anda cari tidak ada, mungkin telah dipindahkan, atau sedang tidak tersedia untuk sementara. Mari kembali ke jalur yang benar.",
+		"backButtonLabel": "Kembali",
+		"footerTagline": "MENJELAJAHI YANG TAK DIKENAL"
 	}
 }

@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
+import enLocale from "@/data/locales/en.json";
+import type { LocaleData } from "@/types/locale";
 import "./globals.css";
 import NotFoundView from "./_components/notFoundView";
 
+const notFoundData = (enLocale as LocaleData).notFound;
+
 export const metadata: Metadata = {
-	title: "404 - Page Not Found | Raihan",
-	description:
-		"The page you are looking for does not exist, might have been moved, or is temporarily unavailable.",
+	title: notFoundData.metadata.title,
+	description: notFoundData.metadata.description,
 };
 
 export default function GlobalNotFound() {
 	return (
 		<html lang="en" className="h-full antialiased">
 			<body>
-				<NotFoundView />
+				<NotFoundView data={notFoundData} />
 			</body>
 		</html>
 	);
