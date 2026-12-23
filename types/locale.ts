@@ -162,6 +162,18 @@ export interface ProjectModalLabelsData {
 	systemArchitectureAltSuffix: string;
 }
 
+export interface ProjectsSectionData {
+	eyebrow: string;
+	headingPrefix: string;
+	headingHighlight: string;
+	intro: string;
+	projectBadgePrefix: string;
+	viewDetailsLabel: string;
+	viewDetailsAriaLabelPrefix: string;
+	viewDetailsAriaLabelSuffix: string;
+	ctaLabel: string;
+}
+
 export interface LocaleData {
 	about: AboutSectionData;
 	contact: ContactSectionData;
@@ -169,4 +181,5 @@ export interface LocaleData {
 	hero: HeroSectionData;
 	imageCarousel: ImageCarouselLabelsData;
 	projectModal: ProjectModalLabelsData;
+	projects: ProjectsSectionData;
 }

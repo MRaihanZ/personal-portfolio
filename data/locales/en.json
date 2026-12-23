@@ -221,5 +221,16 @@
 		"emptyTechStack": "Technology stack will be added soon.",
 		"systemArchitectureHeading": "System Architecture",
 		"systemArchitectureAltSuffix": "system architecture"
+	},
+	"projects": {
+		"eyebrow": "FEATURED PROJECTS",
+		"headingPrefix": "Things I've",
+		"headingHighlight": "Built",
+		"intro": "A collection of projects I've developed, exploring different aspects of software engineering, from full-stack web applications to frontend experiences and personal experiments.",
+		"projectBadgePrefix": "PROJECT",
+		"viewDetailsLabel": "View Details",
+		"viewDetailsAriaLabelPrefix": "View",
+		"viewDetailsAriaLabelSuffix": "details",
+		"ctaLabel": "Interested in My Work?"
 	}
 }

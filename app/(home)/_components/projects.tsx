@@ -5,10 +5,30 @@ import Link from "next/link";
 
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import activeNavbarIndex from "@/app/lib/activeNavbarIndex";
+import enLocale from "@/data/locales/en.json";
 import { projects } from "@/data/projects";
+import type {
+	ImageCarouselLabelsData,
+	LocaleData,
+	ProjectModalLabelsData,
+	ProjectsSectionData,
+} from "@/types/locale";
 import ProjectModal from "./projectModal";
 
-export default function Projects() {
+const defaultProjectsData: ProjectsSectionData = (enLocale as LocaleData)
+	.projects;
+
+interface ProjectsProps {
+	data?: ProjectsSectionData;
+	modalLabels?: ProjectModalLabelsData;
+	carouselLabels?: ImageCarouselLabelsData;
+}
+
+export default function Projects({
+	data = defaultProjectsData,
+	modalLabels,
+	carouselLabels,
+}: ProjectsProps) {
 	const [selectedProject, setSelectedProject] = useState<
 		(typeof projects)[number] | null
 	>(null);
@@ -28,7 +48,7 @@ export default function Projects() {
 						<span className="h-0.5 w-8 bg-primary-light" />
 
 						<span className="text-sm font-semibold tracking-[0.2em] text-primary-light">
-							FEATURED PROJECTS
+							{data.eyebrow}
 						</span>
 					</div>
 
@@ -36,16 +56,14 @@ export default function Projects() {
 						id="projects-heading"
 						className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
 					>
-						Things I&apos;ve{" "}
+						{data.headingPrefix}{" "}
 						<span className="bg-linear-to-r from-accent-blue to-primary-light bg-clip-text text-transparent">
-							Built
+							{data.headingHighlight}
 						</span>
 					</h2>
 
 					<p className="mt-5 max-w-2xl text-base leading-8 text-muted">
-						A collection of projects I&apos;ve developed, exploring different
-						aspects of software engineering, from full-stack web applications to
-						frontend experiences and personal experiments.
+						{data.intro}
 					</p>
 				</div>
 
@@ -70,7 +88,7 @@ export default function Projects() {
 
 									{/* Project Number */}
 									<span className="absolute top-5 left-5 text-sm font-bold tracking-widest text-foreground-secondary/70">
-										PROJECT / {project.number}
+										{data.projectBadgePrefix} / {project.number}
 									</span>
 
 									{/* Project Icon */}
@@ -125,8 +143,8 @@ export default function Projects() {
 											.filter(
 												(technology, index, list) =>
 													list.findIndex(
-														(item) => item.name === technology.name
-													) === index
+														(item) => item.name === technology.name,
+													) === index,
 											)
 											.map((technology) => {
 												const TechnologyIcon = technology.icon;
@@ -149,10 +167,10 @@ export default function Projects() {
 										<button
 											type="button"
 											onClick={() => setSelectedProject(project)}
-											aria-label={`View ${project.name} details`}
+											aria-label={`${data.viewDetailsAriaLabelPrefix} ${project.name} ${data.viewDetailsAriaLabelSuffix}`}
 											className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
 										>
-											View Details
+											{data.viewDetailsLabel}
 											<ExternalLink size={16} />
 										</button>
 									</div>
@@ -169,7 +187,7 @@ export default function Projects() {
 						onClick={() => activeNavbarIndex(5)}
 						className="group inline-flex items-center gap-3 rounded-xl border border-border bg-surface px-7 py-3.5 font-semibold text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-elevated"
 					>
-						Interested in My Work?
+						{data.ctaLabel}
 						<ArrowUpRight
 							size={19}
 							className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
@@ -180,6 +198,8 @@ export default function Projects() {
 			<ProjectModal
 				project={selectedProject}
 				onClose={() => setSelectedProject(null)}
+				labels={modalLabels}
+				carouselLabels={carouselLabels}
 			/>
 		</section>
 	);
