@@ -131,9 +131,19 @@ export interface HeroSectionData {
 	expertise: HeroExpertiseData[];
 }
 
+export interface ImageCarouselLabelsData {
+	previewAltLabel: string;
+	previousImageAriaLabel: string;
+	nextImageAriaLabel: string;
+	emptyTitleSuffix: string;
+	emptySubtitle: string;
+	goToSlideAriaLabelPrefix: string;
+}
+
 export interface LocaleData {
 	about: AboutSectionData;
 	contact: ContactSectionData;
 	experience: ExperienceSectionData;
 	hero: HeroSectionData;
+	imageCarousel: ImageCarouselLabelsData;
 }

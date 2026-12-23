@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, ImageIcon } from "lucide-react";
+import enLocale from "@/data/locales/en.json";
+import type { ImageCarouselLabelsData, LocaleData } from "@/types/locale";
 
 export type CarouselImage =
 	| string
@@ -11,20 +13,29 @@ export type CarouselImage =
 			alt: string;
 	  };
 
+const defaultCarouselLabels: ImageCarouselLabelsData = (
+	enLocale as LocaleData
+).imageCarousel;
+
 interface ImageCarouselProps {
 	images?: CarouselImage[];
 	projectName: string;
+	labels?: ImageCarouselLabelsData;
 }
 
 export default function ImageCarousel({
 	images = [],
 	projectName,
+	labels = defaultCarouselLabels,
 }: ImageCarouselProps) {
 	const [currentIndex, setCurrentIndex] = useState(0);
 
 	const normalizedImages = images.map((image, index) =>
 		typeof image === "string"
-			? { src: image, alt: `${projectName} preview ${index + 1}` }
+			? {
+					src: image,
+					alt: `${projectName} ${labels.previewAltLabel} ${index + 1}`,
+				}
 			: image,
 	);
 
@@ -52,7 +63,7 @@ export default function ImageCarousel({
 					type="button"
 					onClick={handlePrev}
 					disabled={totalImages <= 1}
-					aria-label="Previous project image"
+					aria-label={labels.previousImageAriaLabel}
 					className="z-10 flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border bg-surface-elevated/90 text-foreground-secondary transition-colors hover:border-primary/50 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
 				>
 					<ChevronLeft size={16} />
@@ -74,9 +85,9 @@ export default function ImageCarousel({
 								<ImageIcon size={22} />
 							</div>
 							<p className="text-sm font-medium text-foreground-secondary">
-								{projectName} Preview
+								{projectName} {labels.emptyTitleSuffix}
 							</p>
-							<p className="text-xs text-muted">Screenshots will appear here</p>
+							<p className="text-xs text-muted">{labels.emptySubtitle}</p>
 						</div>
 					)}
 				</div>
@@ -86,7 +97,7 @@ export default function ImageCarousel({
 					type="button"
 					onClick={handleNext}
 					disabled={totalImages <= 1}
-					aria-label="Next project image"
+					aria-label={labels.nextImageAriaLabel}
 					className="z-10 flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border bg-surface-elevated/90 text-foreground-secondary transition-colors hover:border-primary/50 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
 				>
 					<ChevronRight size={16} />
@@ -101,7 +112,7 @@ export default function ImageCarousel({
 							key={`${image.src}-${index}`}
 							type="button"
 							onClick={() => setCurrentIndex(index)}
-							aria-label={`Go to slide ${index + 1}`}
+							aria-label={`${labels.goToSlideAriaLabelPrefix} ${index + 1}`}
 							className={`h-1.5 cursor-pointer rounded-full transition-all ${
 								index === safeIndex
 									? "w-5 bg-primary-light"

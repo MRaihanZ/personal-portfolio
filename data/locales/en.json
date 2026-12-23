@@ -192,5 +192,13 @@
 				"icon": "gauge"
 			}
 		]
+	},
+	"imageCarousel": {
+		"previewAltLabel": "preview",
+		"previousImageAriaLabel": "Previous project image",
+		"nextImageAriaLabel": "Next project image",
+		"emptyTitleSuffix": "Preview",
+		"emptySubtitle": "Screenshots will appear here",
+		"goToSlideAriaLabelPrefix": "Go to slide"
 	}
 }
