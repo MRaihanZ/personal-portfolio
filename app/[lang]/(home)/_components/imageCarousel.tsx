@@ -3,8 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, ImageIcon } from "lucide-react";
-import enLocale from "@/data/locales/en.json";
-import type { ImageCarouselLabelsData, LocaleData } from "@/types/locale";
+import type { ImageCarouselLabelsData } from "@/types/locale";
 
 export type CarouselImage =
 	| string
@@ -13,20 +12,16 @@ export type CarouselImage =
 			alt: string;
 	  };
 
-const defaultCarouselLabels: ImageCarouselLabelsData = (
-	enLocale as LocaleData
-).imageCarousel;
-
 interface ImageCarouselProps {
 	images?: CarouselImage[];
 	projectName: string;
-	labels?: ImageCarouselLabelsData;
+	labels: ImageCarouselLabelsData;
 }
 
 export default function ImageCarousel({
 	images = [],
 	projectName,
-	labels = defaultCarouselLabels,
+	labels,
 }: ImageCarouselProps) {
 	const [currentIndex, setCurrentIndex] = useState(0);
 

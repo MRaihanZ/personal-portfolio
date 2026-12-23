@@ -30,9 +30,7 @@ import {
 	SiGithub,
 	SiVite,
 } from "react-icons/si";
-import enLocale from "@/data/locales/en.json";
 import type {
-	LocaleData,
 	SkillCategoryIcon,
 	SkillItemIcon,
 	SkillsSectionData,
@@ -70,13 +68,11 @@ const skillIcons: Record<SkillItemIcon, IconType> = {
 	vite: SiVite,
 };
 
-const defaultSkillsData: SkillsSectionData = (enLocale as LocaleData).skills;
-
 interface SkillsProps {
-	data?: SkillsSectionData;
+	data: SkillsSectionData;
 }
 
-export default function Skills({ data = defaultSkillsData }: SkillsProps) {
+export default function Skills({ data }: SkillsProps) {
 	return (
 		<section
 			id="skills"

@@ -17,15 +17,11 @@ import type { IconType } from "react-icons";
 import { SiGithub } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa6";
 import activeNavbarIndex from "@/app/lib/activeNavbarIndex";
-import enLocale from "@/data/locales/en.json";
 import type {
 	FooterNavIcon,
 	FooterSectionData,
-	LocaleData,
 	SocialIcon,
 } from "@/types/locale";
-
-const currentYear = new Date().getFullYear();
 
 const footerNavIcons: Record<FooterNavIcon, LucideIcon> = {
 	house: House,
@@ -41,13 +37,12 @@ const socialIcons: Record<SocialIcon, IconType> = {
 	linkedin: FaLinkedin,
 };
 
-const defaultFooterData: FooterSectionData = (enLocale as LocaleData).footer;
-
 interface FooterProps {
-	data?: FooterSectionData;
+	data: FooterSectionData;
+	currentYear: number;
 }
 
-export default function Footer({ data = defaultFooterData }: FooterProps) {
+export default function Footer({ data, currentYear }: FooterProps) {
 	return (
 		<footer className="relative overflow-hidden border-t border-border bg-background-secondary">
 			{/* Decorative Background */}

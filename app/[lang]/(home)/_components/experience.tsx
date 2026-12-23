@@ -7,19 +7,13 @@ import {
 	ArrowUpRight,
 	Code2,
 } from "lucide-react";
-import enLocale from "@/data/locales/en.json";
-import type { ExperienceSectionData, LocaleData } from "@/types/locale";
-
-const defaultExperienceData: ExperienceSectionData = (enLocale as LocaleData)
-	.experience;
+import type { ExperienceSectionData } from "@/types/locale";
 
 interface ExperienceProps {
-	data?: ExperienceSectionData;
+	data: ExperienceSectionData;
 }
 
-export default function Experience({
-	data = defaultExperienceData,
-}: ExperienceProps) {
+export default function Experience({ data }: ExperienceProps) {
 	return (
 		<section
 			id="experience"

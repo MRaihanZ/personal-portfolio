@@ -1,18 +1,12 @@
 import { Compass, Ghost, Sparkles } from "lucide-react";
-import enLocale from "@/data/locales/en.json";
-import type { LocaleData, NotFoundSectionData } from "@/types/locale";
+import type { NotFoundSectionData } from "@/types/locale";
 import BackButton from "./backButton";
 
-const defaultNotFoundData: NotFoundSectionData = (enLocale as LocaleData)
-	.notFound;
-
 interface NotFoundViewProps {
-	data?: NotFoundSectionData;
+	data: NotFoundSectionData;
 }
 
-export default function NotFoundView({
-	data = defaultNotFoundData,
-}: NotFoundViewProps) {
+export default function NotFoundView({ data }: NotFoundViewProps) {
 	return (
 		<main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-6 py-16">
 			{/* Background Decorations */}

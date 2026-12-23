@@ -5,27 +5,22 @@ import Link from "next/link";
 
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import activeNavbarIndex from "@/app/lib/activeNavbarIndex";
-import enLocale from "@/data/locales/en.json";
 import { projects } from "@/data/projects";
 import type {
 	ImageCarouselLabelsData,
-	LocaleData,
 	ProjectModalLabelsData,
 	ProjectsSectionData,
 } from "@/types/locale";
 import ProjectModal from "./projectModal";
 
-const defaultProjectsData: ProjectsSectionData = (enLocale as LocaleData)
-	.projects;
-
 interface ProjectsProps {
-	data?: ProjectsSectionData;
-	modalLabels?: ProjectModalLabelsData;
-	carouselLabels?: ImageCarouselLabelsData;
+	data: ProjectsSectionData;
+	modalLabels: ProjectModalLabelsData;
+	carouselLabels: ImageCarouselLabelsData;
 }
 
 export default function Projects({
-	data = defaultProjectsData,
+	data,
 	modalLabels,
 	carouselLabels,
 }: ProjectsProps) {
@@ -167,7 +162,13 @@ export default function Projects({
 										<button
 											type="button"
 											onClick={() => setSelectedProject(project)}
-											aria-label={`${data.viewDetailsAriaLabelPrefix} ${project.name} ${data.viewDetailsAriaLabelSuffix}`}
+											aria-label={[
+												data.viewDetailsAriaLabelPrefix,
+												project.name,
+												data.viewDetailsAriaLabelSuffix,
+											]
+												.filter(Boolean)
+												.join(" ")}
 											className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
 										>
 											{data.viewDetailsLabel}

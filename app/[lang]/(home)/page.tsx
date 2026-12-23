@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { lang } from "next/root-params";
 
@@ -14,6 +15,12 @@ import Contact from "./_components/contact";
 import Footer from "./_components/footer";
 import LoadingProjects from "./_components/loadingProjects";
 
+async function getCurrentYear() {
+	"use cache";
+	cacheLife("days");
+	return new Date().getFullYear();
+}
+
 export default async function HomePage() {
 	const currentLang = await lang();
 
@@ -21,10 +28,13 @@ export default async function HomePage() {
 		notFound();
 	}
 
-	const locale = await getLocaleData(currentLang);
+	const [locale, currentYear] = await Promise.all([
+		getLocaleData(currentLang),
+		getCurrentYear(),
+	]);
 
 	return (
-		<main>
+		<>
 			{/* client */}
 			<Navbar data={locale.navbar} lang={currentLang} />
 
@@ -60,7 +70,7 @@ export default async function HomePage() {
 				</section>
 			</main>
 
-			<Footer data={locale.footer} />
-		</main>
+			<Footer data={locale.footer} currentYear={currentYear} />
+		</>
 	);
 }

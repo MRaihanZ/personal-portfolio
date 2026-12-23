@@ -4,25 +4,18 @@ import { ArrowUpRight, Mail, Send, Sparkles } from "lucide-react";
 import type { IconType } from "react-icons";
 import { SiGithub } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa6";
-import enLocale from "@/data/locales/en.json";
-import type {
-	ContactSectionData,
-	ContactSocialIcon,
-	LocaleData,
-} from "@/types/locale";
+import type { ContactSectionData, SocialIcon } from "@/types/locale";
 
-const socialIcons: Record<ContactSocialIcon, IconType> = {
+const socialIcons: Record<SocialIcon, IconType> = {
 	github: SiGithub,
 	linkedin: FaLinkedin,
 };
 
-const defaultContactData: ContactSectionData = (enLocale as LocaleData).contact;
-
 interface ContactProps {
-	data?: ContactSectionData;
+	data: ContactSectionData;
 }
 
-export default function Contact({ data = defaultContactData }: ContactProps) {
+export default function Contact({ data }: ContactProps) {
 	return (
 		<section
 			id="contact"

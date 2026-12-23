@@ -16,13 +16,11 @@ import {
 } from "lucide-react";
 import type { IconType } from "react-icons";
 import { SiGithub } from "react-icons/si";
-import enLocale from "@/data/locales/en.json";
 import type {
 	AiWorkflowApproachIcon,
 	AiWorkflowBenefitIcon,
 	AiWorkflowSectionData,
 	AiWorkflowStepIcon,
-	LocaleData,
 } from "@/types/locale";
 import WorkflowCard from "./workflowCard";
 import InfoCard from "./infoCard";
@@ -51,16 +49,11 @@ const benefitIcons: Record<AiWorkflowBenefitIcon, LucideIcon> = {
 	zap: Zap,
 };
 
-const defaultAiWorkflowData: AiWorkflowSectionData = (enLocale as LocaleData)
-	.aiWorkflow;
-
 interface AiWorkflowProps {
-	data?: AiWorkflowSectionData;
+	data: AiWorkflowSectionData;
 }
 
-export default function AiWorkflow({
-	data = defaultAiWorkflowData,
-}: AiWorkflowProps) {
+export default function AiWorkflow({ data }: AiWorkflowProps) {
 	return (
 		<section
 			id="ai-workflow"

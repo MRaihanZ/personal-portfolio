@@ -26,10 +26,8 @@ import {
 	FiSettings,
 } from "react-icons/fi";
 import { SiGithub } from "react-icons/si";
-import enLocale from "@/data/locales/en.json";
 import type {
 	ImageCarouselLabelsData,
-	LocaleData,
 	ProjectModalLabelsData,
 } from "@/types/locale";
 import ImageCarousel, { type CarouselImage } from "./imageCarousel";
@@ -80,15 +78,12 @@ export interface ProjectModalData {
 	};
 }
 
-const defaultModalLabels: ProjectModalLabelsData = (enLocale as LocaleData)
-	.projectModal;
-
 interface ProjectModalProps {
 	project: ProjectModalData | null;
 	onClose: () => void;
 	enableLiveDemo?: boolean;
-	labels?: ProjectModalLabelsData;
-	carouselLabels?: ImageCarouselLabelsData;
+	labels: ProjectModalLabelsData;
+	carouselLabels: ImageCarouselLabelsData;
 }
 
 function getCardSlotClass(count: number) {
@@ -116,7 +111,7 @@ export default function ProjectModal({
 	project,
 	onClose,
 	enableLiveDemo,
-	labels = defaultModalLabels,
+	labels,
 	carouselLabels,
 }: ProjectModalProps) {
 	useEffect(() => {
@@ -149,7 +144,13 @@ export default function ProjectModal({
 		: project.github.type === "monorepo"
 			? project.github.repository.slice(0, 1)
 			: project.github.repository;
-	const liveDemoAriaLabel = `${labels.liveDemoAriaLabelPrefix} ${project.name} ${labels.liveDemoAriaLabelSuffix}`;
+	const liveDemoAriaLabel = [
+		labels.liveDemoAriaLabelPrefix,
+		project.name,
+		labels.liveDemoAriaLabelSuffix,
+	]
+		.filter(Boolean)
+		.join(" ");
 
 	return (
 		<div

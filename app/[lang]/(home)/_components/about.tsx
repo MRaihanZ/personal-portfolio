@@ -6,12 +6,7 @@ import {
 	ArrowUpRight,
 	type LucideIcon,
 } from "lucide-react";
-import enLocale from "@/data/locales/en.json";
-import type {
-	AboutCardIcon,
-	AboutSectionData,
-	LocaleData,
-} from "@/types/locale";
+import type { AboutCardIcon, AboutSectionData } from "@/types/locale";
 
 const aboutCardIcons: Record<AboutCardIcon, LucideIcon> = {
 	graduationCap: GraduationCap,
@@ -19,13 +14,11 @@ const aboutCardIcons: Record<AboutCardIcon, LucideIcon> = {
 	lightbulb: Lightbulb,
 };
 
-const defaultAboutData: AboutSectionData = (enLocale as LocaleData).about;
-
 interface AboutProps {
-	data?: AboutSectionData;
+	data: AboutSectionData;
 }
 
-export default function About({ data = defaultAboutData }: AboutProps) {
+export default function About({ data }: AboutProps) {
 	return (
 		<section
 			id="about"

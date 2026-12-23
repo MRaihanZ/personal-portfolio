@@ -23,13 +23,13 @@ export interface AboutSectionData {
 	cards: AboutCardData[];
 }
 
-export type ContactSocialIcon = "github" | "linkedin";
+export type SocialIcon = "github" | "linkedin";
 
 export interface ContactSocialLinkData {
 	name: string;
 	username: string;
 	href: string;
-	icon: ContactSocialIcon;
+	icon: SocialIcon;
 }
 
 export interface ContactSectionData {
@@ -299,8 +299,6 @@ export interface NotFoundSectionData {
 	backButtonLabel: string;
 	footerTagline: string;
 }
-
-export type SocialIcon = "github" | "linkedin";
 
 export interface NavbarLinkData {
 	name: string;

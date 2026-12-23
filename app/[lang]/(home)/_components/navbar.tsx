@@ -6,9 +6,7 @@ import { Code2, Send, Menu, X } from "lucide-react";
 import type { IconType } from "react-icons";
 import { SiGithub } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa6";
-import enLocale from "@/data/locales/en.json";
 import type {
-	LocaleData,
 	NavbarSectionData,
 	SocialIcon,
 	SupportedLocale,
@@ -19,21 +17,17 @@ const socialIcons: Record<SocialIcon, IconType> = {
 	linkedin: FaLinkedin,
 };
 
-const defaultNavbarData: NavbarSectionData = (enLocale as LocaleData).navbar;
-
 interface NavbarProps {
-	data?: NavbarSectionData;
-	lang?: SupportedLocale;
+	data: NavbarSectionData;
+	lang: SupportedLocale;
 }
 
-export default function Navbar({
-	data = defaultNavbarData,
-	lang = "en",
-}: NavbarProps) {
+export default function Navbar({ data, lang }: NavbarProps) {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [activeIndex, setActiveIndex] = useState(0);
 	const navLinkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
 	const indicatorRef = useRef<HTMLDivElement | null>(null);
+	const hasInitializedIndicatorRef = useRef(false);
 
 	useEffect(() => {
 		const updateActiveFromHash = () => {
@@ -72,23 +66,42 @@ export default function Navbar({
 
 	// Keep active underline aligned to the exact link position/width across languages
 	useEffect(() => {
-		const updateIndicator = () => {
+		let rafId = 0;
+
+		const updateIndicator = (animate: boolean) => {
 			const activeEl = navLinkRefs.current[activeIndex];
 			const indicatorEl = indicatorRef.current;
 
-			if (!activeEl || !indicatorEl) return;
+			if (!activeEl || !indicatorEl || activeEl.offsetWidth === 0) return;
+
+			if (animate) {
+				indicatorEl.style.transition = "";
+			} else {
+				indicatorEl.style.transition = "none";
+			}
 
 			indicatorEl.style.transform = `translateX(${activeEl.offsetLeft}px)`;
 			indicatorEl.style.width = `${activeEl.offsetWidth}px`;
 			indicatorEl.style.opacity = "1";
+
+			if (!animate) {
+				indicatorEl.getBoundingClientRect();
+				cancelAnimationFrame(rafId);
+				rafId = requestAnimationFrame(() => {
+					indicatorEl.style.transition = "";
+					hasInitializedIndicatorRef.current = true;
+				});
+			}
 		};
 
-		updateIndicator();
+		updateIndicator(hasInitializedIndicatorRef.current);
 
-		window.addEventListener("resize", updateIndicator);
+		const handleResize = () => updateIndicator(false);
+		window.addEventListener("resize", handleResize);
 
 		return () => {
-			window.removeEventListener("resize", updateIndicator);
+			cancelAnimationFrame(rafId);
+			window.removeEventListener("resize", handleResize);
 		};
 	}, [activeIndex, data.navigation]);
 
@@ -107,7 +120,7 @@ export default function Navbar({
 						closeMenu();
 						setActiveIndex(0);
 					}}
-					className="flex items-center gap-2 text-xl font-bold tracking-tight"
+					className="flex shrink-0 items-center gap-2 whitespace-nowrap text-xl font-bold tracking-tight"
 					aria-label={data.logoAriaLabel}
 				>
 					<Code2 size={30} strokeWidth={2.5} className="text-primary-light" />
@@ -118,12 +131,12 @@ export default function Navbar({
 				{/* Desktop Navigation */}
 				<nav
 					aria-label={data.mainNavAriaLabel}
-					className="hidden items-center gap-8 md:relative md:flex"
+					className="hidden items-center lg:relative lg:flex lg:gap-6 xl:gap-8"
 				>
 					{/* Active link underline */}
 					<div
 						ref={indicatorRef}
-						className="absolute -bottom-3 left-0 h-0.5 border-b border-b-primary-light opacity-0 transition-all duration-300 ease-in-out"
+						className="absolute -bottom-3 left-0 h-0.5 border-b border-b-primary-light opacity-0 transition-[transform,width] duration-300 ease-in-out"
 					/>
 					{data.navigation.map((item, index) => (
 						<Link
@@ -133,12 +146,12 @@ export default function Navbar({
 							}}
 							href={item.href}
 							onClick={() => setActiveIndex(index)}
-							className={`relative text-sm font-medium transition-colors duration-200
-                                ${
-																	index === activeIndex
-																		? "text-foreground"
-																		: "text-muted hover:text-primary-light"
-																}`}
+							aria-current={index === activeIndex ? "location" : undefined}
+							className={`relative whitespace-nowrap text-sm font-medium transition-colors duration-200 ${
+								index === activeIndex
+									? "text-foreground"
+									: "text-muted hover:text-primary-light"
+							}`}
 						>
 							{item.name}
 						</Link>
@@ -146,7 +159,7 @@ export default function Navbar({
 				</nav>
 
 				{/* Desktop Actions */}
-				<div className="hidden items-center gap-5 md:flex">
+				<div className="hidden shrink-0 items-center lg:flex lg:gap-4 xl:gap-5">
 					<div className="flex items-center gap-4">
 						{data.socialLinks.map((social) => {
 							const Icon = socialIcons[social.icon];
@@ -171,7 +184,7 @@ export default function Navbar({
 						onClick={() =>
 							setActiveIndex(contactIndex >= 0 ? contactIndex : 5)
 						}
-						className="flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-primary-hover hover:shadow-lg hover:shadow-primary/20"
+						className="flex items-center gap-2 whitespace-nowrap rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-primary-hover hover:shadow-lg hover:shadow-primary/20 xl:px-5"
 					>
 						<Send size={16} />
 						{data.contactCta.label}
@@ -189,7 +202,7 @@ export default function Navbar({
 					}
 					aria-expanded={isMenuOpen}
 					aria-controls="mobile-navigation"
-					className="rounded-lg p-2 text-foreground transition-colors hover:bg-surface md:hidden"
+					className="rounded-lg p-2 text-foreground transition-colors hover:bg-surface lg:hidden"
 				>
 					{isMenuOpen ? <X size={25} /> : <Menu size={25} />}
 				</button>
@@ -199,7 +212,7 @@ export default function Navbar({
 			{isMenuOpen && (
 				<div
 					id="mobile-navigation"
-					className="border-t border-border bg-background px-6 py-5 md:hidden"
+					className="border-t border-border bg-background px-6 py-5 lg:hidden"
 				>
 					<nav
 						aria-label={data.mobileNavAriaLabel}
@@ -213,7 +226,12 @@ export default function Navbar({
 									setActiveIndex(index);
 									closeMenu();
 								}}
-								className="rounded-lg px-4 py-3 text-sm font-medium text-foreground-secondary transition-colors hover:bg-surface hover:text-primary-light"
+								aria-current={index === activeIndex ? "location" : undefined}
+								className={`rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
+									index === activeIndex
+										? "bg-primary/10 text-primary-light"
+										: "text-foreground-secondary hover:bg-surface hover:text-primary-light"
+								}`}
 							>
 								{item.name}
 							</Link>

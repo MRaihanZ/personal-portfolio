@@ -25,12 +25,10 @@ import {
 } from "react-icons/si";
 
 import activeNavbarIndex from "@/app/lib/activeNavbarIndex";
-import enLocale from "@/data/locales/en.json";
 import type {
 	HeroExpertiseIcon,
 	HeroSectionData,
 	HeroTechIcon,
-	LocaleData,
 } from "@/types/locale";
 
 const techIcons: Record<HeroTechIcon, IconType> = {
@@ -48,13 +46,11 @@ const expertiseIcons: Record<HeroExpertiseIcon, LucideIcon> = {
 	gauge: Gauge,
 };
 
-const defaultHeroData: HeroSectionData = (enLocale as LocaleData).hero;
-
 interface HeroProps {
-	data?: HeroSectionData;
+	data: HeroSectionData;
 }
 
-export default function Hero({ data = defaultHeroData }: HeroProps) {
+export default function Hero({ data }: HeroProps) {
 	return (
 		<section
 			id="home"
