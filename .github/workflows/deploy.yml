@@ -47,6 +47,7 @@ jobs:
           SSH_PORT: ${{ secrets.CPANEL_SSH_PORT }}
           APP_DIR: ${{ secrets.CPANEL_APP_DIR }}
         run: |
+          set -euo pipefail
           mkdir -p ~/.ssh
           PORT="${SSH_PORT:-22}"
 
@@ -54,5 +55,6 @@ jobs:
             --exclude='./tmp' \
             --exclude='./.htaccess' \
             --exclude='./.env*' \
+            --exclude='./public/cv.pdf' \
             -czf - . | ssh -p "$PORT" -o StrictHostKeyChecking=accept-new "$SSH_USER@$SSH_HOST" \
-            "mkdir -p '$APP_DIR' && rm -rf '$APP_DIR/.next' '$APP_DIR/public' && tar -xzf - -C '$APP_DIR' && mkdir -p '$APP_DIR/tmp' && touch '$APP_DIR/tmp/restart.txt'"
+            "mkdir -p '$APP_DIR/tmp' && if [ -f '$APP_DIR/public/cv.pdf' ]; then mv '$APP_DIR/public/cv.pdf' '$APP_DIR/tmp/.cv.pdf.bak'; fi && rm -rf '$APP_DIR/.next' '$APP_DIR/public' && tar -xzf - -C '$APP_DIR' && if [ -f '$APP_DIR/tmp/.cv.pdf.bak' ]; then mkdir -p '$APP_DIR/public' && mv '$APP_DIR/tmp/.cv.pdf.bak' '$APP_DIR/public/cv.pdf'; fi && touch '$APP_DIR/tmp/restart.txt'"
