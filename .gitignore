@@ -43,3 +43,6 @@ next-env.d.ts
 
 # cv
 /public/cv.pdf
+
+# init db backup
+/data/mraihanz_portfolio.sql
