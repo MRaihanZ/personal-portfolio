@@ -4,4 +4,7 @@ Allow: /
 # Block internal API routes if any are added later
 Disallow: /api/
 
+# Prevent crawlers from fetching the CV file
+Disallow: /cv.pdf
+
 Sitemap: https://mraihanz.my.id/sitemap.xml
