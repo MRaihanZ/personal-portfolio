@@ -26,6 +26,28 @@ const statusColorClasses: Record<ProjectStatusColor, string> = {
 	info: "bg-info/10 text-info",
 };
 
+const projectPreviewGradients: Record<string, string> = {
+	violet: "from-violet-500/20 via-indigo-500/10 to-background",
+	blue: "from-blue-500/20 via-cyan-500/10 to-background",
+	fuchsia: "from-fuchsia-500/20 via-purple-500/10 to-background",
+	emerald: "from-emerald-500/20 via-teal-500/10 to-background",
+	amber: "from-amber-500/20 via-orange-500/10 to-background",
+	rose: "from-rose-500/20 via-pink-500/10 to-background",
+	primary: "from-primary/20 via-accent-blue/10 to-background",
+};
+
+const defaultProjectPreviewGradient = projectPreviewGradients.primary;
+
+function resolvePreviewGradient(preview: string | null | undefined): string {
+	const trimmed = preview?.trim() ?? "";
+
+	if (!trimmed) {
+		return defaultProjectPreviewGradient;
+	}
+
+	return projectPreviewGradients[trimmed] ?? trimmed;
+}
+
 interface ProjectsProps {
 	projects: Project[];
 	data: ProjectsSectionData;
@@ -89,7 +111,7 @@ export default function Projects({
 								>
 									{/* Project Preview */}
 									<div
-										className={`relative flex aspect-16/10 items-center justify-center overflow-hidden bg-linear-to-br ${project.preview}`}
+										className={`relative flex aspect-16/10 items-center justify-center overflow-hidden bg-linear-to-br ${resolvePreviewGradient(project.preview)}`}
 									>
 										{/* Decorative Background */}
 										<div className="absolute inset-0 opacity-20">

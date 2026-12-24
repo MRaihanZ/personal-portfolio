@@ -12,16 +12,16 @@ export default function BackButton({ label, fallbackHref }: BackButtonProps) {
 	const router = useRouter();
 
 	const handleBack = () => {
-		const isExternalReferrer = (() => {
+		const hasInternalReferrer = (() => {
 			if (!document.referrer) return false;
 			try {
-				return new URL(document.referrer).origin !== window.location.origin;
+				return new URL(document.referrer).origin === window.location.origin;
 			} catch {
-				return true;
+				return false;
 			}
 		})();
 
-		if (window.history.length > 1 && !isExternalReferrer) {
+		if (window.history.length > 1 && hasInternalReferrer) {
 			router.back();
 			return;
 		}
