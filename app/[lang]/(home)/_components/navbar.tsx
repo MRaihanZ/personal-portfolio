@@ -151,11 +151,6 @@ export default function Navbar({ data, lang }: NavbarProps) {
 					aria-label={data.languageSwitcher.ariaLabel}
 					className="hidden shrink-0 items-center gap-1 rounded-xl border border-border bg-surface p-1 lg:flex"
 				>
-					<Globe
-						size={15}
-						aria-hidden="true"
-						className="mx-1.5 shrink-0 text-muted"
-					/>
 					{data.languageSwitcher.options.map((option) => {
 						const isActive = option.code === lang;
 
@@ -184,6 +179,11 @@ export default function Navbar({ data, lang }: NavbarProps) {
 							</Link>
 						);
 					})}
+					<Globe
+						size={15}
+						aria-hidden="true"
+						className="mx-1.5 shrink-0 text-muted"
+					/>
 				</div>
 
 				{/* Mobile Menu Button */}
