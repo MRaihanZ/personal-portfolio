@@ -2,8 +2,17 @@ import { Suspense } from "react";
 import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { lang } from "next/root-params";
+import { connection } from "next/server";
 
 import { getLocaleData, isSupportedLocale } from "@/app/lib/locales";
+import { getCachedProjects } from "@/app/lib/projects";
+import type {
+	ImageCarouselLabelsData,
+	ProjectModalLabelsData,
+	ProjectsSectionData,
+	SupportedLocale,
+} from "@/types/locale";
+import type { Project } from "@/types/project";
 import Navbar from "./_components/navbar";
 import Hero from "./_components/hero";
 import About from "./_components/about";
@@ -19,6 +28,38 @@ async function getCurrentYear() {
 	"use cache";
 	cacheLife("days");
 	return new Date().getFullYear();
+}
+
+interface ProjectsSectionProps {
+	locale: SupportedLocale;
+	data: ProjectsSectionData;
+	modalLabels: ProjectModalLabelsData;
+	carouselLabels: ImageCarouselLabelsData;
+}
+
+async function ProjectsSection({
+	locale,
+	data,
+	modalLabels,
+	carouselLabels,
+}: ProjectsSectionProps) {
+	await connection();
+
+	let projects: Project[] = [];
+	try {
+		projects = await getCachedProjects(locale);
+	} catch (error) {
+		console.error("Failed to load projects from database:", error);
+	}
+
+	return (
+		<Projects
+			projects={projects}
+			data={data}
+			modalLabels={modalLabels}
+			carouselLabels={carouselLabels}
+		/>
+	);
 }
 
 export default async function HomePage() {
@@ -45,7 +86,8 @@ export default async function HomePage() {
 				<Skills data={locale.skills} />
 				{/* client */}
 				<Suspense fallback={<LoadingProjects />}>
-					<Projects
+					<ProjectsSection
+						locale={currentLang}
 						data={locale.projects}
 						modalLabels={locale.projectModal}
 						carouselLabels={locale.imageCarousel}

@@ -5,7 +5,6 @@ import Link from "next/link";
 
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import activeNavbarIndex from "@/app/lib/activeNavbarIndex";
-import { projects as defaultProjects } from "@/data/projects";
 import type {
 	ImageCarouselLabelsData,
 	ProjectModalLabelsData,
@@ -28,14 +27,14 @@ const statusColorClasses: Record<ProjectStatusColor, string> = {
 };
 
 interface ProjectsProps {
-	projects?: Project[];
+	projects: Project[];
 	data: ProjectsSectionData;
 	modalLabels: ProjectModalLabelsData;
 	carouselLabels: ImageCarouselLabelsData;
 }
 
 export default function Projects({
-	projects = defaultProjects,
+	projects,
 	data,
 	modalLabels,
 	carouselLabels,
