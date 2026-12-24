@@ -1,6 +1,11 @@
+import "server-only";
+import { cacheLife } from "next/cache";
 import type { LocaleData, SupportedLocale } from "@/types/locale";
 
-export const SUPPORTED_LOCALES = ["en", "id"] as const satisfies readonly SupportedLocale[];
+export const SUPPORTED_LOCALES = [
+	"en",
+	"id",
+] as const satisfies readonly SupportedLocale[];
 
 export const DEFAULT_LOCALE: SupportedLocale = "en";
 
@@ -22,5 +27,12 @@ export function isSupportedLocale(value: string): value is SupportedLocale {
 export async function getLocaleData(
 	locale: SupportedLocale,
 ): Promise<LocaleData> {
+	"use cache";
+	cacheLife({
+		stale: 1800, // 30 minutes
+		revalidate: 3600, // 1 hour
+		expire: 86400, // 24 hours
+	});
+
 	return dictionaries[locale]();
 }

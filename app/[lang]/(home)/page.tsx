@@ -26,7 +26,11 @@ import LoadingProjects from "./_components/loadingProjects";
 
 async function getCurrentYear() {
 	"use cache";
-	cacheLife("days");
+	cacheLife({
+		stale: 1800, // 30 minutes (match page client stale time)
+		revalidate: 86400, // 1 day
+		expire: 604800, // 1 week
+	});
 	return new Date().getFullYear();
 }
 
