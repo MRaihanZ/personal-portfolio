@@ -1,3 +1,5 @@
+import type { ProjectTechCategoryKey } from "@/types/project";
+
 export type SupportedLocale = "en" | "id";
 
 export type AboutCardIcon = "graduationCap" | "code2" | "lightbulb";
@@ -158,6 +160,7 @@ export interface ProjectModalLabelsData {
 	emptyKeyFeatures: string;
 	techStackHeading: string;
 	emptyTechStack: string;
+	techCategories: Record<ProjectTechCategoryKey, string>;
 	systemArchitectureHeading: string;
 	systemArchitectureAltSuffix: string;
 }
@@ -171,6 +174,7 @@ export interface ProjectsSectionData {
 	viewDetailsLabel: string;
 	viewDetailsAriaLabelPrefix: string;
 	viewDetailsAriaLabelSuffix: string;
+	emptyProjects: string;
 	ctaLabel: string;
 }
 

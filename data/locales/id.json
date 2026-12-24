@@ -230,6 +230,13 @@
 		"emptyKeyFeatures": "Fitur utama akan segera ditambahkan.",
 		"techStackHeading": "Teknologi yang Digunakan",
 		"emptyTechStack": "Daftar teknologi akan segera ditambahkan.",
+		"techCategories": {
+			"frontend": "Frontend",
+			"backend": "Backend",
+			"database": "Basis Data",
+			"devops": "DevOps & Alat",
+			"other": "Lainnya"
+		},
 		"systemArchitectureHeading": "Arsitektur Sistem",
 		"systemArchitectureAltSuffix": "arsitektur sistem"
 	},
@@ -242,6 +249,7 @@
 		"viewDetailsLabel": "Lihat Detail",
 		"viewDetailsAriaLabelPrefix": "Lihat detail",
 		"viewDetailsAriaLabelSuffix": "",
+		"emptyProjects": "Proyek akan segera ditambahkan.",
 		"ctaLabel": "Tertarik dengan Karya Saya?"
 	},
 	"skills": {

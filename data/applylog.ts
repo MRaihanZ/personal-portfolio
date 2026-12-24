@@ -1,64 +1,50 @@
-import { BriefcaseBusiness } from "lucide-react";
+import type { Project } from "@/types/project";
 
-import {
-	SiNextdotjs,
-	SiTypescript,
-	SiTailwindcss,
-	SiZod,
-	SiReact,
-	SiDocker,
-	SiPostgresql,
-	SiGo,
-	SiGin,
-	SiCaddy,
-} from "react-icons/si";
-
-import { FaCode } from "react-icons/fa";
-
-export const applylog = {
+export const applylog: Project = {
+	slug: "applylog",
 	number: "02",
 	name: "ApplyLog",
 	category: "Job Application Tracker",
 	shortDescription:
-		"A web-based job application tracker designed to help users organize their job application.",
+		"A web-based job application tracker designed to help users organize their job applications.",
 	description:
 		"A web-based job application tracker designed to help users organize their job search, manage application progress, and keep track of their career opportunities through a centralized dashboard.",
 	overview:
 		"ApplyLog is a web-based job application tracking platform designed to help users organize and manage their job search activities. It provides a centralized dashboard to track job applications, manage company information, monitor application statuses, and visualize job search progress through statistics.",
 	status: "In Development",
 	statusColor: "warning",
-	icon: BriefcaseBusiness,
+	iconKey: "briefcaseBusiness",
 	role: "Full-Stack Developer",
 	duration: "13 November 2026 - now",
 	type: "Personal Project",
 	technologies: [
 		{
-			category: "Frontend",
+			categoryKey: "frontend",
 			data: [
-				{ name: "React", icon: SiReact },
-				{ name: "TypeScript", icon: SiTypescript },
-				{ name: "Tailwind CSS", icon: SiTailwindcss },
-				{ name: "Zod", icon: SiZod },
-				{ name: "Zustand", icon: FaCode },
-				{ name: "Next.js", icon: SiNextdotjs },
+				{ name: "React", iconKey: "react" },
+				{ name: "TypeScript", iconKey: "typescript" },
+				{ name: "Tailwind CSS", iconKey: "tailwindcss" },
+				{ name: "Zod", iconKey: "zod" },
+				{ name: "Zustand", iconKey: "code" },
+				{ name: "Next.js", iconKey: "nextjs" },
 			],
 		},
 		{
-			category: "Backend",
+			categoryKey: "backend",
 			data: [
-				{ name: "Go", icon: SiGo },
-				{ name: "Gin", icon: SiGin },
+				{ name: "Go", iconKey: "go" },
+				{ name: "Gin", iconKey: "gin" },
 			],
 		},
 		{
-			category: "Database",
-			data: [{ name: "PostgreSQL", icon: SiPostgresql }],
+			categoryKey: "database",
+			data: [{ name: "PostgreSQL", iconKey: "postgresql" }],
 		},
 		{
-			category: "DevOps & Tools",
+			categoryKey: "devops",
 			data: [
-				{ name: "Docker", icon: SiDocker },
-				{ name: "Caddy", icon: SiCaddy },
+				{ name: "Docker", iconKey: "docker" },
+				{ name: "Caddy", iconKey: "caddy" },
 			],
 		},
 	],
@@ -66,23 +52,23 @@ export const applylog = {
 	images: [
 		{
 			src: "/images/projects/applylog/1.webp",
-			alt: "Applylog home page preview",
+			alt: "ApplyLog preview 1",
 		},
 		{
 			src: "/images/projects/applylog/2.webp",
-			alt: "Applylog products page preview",
+			alt: "ApplyLog preview 2",
 		},
 		{
 			src: "/images/projects/applylog/3.webp",
-			alt: "Applylog subscription preview",
+			alt: "ApplyLog preview 3",
 		},
 		{
 			src: "/images/projects/applylog/4.webp",
-			alt: "Applylog subscription preview",
+			alt: "ApplyLog preview 4",
 		},
 		{
 			src: "/images/projects/applylog/5.webp",
-			alt: "Applylog subscription preview",
+			alt: "ApplyLog preview 5",
 		},
 	],
 	systemArchitecture: {
@@ -94,7 +80,7 @@ export const applylog = {
 		type: "monorepo",
 		repository: [
 			{
-				title: "Applylog",
+				title: "ApplyLog",
 				link: "https://github.com/MRaihanZ/applylog",
 			},
 		],

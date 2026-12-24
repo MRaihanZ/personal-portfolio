@@ -9,7 +9,6 @@ import {
 	Layers,
 	Network,
 	X,
-	type LucideIcon,
 	Calendar,
 	Code2,
 	Info,
@@ -17,69 +16,28 @@ import {
 	Rocket,
 	Tag,
 } from "lucide-react";
-import type { IconType } from "react-icons";
-import {
-	FiDatabase,
-	FiLayers,
-	FiMonitor,
-	FiServer,
-	FiSettings,
-} from "react-icons/fi";
 import { SiGithub } from "react-icons/si";
 import type {
 	ImageCarouselLabelsData,
 	ProjectModalLabelsData,
 } from "@/types/locale";
-import ImageCarousel, { type CarouselImage } from "./imageCarousel";
+import type { Project } from "@/types/project";
+import ImageCarousel from "./imageCarousel";
 import InfoCard from "./infoCard";
+import {
+	defaultFeatureIcon,
+	defaultProjectIcon,
+	defaultTechCategoryIcon,
+	defaultTechIcon,
+	featureIcons,
+	projectIcons,
+	techCategoryIcons,
+	techIcons,
+} from "./projectIcons";
 import TechBadge from "./techBadge";
 
-interface GithubRepo {
-	type: string;
-	repository: {
-		title: string;
-		link: string;
-	}[];
-}
-
-export interface ProjectModalData {
-	number: string;
-	name: string;
-	category: string;
-	shortDescription: string;
-	description: string;
-	overview?: string;
-	status: string;
-	statusColor: string;
-	icon: LucideIcon;
-	role?: string;
-	duration?: string;
-	type?: string;
-	keyFeatures?: {
-		icon: IconType;
-		title: string;
-		description: string;
-	}[];
-	technologies?: {
-		category: string;
-		icon?: IconType;
-		data: {
-			name: string;
-			icon: IconType;
-		}[];
-	}[];
-	github?: GithubRepo;
-	href?: string | null;
-	liveDemo?: string | null;
-	images?: CarouselImage[];
-	systemArchitecture?: {
-		src: string;
-		alt: string;
-	};
-}
-
 interface ProjectModalProps {
-	project: ProjectModalData | null;
+	project: Project | null;
 	onClose: () => void;
 	enableLiveDemo?: boolean;
 	labels: ProjectModalLabelsData;
@@ -90,21 +48,6 @@ function getCardSlotClass(count: number) {
 	return count > 4
 		? "basis-full sm:basis-[calc(50%-0.5rem)] lg:basis-[calc(25%-0.75rem)]"
 		: "min-w-[200px] flex-1";
-}
-
-function getTechCategoryIcon(category: string): IconType {
-	switch (category.toLowerCase()) {
-		case "frontend":
-			return FiMonitor;
-		case "backend":
-			return FiServer;
-		case "database":
-			return FiDatabase;
-		case "devops & tools":
-			return FiSettings;
-		default:
-			return FiLayers;
-	}
 }
 
 export default function ProjectModal({
@@ -135,8 +78,8 @@ export default function ProjectModal({
 
 	if (!project) return null;
 
-	const ProjectIcon = project.icon;
-	const liveDemoUrl = project.href ?? project.liveDemo ?? null;
+	const ProjectIcon = projectIcons[project.iconKey] ?? defaultProjectIcon;
+	const liveDemoUrl = project.href;
 	const isLiveDemoEnabled =
 		enableLiveDemo !== undefined ? enableLiveDemo : Boolean(liveDemoUrl);
 	const githubRepos = !project.github
@@ -259,7 +202,7 @@ export default function ProjectModal({
 
 						<div className="lg:col-span-7">
 							<ImageCarousel
-								key={project.number}
+								key={project.slug}
 								images={project.images}
 								projectName={project.name}
 								labels={carouselLabels}
@@ -361,7 +304,9 @@ export default function ProjectModal({
 										)}
 									>
 										<InfoCard
-											icon={feature.icon}
+											icon={
+												featureIcons[feature.iconKey] ?? defaultFeatureIcon
+											}
 											title={feature.title}
 											contentType="text"
 											content={feature.description}
@@ -389,21 +334,27 @@ export default function ProjectModal({
 							<div className="mt-4 flex flex-wrap justify-center gap-4">
 								{project.technologies.map((group) => (
 									<div
-										key={group.category}
+										key={group.categoryKey}
 										className={getCardSlotClass(
 											project.technologies?.length ?? 0,
 										)}
 									>
 										<InfoCard
-											icon={group.icon ?? getTechCategoryIcon(group.category)}
-											title={group.category}
+											icon={
+												techCategoryIcons[group.categoryKey] ??
+												defaultTechCategoryIcon
+											}
+											title={
+												labels.techCategories[group.categoryKey] ??
+												group.categoryKey
+											}
 											contentType="component"
 											content={
 												<div className="flex flex-wrap gap-2">
 													{group.data.map((tech) => (
 														<TechBadge
 															key={tech.name}
-															icon={tech.icon}
+															icon={techIcons[tech.iconKey] ?? defaultTechIcon}
 															name={tech.name}
 														/>
 													))}

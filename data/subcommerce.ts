@@ -1,24 +1,7 @@
-import { ShoppingBag } from "lucide-react";
-import {
-	FiBox,
-	FiMessageSquare,
-	FiShield,
-	FiShoppingCart,
-} from "react-icons/fi";
+import type { Project } from "@/types/project";
 
-import {
-	SiGo,
-	SiGin,
-	SiReact,
-	SiPostgresql,
-	SiSupabase,
-	SiNginx,
-	SiDocker,
-	SiTypescript,
-	SiTailwindcss,
-} from "react-icons/si";
-
-export const subcommerce = {
+export const subcommerce: Project = {
+	slug: "subcommerce",
 	number: "01",
 	name: "Subcommerce",
 	category: "E-commerce Platform",
@@ -30,60 +13,60 @@ export const subcommerce = {
 		"Subcommerce is an e-commerce web application that allows users to purchase products or subscribe to certain products with flexible plans (monthly, quarterly, or yearly). The system also provides a seller dashboard to manage products, orders, and subscriptions.",
 	status: "Completed",
 	statusColor: "success",
-	icon: ShoppingBag,
+	iconKey: "shoppingBag",
 	role: "Full-Stack Developer",
 	duration: "Mar 2026 - Jun 2026 (± 4 months)",
 	type: "College Assignment",
 	keyFeatures: [
 		{
-			icon: FiShoppingCart,
+			iconKey: "shoppingCart",
 			title: "Subscription Plans",
 			description: "Flexible subscription options with auto-renewal.",
 		},
 		{
-			icon: FiBox,
+			iconKey: "box",
 			title: "Product Management",
 			description: "Manage products, variants, images, and stock.",
 		},
 		{
-			icon: FiShield,
+			iconKey: "shield",
 			title: "Secure Authentication",
 			description: "Session-based auth with CSRF protection.",
 		},
 		{
-			icon: FiMessageSquare,
+			iconKey: "messageSquare",
 			title: "Real-time Chat",
 			description: "Customer-seller chat using Supabase Realtime.",
 		},
 	],
 	technologies: [
 		{
-			category: "Frontend",
+			categoryKey: "frontend",
 			data: [
-				{ name: "React", icon: SiReact },
-				{ name: "TypeScript", icon: SiTypescript },
-				{ name: "Tailwind CSS", icon: SiTailwindcss },
+				{ name: "React", iconKey: "react" },
+				{ name: "TypeScript", iconKey: "typescript" },
+				{ name: "Tailwind CSS", iconKey: "tailwindcss" },
 			],
 		},
 		{
-			category: "Backend",
+			categoryKey: "backend",
 			data: [
-				{ name: "Go", icon: SiGo },
-				{ name: "Gin", icon: SiGin },
+				{ name: "Go", iconKey: "go" },
+				{ name: "Gin", iconKey: "gin" },
 			],
 		},
 		{
-			category: "Database",
+			categoryKey: "database",
 			data: [
-				{ name: "PostgreSQL", icon: SiPostgresql },
-				{ name: "Supabase", icon: SiSupabase },
+				{ name: "PostgreSQL", iconKey: "postgresql" },
+				{ name: "Supabase", iconKey: "supabase" },
 			],
 		},
 		{
-			category: "DevOps & Tools",
+			categoryKey: "devops",
 			data: [
-				{ name: "Nginx", icon: SiNginx },
-				{ name: "Docker", icon: SiDocker },
+				{ name: "Nginx", iconKey: "nginx" },
+				{ name: "Docker", iconKey: "docker" },
 			],
 		},
 	],

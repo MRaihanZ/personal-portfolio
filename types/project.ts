@@ -1,7 +1,47 @@
-import type { IconType } from "react-icons";
-import type { LucideIcon } from "lucide-react";
+export type ProjectStatusColor = "success" | "warning" | "error" | "info";
+
+export type ProjectTechCategoryKey =
+	| "frontend"
+	| "backend"
+	| "database"
+	| "devops"
+	| "other";
+
+export type ProjectGithubRepoType = "monorepo" | "polyrepo";
+
+export interface ProjectFeature {
+	iconKey: string;
+	title: string;
+	description: string;
+}
+
+export interface ProjectTechnology {
+	name: string;
+	iconKey: string;
+}
+
+export interface ProjectTechnologyGroup {
+	categoryKey: ProjectTechCategoryKey;
+	data: ProjectTechnology[];
+}
+
+export interface ProjectImage {
+	src: string;
+	alt: string;
+}
+
+export interface ProjectGithubRepository {
+	title: string;
+	link: string;
+}
+
+export interface ProjectGithub {
+	type: ProjectGithubRepoType;
+	repository: ProjectGithubRepository[];
+}
 
 export interface Project {
+	slug: string;
 	number: string;
 	name: string;
 	category: string;
@@ -9,38 +49,16 @@ export interface Project {
 	description: string;
 	overview: string;
 	status: string;
-	statusColor: string;
-	icon: LucideIcon;
+	statusColor: ProjectStatusColor;
+	iconKey: string;
 	role: string;
 	duration: string;
 	type: string;
-	keyFeatures?: {
-		icon: IconType;
-		title: string;
-		description: string;
-	}[];
-	technologies: {
-		category: string;
-		data: {
-			name: string;
-			icon: IconType;
-		}[];
-	}[];
+	keyFeatures?: ProjectFeature[];
+	technologies: ProjectTechnologyGroup[];
 	preview: string;
-	images?: {
-		src: string;
-		alt: string;
-	}[];
-	systemArchitecture?: {
-		src: string;
-		alt: string;
-	};
-	href: null;
-	github: {
-		type: string;
-		repository: {
-			title: string;
-			link: string;
-		}[];
-	};
+	images?: ProjectImage[];
+	systemArchitecture?: ProjectImage;
+	href: string | null;
+	github?: ProjectGithub;
 }

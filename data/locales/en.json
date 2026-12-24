@@ -230,6 +230,13 @@
 		"emptyKeyFeatures": "Key features will be added soon.",
 		"techStackHeading": "Technology Stack",
 		"emptyTechStack": "Technology stack will be added soon.",
+		"techCategories": {
+			"frontend": "Frontend",
+			"backend": "Backend",
+			"database": "Database",
+			"devops": "DevOps & Tools",
+			"other": "Other"
+		},
 		"systemArchitectureHeading": "System Architecture",
 		"systemArchitectureAltSuffix": "system architecture"
 	},
@@ -242,6 +249,7 @@
 		"viewDetailsLabel": "View Details",
 		"viewDetailsAriaLabelPrefix": "View",
 		"viewDetailsAriaLabelSuffix": "details",
+		"emptyProjects": "Projects will be added soon.",
 		"ctaLabel": "Interested in My Work?"
 	},
 	"skills": {

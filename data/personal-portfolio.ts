@@ -1,16 +1,7 @@
-import { Globe } from "lucide-react";
+import type { Project } from "@/types/project";
 
-import {
-	SiReact,
-	SiNextdotjs,
-	SiTypescript,
-	SiTailwindcss,
-	SiMysql,
-	SiGithubactions,
-	SiDocker,
-} from "react-icons/si";
-
-export const personalPortfolio = {
+export const personalPortfolio: Project = {
+	slug: "personal-portfolio",
 	number: "03",
 	name: "Personal Portfolio",
 	category: "Personal Website",
@@ -22,33 +13,33 @@ export const personalPortfolio = {
 		"A personal portfolio website built to showcase my projects, technical skills, and experience as a software developer. It serves as a central place to present my work, share my development journey, and highlight my interests in software engineering and modern web technologies.",
 	status: "In Development",
 	statusColor: "warning",
-	icon: Globe,
+	iconKey: "globe",
 	role: "Full-Stack Developer",
 	duration: "10 December 2026 - now",
 	type: "Personal Project",
 	technologies: [
 		{
-			category: "Frontend",
+			categoryKey: "frontend",
 			data: [
-				{ name: "React", icon: SiReact },
-				{ name: "TypeScript", icon: SiTypescript },
-				{ name: "Tailwind CSS", icon: SiTailwindcss },
-				{ name: "Next.js", icon: SiNextdotjs },
+				{ name: "React", iconKey: "react" },
+				{ name: "TypeScript", iconKey: "typescript" },
+				{ name: "Tailwind CSS", iconKey: "tailwindcss" },
+				{ name: "Next.js", iconKey: "nextjs" },
 			],
 		},
 		{
-			category: "Backend",
-			data: [{ name: "Next.js", icon: SiNextdotjs }],
+			categoryKey: "backend",
+			data: [{ name: "Next.js", iconKey: "nextjs" }],
 		},
 		{
-			category: "Database",
-			data: [{ name: "MySQL", icon: SiMysql }],
+			categoryKey: "database",
+			data: [{ name: "MySQL", iconKey: "mysql" }],
 		},
 		{
-			category: "DevOps & Tools",
+			categoryKey: "devops",
 			data: [
-				{ name: "Github Action", icon: SiGithubactions },
-				{ name: "Docker", icon: SiDocker },
+				{ name: "GitHub Actions", iconKey: "githubActions" },
+				{ name: "Docker", iconKey: "docker" },
 			],
 		},
 	],
